@@ -645,6 +645,17 @@ main {
     margin-top: 8px;
   }
 }
+/* Phones: the two buttons share one row and fill it, in line with the text above (on a 360 px
+   screen they need 311 of its 320 px). Where even that does not fit, narrower screens or larger
+   text, each takes a full row of its own. */
+@media (max-width: 479px) {
+  .hero__actions .btn {
+    flex: 1 1 auto;
+    gap: 6px;
+    padding: 0 12px;
+    font-size: 0.9rem;
+  }
+}
 
 @media (min-width: 720px) {
   .hero__grid {
