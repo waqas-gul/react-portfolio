@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 120" role="img" aria-labelledby="t">
+  <title id="t">WG monogram, Six Strokes, for dark backgrounds</title>
+  <!-- W: four bars, drawn back to front so the first bar sits on top at each joint, as in the 3D stack. -->
+  <polygon points="83,96 99,96 120,24 104,24" fill="#AEB3BD"/>
+  <polygon points="62,24 78,24 99,96 83,96" fill="#E9EAED"/>
+  <polygon points="41,96 57,96 78,24 62,24" fill="#AEB3BD"/>
+  <polygon points="20,24 36,24 57,96 41,96" fill="#E9EAED"/>
+  <!-- G: one arc and one crossbar. The crossbar is the only coloured stroke (Marker yellow). -->
+  <path d="M187.8 40.2 A28 28 0 1 0 196 60" fill="none" stroke="#E9EAED" stroke-width="16"/>
+  <rect x="168" y="52" width="36" height="16" fill="#F5E133"/>
+</svg>

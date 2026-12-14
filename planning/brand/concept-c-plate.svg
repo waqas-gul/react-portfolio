@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 120" role="img" aria-labelledby="t">
+  <title id="t">Concept C, Plate: drawing title block with serif initials</title>
+  <!-- Letters are live text in Instrument Serif (OFL). Outline them before any production use. -->
+  <rect x="12" y="14" width="208" height="92" fill="none" stroke="#0E1013" stroke-width="2"/>
+  <line x1="118" y1="14" x2="118" y2="106" stroke="#0E1013" stroke-width="1"/>
+  <line x1="118" y1="60" x2="220" y2="60" stroke="#0E1013" stroke-width="1"/>
+  <line x1="118" y1="83" x2="220" y2="83" stroke="#0E1013" stroke-width="1"/>
+  <text x="65" y="80" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="58" fill="#0E1013">WG</text>
+  <text x="126" y="43" font-family="'Instrument Serif', Georgia, serif" font-size="18" fill="#0E1013">Waqas Gul</text>
+  <text x="126" y="75" font-family="'JetBrains Mono Variable', ui-monospace, monospace" font-size="7.5" letter-spacing="0.6" fill="#0E1013">SOFTWARE ENGINEER</text>
+  <text x="126" y="98" font-family="'JetBrains Mono Variable', ui-monospace, monospace" font-size="7.5" letter-spacing="0.6" fill="#1D3FBF">REV 2026 · SHEET 01</text>
+</svg>

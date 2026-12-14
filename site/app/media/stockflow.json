@@ -1,0 +1,59 @@
+{
+  "sf-invoice": {
+    "id": "sf-invoice",
+    "alt": "StockFlow print preview of a sales invoice for a fictional shop: customer and dispatch details, products, totals, the previous balance and the amount in words.",
+    "note": "Local build of the client's app with a fictional shop, salesman and phone numbers. No client data.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAwAwCdASoUAA0APu1krU6ppaSiMAgBMB2JaWR5ADcAfnvAAP7wGAPl72CzPIKZDfOJg9E/chNz0PgA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/stockflow/sf-invoice-960.avif 960w, /media/stockflow/sf-invoice-1440.avif 1440w, /media/stockflow/sf-invoice-2160.avif 2160w, /media/stockflow/sf-invoice-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/stockflow/sf-invoice-960.webp 960w, /media/stockflow/sf-invoice-1440.webp 1440w, /media/stockflow/sf-invoice-2160.webp 2160w, /media/stockflow/sf-invoice-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/stockflow/sf-invoice-1440.webp"
+  },
+  "sf-dashboard": {
+    "id": "sf-dashboard",
+    "alt": "StockFlow dashboard for a fictional shop: today's and this month's sales, receivables, inventory value, stock alerts, supplier payables and a seven-day sales trend.",
+    "note": "Local build of the client's app with a fictional shop, salesman and phone numbers. No client data.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoUAA0APu1iqk2ppaQiMAgBMB2JZwDG9B6QNoDogAD+iaE1qXB3NdnG9QUCuhmhodAAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/stockflow/sf-dashboard-960.avif 960w, /media/stockflow/sf-dashboard-1440.avif 1440w, /media/stockflow/sf-dashboard-2160.avif 2160w, /media/stockflow/sf-dashboard-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/stockflow/sf-dashboard-960.webp 960w, /media/stockflow/sf-dashboard-1440.webp 1440w, /media/stockflow/sf-dashboard-2160.webp 2160w, /media/stockflow/sf-dashboard-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/stockflow/sf-dashboard-1440.webp"
+  },
+  "sf-products": {
+    "id": "sf-products",
+    "alt": "StockFlow product list: codes, brands, packing, stock in boxes and pieces, wholesale and retail prices, and low-stock flags.",
+    "note": "Local build of the client's app with a fictional shop, salesman and phone numbers. No client data.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABwAwCdASoUAA0APu1iqk4ppaQiMAgBMB2JZwDImB6Q/2R5/AAA/omhNalwdzXaNU79uCcyKUGAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/stockflow/sf-products-960.avif 960w, /media/stockflow/sf-products-1440.avif 1440w, /media/stockflow/sf-products-2160.avif 2160w, /media/stockflow/sf-products-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/stockflow/sf-products-960.webp 960w, /media/stockflow/sf-products-1440.webp 1440w, /media/stockflow/sf-products-2160.webp 2160w, /media/stockflow/sf-products-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/stockflow/sf-products-1440.webp"
+  }
+}

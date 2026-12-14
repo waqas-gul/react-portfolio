@@ -1,0 +1,211 @@
+{
+  "fx-admin-dashboard": {
+    "id": "fx-admin-dashboard",
+    "alt": "FixMate operations dashboard: Dashboard overview",
+    "note": "Local build with synthetic demo data. Internal review only until approved.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JaQAAUqppljoAAP6teifMr84VJ5ryEAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-admin-dashboard-960.avif 960w, /media/fixmate/fx-admin-dashboard-1440.avif 1440w, /media/fixmate/fx-admin-dashboard-2160.avif 2160w, /media/fixmate/fx-admin-dashboard-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-admin-dashboard-960.webp 960w, /media/fixmate/fx-admin-dashboard-1440.webp 1440w, /media/fixmate/fx-admin-dashboard-2160.webp 2160w, /media/fixmate/fx-admin-dashboard-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-admin-dashboard-1440.webp"
+  },
+  "fx-admin-queue": {
+    "id": "fx-admin-queue",
+    "alt": "FixMate operations dashboard: Provider verification queue",
+    "note": "Local build with synthetic demo data. Internal review only until approved.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JaQAAUqppkvwAAP6teifMr84VKLYAAAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-admin-queue-960.avif 960w, /media/fixmate/fx-admin-queue-1440.avif 1440w, /media/fixmate/fx-admin-queue-2160.avif 2160w, /media/fixmate/fx-admin-queue-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-admin-queue-960.webp 960w, /media/fixmate/fx-admin-queue-1440.webp 1440w, /media/fixmate/fx-admin-queue-2160.webp 2160w, /media/fixmate/fx-admin-queue-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-admin-queue-1440.webp"
+  },
+  "fx-admin-bookings": {
+    "id": "fx-admin-bookings",
+    "alt": "FixMate operations dashboard: Bookings list",
+    "note": "Local build with synthetic demo data. Internal review only until approved.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JaQAAUqjnGWoAAP7Cch7mHshMAYAAAAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-admin-bookings-960.avif 960w, /media/fixmate/fx-admin-bookings-1440.avif 1440w, /media/fixmate/fx-admin-bookings-2160.avif 2160w, /media/fixmate/fx-admin-bookings-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-admin-bookings-960.webp 960w, /media/fixmate/fx-admin-bookings-1440.webp 1440w, /media/fixmate/fx-admin-bookings-2160.webp 2160w, /media/fixmate/fx-admin-bookings-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-admin-bookings-1440.webp"
+  },
+  "fx-admin-booking": {
+    "id": "fx-admin-booking",
+    "alt": "FixMate operations dashboard: Booking detail (same booking)",
+    "note": "Local build with synthetic demo data. Internal review only until approved.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JaQAAUqjnGg+AAP7Cch7mHshL07+5YndDtORBvYzwAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-admin-booking-960.avif 960w, /media/fixmate/fx-admin-booking-1440.avif 1440w, /media/fixmate/fx-admin-booking-2160.avif 2160w, /media/fixmate/fx-admin-booking-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-admin-booking-960.webp 960w, /media/fixmate/fx-admin-booking-1440.webp 1440w, /media/fixmate/fx-admin-booking-2160.webp 2160w, /media/fixmate/fx-admin-booking-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-admin-booking-1440.webp"
+  },
+  "fx-customer-home": {
+    "id": "fx-customer-home",
+    "alt": "FixMate customer app: Home, service categories",
+    "note": "Local build with synthetic demo data. Internal review only until approved.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAABwAwCdASoUACsAPu1yrFKppqOipWsxMB2JaQAAJ0BXsD8g4AAA/vBNWBvw4d9u5XOT9QAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-customer-home-360.avif 360w, /media/fixmate/fx-customer-home-540.avif 540w, /media/fixmate/fx-customer-home-780.avif 780w, /media/fixmate/fx-customer-home-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-customer-home-360.webp 360w, /media/fixmate/fx-customer-home-540.webp 540w, /media/fixmate/fx-customer-home-780.webp 780w, /media/fixmate/fx-customer-home-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-customer-home-540.webp"
+  },
+  "fx-customer-service": {
+    "id": "fx-customer-service",
+    "alt": "FixMate customer app: Service detail: Fan or light installation",
+    "note": "Local build with synthetic demo data. Internal review only until approved.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoUACsAPu1kq08ppSQiMBqoATAdiWNpq120nHTLoTHudSK3gAD+8ULHtmXlkUdu4U9S3zZc+qh+6Ahy1tMiAUnmypLmglvJP/Lb8sVBoTOeonBUKTfTIAAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-customer-service-360.avif 360w, /media/fixmate/fx-customer-service-540.avif 540w, /media/fixmate/fx-customer-service-780.avif 780w, /media/fixmate/fx-customer-service-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-customer-service-360.webp 360w, /media/fixmate/fx-customer-service-540.webp 540w, /media/fixmate/fx-customer-service-780.webp 780w, /media/fixmate/fx-customer-service-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-customer-service-540.webp"
+  },
+  "fx-customer-book": {
+    "id": "fx-customer-book",
+    "alt": "FixMate customer app: Booking step (where, when, problem)",
+    "note": "Local build with synthetic demo data. Internal review only until approved.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwBACdASoUACsAPu1gpk4ppSMiMBqqqTAdiWMA0qw+kGdX9DUYZtARhQuGQAD+8hjfzcmTRnQvUmySh+EjrqmHEOjUzBpcjBdVz4z+Qcn6Pf/fRvjnTJ83p5DrnUjhjOvAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-customer-book-360.avif 360w, /media/fixmate/fx-customer-book-540.avif 540w, /media/fixmate/fx-customer-book-780.avif 780w, /media/fixmate/fx-customer-book-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-customer-book-360.webp 360w, /media/fixmate/fx-customer-book-540.webp 540w, /media/fixmate/fx-customer-book-780.webp 780w, /media/fixmate/fx-customer-book-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-customer-book-540.webp"
+  },
+  "fx-customer-booking": {
+    "id": "fx-customer-booking",
+    "alt": "FixMate customer app: Booking status with assigned provider",
+    "note": "Local build with synthetic demo data. Internal review only until approved.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoUACsAPu1ur1GppiQipWsxMB2JaWtyABMic4tYAP7wfNk9fr1m221THyWfebgP6jE79c5pOVYAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-customer-booking-360.avif 360w, /media/fixmate/fx-customer-booking-540.avif 540w, /media/fixmate/fx-customer-booking-780.avif 780w, /media/fixmate/fx-customer-booking-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-customer-booking-360.webp 360w, /media/fixmate/fx-customer-booking-540.webp 540w, /media/fixmate/fx-customer-booking-780.webp 780w, /media/fixmate/fx-customer-booking-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-customer-booking-540.webp"
+  },
+  "fx-provider-offer": {
+    "id": "fx-provider-offer",
+    "alt": "FixMate provider app: Home with live job offer and countdown",
+    "note": "Local build with synthetic demo data. Internal review only until approved.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoUACsAPu1opU2ppqMjMBqqqTAdiWUALv/A397F6q4l/ge13XjgAAD+8UKYNw9VHDrnDTmktHq9bxEAFua1I6pwR5sULGIv3CG9KB5c/cLXIgn5rjO22unHan2xoAAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-provider-offer-360.avif 360w, /media/fixmate/fx-provider-offer-540.avif 540w, /media/fixmate/fx-provider-offer-780.avif 780w, /media/fixmate/fx-provider-offer-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-provider-offer-360.webp 360w, /media/fixmate/fx-provider-offer-540.webp 540w, /media/fixmate/fx-provider-offer-780.webp 780w, /media/fixmate/fx-provider-offer-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-provider-offer-540.webp"
+  },
+  "fx-provider-job": {
+    "id": "fx-provider-job",
+    "alt": "FixMate provider app: Active job (work in progress)",
+    "note": "Local build with synthetic demo data. Internal review only until approved.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwBACdASoUACsAPu1orFAppaQisBVYATAdiWMAgAgwARjtfzxRS3gbs8Ck8hqIPsAA/vN1iquYY6/W9rJuxF8/5kIYxOQOahguo1KVXRh54VYYM81niWgENxpYDlYIoBypxf8aIwc2YhogAAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-provider-job-360.avif 360w, /media/fixmate/fx-provider-job-540.avif 540w, /media/fixmate/fx-provider-job-780.avif 780w, /media/fixmate/fx-provider-job-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-provider-job-360.webp 360w, /media/fixmate/fx-provider-job-540.webp 540w, /media/fixmate/fx-provider-job-780.webp 780w, /media/fixmate/fx-provider-job-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-provider-job-540.webp"
+  },
+  "fx-provider-earnings": {
+    "id": "fx-provider-earnings",
+    "alt": "FixMate provider app: Earnings",
+    "note": "Local build with synthetic demo data. Internal review only until approved.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAwAwCdASoUACsAPu1ysVQppqQjJWgBMB2JaQAAKVDmnwbgAP7wgQ/22bN01AGL/JTJpIG20AA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-provider-earnings-360.avif 360w, /media/fixmate/fx-provider-earnings-540.avif 540w, /media/fixmate/fx-provider-earnings-780.avif 780w, /media/fixmate/fx-provider-earnings-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-provider-earnings-360.webp 360w, /media/fixmate/fx-provider-earnings-540.webp 540w, /media/fixmate/fx-provider-earnings-780.webp 780w, /media/fixmate/fx-provider-earnings-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-provider-earnings-540.webp"
+  }
+}

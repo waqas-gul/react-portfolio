@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 120" role="img" aria-labelledby="t">
+  <title id="t">WG monogram, Six Strokes, for light backgrounds</title>
+  <!-- On light grounds the mark is ink only. Yellow has too little contrast with a light ground to carry the crossbar.
+       Where colour is wanted on a light page, use the dark version on an obsidian tile. -->
+  <polygon points="83,96 99,96 120,24 104,24" fill="#4A505A"/>
+  <polygon points="62,24 78,24 99,96 83,96" fill="#0E1013"/>
+  <polygon points="41,96 57,96 78,24 62,24" fill="#4A505A"/>
+  <polygon points="20,24 36,24 57,96 41,96" fill="#0E1013"/>
+  <path d="M187.8 40.2 A28 28 0 1 0 196 60" fill="none" stroke="#0E1013" stroke-width="16"/>
+  <rect x="168" y="52" width="36" height="16" fill="#0E1013"/>
+</svg>

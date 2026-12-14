@@ -1,0 +1,154 @@
+{
+  "bp-en-desktop-01": {
+    "id": "bp-en-desktop-01",
+    "alt": "BeautyPick home page in English: headline, product search and beauty categories, laid out left to right.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAwCdASoUAA0APu1kqU2ppaOiMAgBMB2JZwDImCHfxBxC9mgbggAA/u+3QMgzVCt2W8QmvKzPM1as+AAAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/beautypick/bp-en-desktop-01-960.avif 960w, /media/beautypick/bp-en-desktop-01-1440.avif 1440w, /media/beautypick/bp-en-desktop-01-2160.avif 2160w, /media/beautypick/bp-en-desktop-01-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/beautypick/bp-en-desktop-01-960.webp 960w, /media/beautypick/bp-en-desktop-01-1440.webp 1440w, /media/beautypick/bp-en-desktop-01-2160.webp 2160w, /media/beautypick/bp-en-desktop-01-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/beautypick/bp-en-desktop-01-1440.webp"
+  },
+  "bp-ar-desktop-01": {
+    "id": "bp-ar-desktop-01",
+    "alt": "BeautyPick home page in Arabic: the same headline, search and categories, mirrored right to left.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACQAwCdASoUAA0APu1Ct1apoqakGAEwHYlnAMb0Id7ugShX/KrAAP7wA+5lGu+QHXixLbHaUcFUxEhXZrDsfAAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/beautypick/bp-ar-desktop-01-960.avif 960w, /media/beautypick/bp-ar-desktop-01-1440.avif 1440w, /media/beautypick/bp-ar-desktop-01-2160.avif 2160w, /media/beautypick/bp-ar-desktop-01-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/beautypick/bp-ar-desktop-01-960.webp 960w, /media/beautypick/bp-ar-desktop-01-1440.webp 1440w, /media/beautypick/bp-ar-desktop-01-2160.webp 2160w, /media/beautypick/bp-ar-desktop-01-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/beautypick/bp-ar-desktop-01-1440.webp"
+  },
+  "bp-en-desktop-02": {
+    "id": "bp-en-desktop-02",
+    "alt": "BeautyPick in English: the section inviting visitors to get the mobile app.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZwAAW/DuevjPQAAA/vHbWl11E7EcO0bnm8q8VpUtaZDpQxQAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/beautypick/bp-en-desktop-02-960.avif 960w, /media/beautypick/bp-en-desktop-02-1440.avif 1440w, /media/beautypick/bp-en-desktop-02-2160.avif 2160w, /media/beautypick/bp-en-desktop-02-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/beautypick/bp-en-desktop-02-960.webp 960w, /media/beautypick/bp-en-desktop-02-1440.webp 1440w, /media/beautypick/bp-en-desktop-02-2160.webp 2160w, /media/beautypick/bp-en-desktop-02-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/beautypick/bp-en-desktop-02-1440.webp"
+  },
+  "bp-ar-desktop-02": {
+    "id": "bp-ar-desktop-02",
+    "alt": "BeautyPick in Arabic: the mobile app section, mirrored right to left.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABQAwCdASoUAA0APu1yrU+pp6QiMAgBMB2JZwAAW+/HvZqsAAD+8AZCrQH7XTE9ODsjiPoQkK+9lMAgAAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/beautypick/bp-ar-desktop-02-960.avif 960w, /media/beautypick/bp-ar-desktop-02-1440.avif 1440w, /media/beautypick/bp-ar-desktop-02-2160.avif 2160w, /media/beautypick/bp-ar-desktop-02-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/beautypick/bp-ar-desktop-02-960.webp 960w, /media/beautypick/bp-ar-desktop-02-1440.webp 1440w, /media/beautypick/bp-ar-desktop-02-2160.webp 2160w, /media/beautypick/bp-ar-desktop-02-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/beautypick/bp-ar-desktop-02-1440.webp"
+  },
+  "bp-en-desktop-03": {
+    "id": "bp-en-desktop-03",
+    "alt": "BeautyPick for Creators in English: the creator landing page with sign-in and sign-up.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAgCdASoUAA0APu1iqU2ppaQiMAgBMB2JaWjZADdYAAD+8KlI9vNq5Hr2OXAAAAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/beautypick/bp-en-desktop-03-960.avif 960w, /media/beautypick/bp-en-desktop-03-1440.avif 1440w, /media/beautypick/bp-en-desktop-03-2160.avif 2160w, /media/beautypick/bp-en-desktop-03-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/beautypick/bp-en-desktop-03-960.webp 960w, /media/beautypick/bp-en-desktop-03-1440.webp 1440w, /media/beautypick/bp-en-desktop-03-2160.webp 2160w, /media/beautypick/bp-en-desktop-03-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/beautypick/bp-en-desktop-03-1440.webp"
+  },
+  "bp-ar-desktop-03": {
+    "id": "bp-ar-desktop-03",
+    "alt": "BeautyPick for Creators in Arabic: the creator landing page, mirrored right to left.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAABQAwCdASoUAA0APu1iqk2ppaQiMAgBMB2JaQAAW+y4MmggAAD+83QbqiflbmpNqoAAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/beautypick/bp-ar-desktop-03-960.avif 960w, /media/beautypick/bp-ar-desktop-03-1440.avif 1440w, /media/beautypick/bp-ar-desktop-03-2160.avif 2160w, /media/beautypick/bp-ar-desktop-03-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/beautypick/bp-ar-desktop-03-960.webp 960w, /media/beautypick/bp-ar-desktop-03-1440.webp 1440w, /media/beautypick/bp-ar-desktop-03-2160.webp 2160w, /media/beautypick/bp-ar-desktop-03-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/beautypick/bp-ar-desktop-03-1440.webp"
+  },
+  "bp-en-mobile-01": {
+    "id": "bp-en-mobile-01",
+    "alt": "BeautyPick home page in English on a phone.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQBQCdASoUACsAPuFcpk2opSOiNVv4ARAcCWVg61xBjnMteQBQKpAIYoadv5fuSox8GYIvAAD+8c19wFpVbgoFmuNvtLY0cbdwrhvaq642evR5Fb3FPT1KW/1MCHIjp/PABi1E3no2NJ9BFMhuR56Rl2ZNcmsCTkJ0msgA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/beautypick/bp-en-mobile-01-360.avif 360w, /media/beautypick/bp-en-mobile-01-540.avif 540w, /media/beautypick/bp-en-mobile-01-780.avif 780w, /media/beautypick/bp-en-mobile-01-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/beautypick/bp-en-mobile-01-360.webp 360w, /media/beautypick/bp-en-mobile-01-540.webp 540w, /media/beautypick/bp-en-mobile-01-780.webp 780w, /media/beautypick/bp-en-mobile-01-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/beautypick/bp-en-mobile-01-540.webp"
+  },
+  "bp-ar-mobile-01": {
+    "id": "bp-ar-mobile-01",
+    "alt": "BeautyPick home page in Arabic on a phone, mirrored right to left.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBQCdASoUACsAPs1WoU2npSMiOrzIAPAZiWUAgnALenvu7aCV2M7CHRpQXxjYQ4BAAP72BgymUH54wIzIln2QZCrlwVZ6OjSNRDZ2USGfhfNJgL339rRJQIkWoP/qqc+IpDZqTUve9cIP0nLkVdERnebzyAAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/beautypick/bp-ar-mobile-01-360.avif 360w, /media/beautypick/bp-ar-mobile-01-540.avif 540w, /media/beautypick/bp-ar-mobile-01-780.avif 780w, /media/beautypick/bp-ar-mobile-01-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/beautypick/bp-ar-mobile-01-360.webp 360w, /media/beautypick/bp-ar-mobile-01-540.webp 540w, /media/beautypick/bp-ar-mobile-01-780.webp 780w, /media/beautypick/bp-ar-mobile-01-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/beautypick/bp-ar-mobile-01-540.webp"
+  }
+}

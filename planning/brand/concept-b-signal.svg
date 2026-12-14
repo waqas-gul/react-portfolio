@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 120" role="img" aria-labelledby="t">
+  <title id="t">Concept B, Signal: single-weight line monogram with a live terminal</title>
+  <g fill="none" stroke="#E9EAED" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="24,28 46,92 68,44 90,92 112,28"/>
+    <path d="M197.2 38.8 A30 30 0 1 0 206 60 H178"/>
+  </g>
+  <circle cx="178" cy="60" r="7" fill="#5B5BF6"/>
+  <circle cx="178" cy="60" r="2.5" fill="#6FD3E6"/>
+</svg>

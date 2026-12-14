@@ -1,0 +1,135 @@
+{
+  "zone-store-01": {
+    "id": "zone-store-01",
+    "alt": "Zone App Store screenshot, “Own your focus”: a phone showing the Locked In brain state, with a Brain Energy chart for the day.",
+    "note": "From the App Store listing of Zone: Focus & Calm, published by Zone Intelligence Inc. Downloaded 14 December 2026.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABwBQCdASoUACsAPtlYok2oJSMiNUgBABsJaQAAeiAMqCw6c5DS3iP2lDfELjmygsSTbEqAAP7wuyDtmvDC7Nu/lVpUFiXG8f1qYjtO3wSLEvlGpOK9Dgb3dLrTAAAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/zone/zone-store-01-360.avif 360w, /media/zone/zone-store-01-540.avif 540w, /media/zone/zone-store-01-780.avif 780w, /media/zone/zone-store-01-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/zone/zone-store-01-360.webp 360w, /media/zone/zone-store-01-540.webp 540w, /media/zone/zone-store-01-780.webp 780w, /media/zone/zone-store-01-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/zone/zone-store-01-540.webp"
+  },
+  "zone-store-02": {
+    "id": "zone-store-02",
+    "alt": "Zone App Store screenshot, “See your brain, live”: a phone showing the day’s brain states, in flow, running hot and depleted.",
+    "note": "From the App Store listing of Zone: Focus & Calm, published by Zone Intelligence Inc. Downloaded 14 December 2026.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQBACdASoUACsAPu1mp02pqqOiMBqqqVAdiWcAAKsCqecXNIVJdzx0xjIFUwAA/vB0Zn8S+razwfsTcDp5Q/v3mv9MS4PDg2BUhi7rIigyWto83Fn7b3a6AAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/zone/zone-store-02-360.avif 360w, /media/zone/zone-store-02-540.avif 540w, /media/zone/zone-store-02-780.avif 780w, /media/zone/zone-store-02-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/zone/zone-store-02-360.webp 360w, /media/zone/zone-store-02-540.webp 540w, /media/zone/zone-store-02-780.webp 780w, /media/zone/zone-store-02-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/zone/zone-store-02-540.webp"
+  },
+  "zone-store-03": {
+    "id": "zone-store-03",
+    "alt": "Zone App Store screenshot, “Just say it out loud”: a spoken note to Zaine, the AI coach, about the day’s work.",
+    "note": "From the App Store listing of Zone: Focus & Calm, published by Zone Intelligence Inc. Downloaded 14 December 2026.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBQCdASoUACsAPu1oq0+ppiOiKrgMATAdiWcAAGBIO6Xtqo5uLKylievMcRGAgr0e/b8iwAD+8qPqe9ulgno5qZc6b2jfnpa3oRE/xWIfhz0xdeMq/d9KF/amx1oJAHbOf4q1cFue3F46eM84qdN7WDP5ZgvZ+XuTvUDnQAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/zone/zone-store-03-360.avif 360w, /media/zone/zone-store-03-540.avif 540w, /media/zone/zone-store-03-780.avif 780w, /media/zone/zone-store-03-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/zone/zone-store-03-360.webp 360w, /media/zone/zone-store-03-540.webp 540w, /media/zone/zone-store-03-780.webp 780w, /media/zone/zone-store-03-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/zone/zone-store-03-540.webp"
+  },
+  "zone-store-04": {
+    "id": "zone-store-04",
+    "alt": "Zone App Store screenshot, “Built around your brain”: today’s tasks with their time and energy cost, and a button to accept the plan.",
+    "note": "From the App Store listing of Zone: Focus & Calm, published by Zone Intelligence Inc. Downloaded 14 December 2026.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwBQCdASoUACsAPu1uqlCppqOiqrgMATAdiWkAAGBH1sDQ7OyF5RNOrH7J2yNrDvL+6jgAAP71Z4L9AyyVWt9nH2IWOnTkbKD/S9cW//w1FsT4HNqzW/7TCibYOBXRhd/bCIbMyI0/6GI3Cr+QlWmTAAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/zone/zone-store-04-360.avif 360w, /media/zone/zone-store-04-540.avif 540w, /media/zone/zone-store-04-780.avif 780w, /media/zone/zone-store-04-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/zone/zone-store-04-360.webp 360w, /media/zone/zone-store-04-540.webp 540w, /media/zone/zone-store-04-780.webp 780w, /media/zone/zone-store-04-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/zone/zone-store-04-540.webp"
+  },
+  "zone-store-05": {
+    "id": "zone-store-05",
+    "alt": "Zone App Store screenshot, “Right task, right moment”: today’s schedule, with the next task marked as a perfect match.",
+    "note": "From the App Store listing of Zone: Focus & Calm, published by Zone Intelligence Inc. Downloaded 14 December 2026.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoUACsAPu1oq04ppiQiKqwBMB2JaQAAUwXNBjSMbRMPUt7pAAD+78mUuo20Jakhjy46AGbJFRlg1bsjEVQNUwMopjri/ZZaEYLE5YKi5gIAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/zone/zone-store-05-360.avif 360w, /media/zone/zone-store-05-540.avif 540w, /media/zone/zone-store-05-780.avif 780w, /media/zone/zone-store-05-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/zone/zone-store-05-360.webp 360w, /media/zone/zone-store-05-540.webp 540w, /media/zone/zone-store-05-780.webp 780w, /media/zone/zone-store-05-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/zone/zone-store-05-540.webp"
+  },
+  "zone-store-06": {
+    "id": "zone-store-06",
+    "alt": "Zone App Store screenshot, “It adjusts before you crash”: a warning that brain load has stayed near its maximum, with a choice to push through or switch.",
+    "note": "From the App Store listing of Zone: Focus & Calm, published by Zone Intelligence Inc. Downloaded 14 December 2026.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwBACdASoUACsAPu1ep02ppKMiMBqqqTAdiWkAAFMFgtp7Ca6KaJwwmAAA/u8v2hSU7s+/dOJh8PuM0YmkFduGC6pb96YgqynaxES4iCgAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/zone/zone-store-06-360.avif 360w, /media/zone/zone-store-06-540.avif 540w, /media/zone/zone-store-06-780.avif 780w, /media/zone/zone-store-06-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/zone/zone-store-06-360.webp 360w, /media/zone/zone-store-06-540.webp 540w, /media/zone/zone-store-06-780.webp 780w, /media/zone/zone-store-06-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/zone/zone-store-06-540.webp"
+  },
+  "zone-store-07": {
+    "id": "zone-store-07",
+    "alt": "Zone App Store screenshot, “Your brain, in a glance”: five brain states, Locked-In, In-Flow, Running Hot, Drifting and Depleted.",
+    "note": "From the App Store listing of Zone: Focus & Calm, published by Zone Intelligence Inc. Downloaded 14 December 2026.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABwBACdASoUACsAPuleqU2pJSQiNVQMASAdCWUAAJ3qmEHCKk87TVqG/PgYAAD+9Cf09RArAC+cbL4F4e/ATQd9OwPLDo+h1pCmCiOUM6aCfshXBZOzJSqEfoJTt6FWAAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/zone/zone-store-07-360.avif 360w, /media/zone/zone-store-07-540.avif 540w, /media/zone/zone-store-07-780.avif 780w, /media/zone/zone-store-07-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/zone/zone-store-07-360.webp 360w, /media/zone/zone-store-07-540.webp 540w, /media/zone/zone-store-07-780.webp 780w, /media/zone/zone-store-07-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/zone/zone-store-07-540.webp"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "fixmate": {
+    "id": "fx-admin-dashboard",
+    "alt": "FixMate operations dashboard: Dashboard overview",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JaQAAUqppljoAAP6teifMr84VJ5ryEAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-admin-dashboard-960.avif 960w, /media/fixmate/fx-admin-dashboard-1440.avif 1440w, /media/fixmate/fx-admin-dashboard-2160.avif 2160w, /media/fixmate/fx-admin-dashboard-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-admin-dashboard-960.webp 960w, /media/fixmate/fx-admin-dashboard-1440.webp 1440w, /media/fixmate/fx-admin-dashboard-2160.webp 2160w, /media/fixmate/fx-admin-dashboard-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-admin-dashboard-1440.webp"
+  },
+  "buildora": {
+    "id": "bd-dashboard",
+    "alt": "Buildora dashboard for a fictional contractor: cash and bank, receivables, payables, money in and out by month, cost breakdown and project progress.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoUAA0APu1kqk4ppaQiMAgBMB2JZwAAetEN48AA/vB8gcJ7QeLikiEizk4DNlaIAAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/buildora/bd-dashboard-960.avif 960w, /media/buildora/bd-dashboard-1440.avif 1440w, /media/buildora/bd-dashboard-2160.avif 2160w, /media/buildora/bd-dashboard-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/buildora/bd-dashboard-960.webp 960w, /media/buildora/bd-dashboard-1440.webp 1440w, /media/buildora/bd-dashboard-2160.webp 2160w, /media/buildora/bd-dashboard-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/buildora/bd-dashboard-1440.webp"
+  },
+  "restaurant-management-system": {
+    "id": "rms-admin-02",
+    "alt": "RMS orders monitor: every open order on a board from waiting to served, with late and unpaid flags. Order 0015 for table T4, sent from the staff app, is ready.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAgCdASoUAA0APu1iqk2tJaQiMAgBoB2JaQAAe/QAAP7wlB8yH/eUDmJClKs48OehAAAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/rms/rms-admin-02-960.avif 960w, /media/rms/rms-admin-02-1440.avif 1440w, /media/rms/rms-admin-02-2160.avif 2160w, /media/rms/rms-admin-02-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/rms/rms-admin-02-960.webp 960w, /media/rms/rms-admin-02-1440.webp 1440w, /media/rms/rms-admin-02-2160.webp 2160w, /media/rms/rms-admin-02-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/rms/rms-admin-02-1440.webp"
+  },
+  "beautypick": {
+    "id": "bp-en-desktop-01",
+    "alt": "BeautyPick home page in English: headline, product search and beauty categories, laid out left to right.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAwCdASoUAA0APu1kqU2ppaOiMAgBMB2JZwDImCHfxBxC9mgbggAA/u+3QMgzVCt2W8QmvKzPM1as+AAAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/beautypick/bp-en-desktop-01-960.avif 960w, /media/beautypick/bp-en-desktop-01-1440.avif 1440w, /media/beautypick/bp-en-desktop-01-2160.avif 2160w, /media/beautypick/bp-en-desktop-01-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/beautypick/bp-en-desktop-01-960.webp 960w, /media/beautypick/bp-en-desktop-01-1440.webp 1440w, /media/beautypick/bp-en-desktop-01-2160.webp 2160w, /media/beautypick/bp-en-desktop-01-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/beautypick/bp-en-desktop-01-1440.webp"
+  },
+  "fmecc": {
+    "id": "fm-desktop-01",
+    "alt": "FMECC home page: the hero with its background video and the four service tabs.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQAwCdASoUAA0APu1kqU2ppaOiMAgBMB2JZQCdMoAEZwtAAAD+76d37p4i+f5+vlhP6+Ej9o82FwZiyGcjcxZM+I+QAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fmecc/fm-desktop-01-960.avif 960w, /media/fmecc/fm-desktop-01-1440.avif 1440w, /media/fmecc/fm-desktop-01-2160.avif 2160w, /media/fmecc/fm-desktop-01-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fmecc/fm-desktop-01-960.webp 960w, /media/fmecc/fm-desktop-01-1440.webp 1440w, /media/fmecc/fm-desktop-01-2160.webp 2160w, /media/fmecc/fm-desktop-01-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/fmecc/fm-desktop-01-1440.webp"
+  }
+}

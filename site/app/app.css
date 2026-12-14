@@ -1,0 +1,772 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+/* ---------------------------------------------------------------------------------------------
+   Tokens (planning/DESIGN_SYSTEM.md). The default Tailwind palette is removed on purpose.
+   --------------------------------------------------------------------------------------------- */
+@theme {
+  --color-*: initial;
+  --color-obsidian: #0a0b0d;
+  --color-graphite-1: #111317;
+  --color-graphite-2: #191c21;
+  --color-hairline: #272b33;
+  --color-line-ui: #646a76;
+  --color-platinum: #e9eaed;
+  --color-silver: #a9aeb8;
+  --color-steel: #7f8591;
+  --color-paper: #f2f3f4;
+  --color-paper-2: #e6e8eb;
+  --color-ink: #0e1013;
+  --color-ink-2: #4a505a;
+  --color-ink-3: #666c77;
+  --color-marker: #f5e133;
+  --color-signal: #6fd3e6;
+  --color-alert: #ff7a6e;
+  --color-alert-on-paper: #b3261e;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: "Archivo Variable", "Archivo Fallback", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", monospace;
+
+  --breakpoint-*: initial;
+  --breakpoint-md: 45rem; /* 720 px */
+  --breakpoint-lg: 68.75rem; /* 1100 px */
+  --breakpoint-xl: 90rem; /* 1440 px */
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Size-adjusted fallback so the swap to Archivo does not shift layout (calibrated in tests). */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 101%;
+  ascent-override: 87%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --bg: var(--color-obsidian);
+  --text: var(--color-platinum);
+  --text-2: var(--color-silver);
+  --text-3: var(--color-steel);
+  --line: var(--color-hairline);
+  --header-h: 64px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --col-gap: clamp(16px, 2vw, 32px);
+  --maxw: 1360px;
+  --d-press: 120ms;
+  --d-hover: 200ms;
+  --d-menu: 320ms;
+  --d-reveal: 600ms;
+  --d-hero: 900ms;
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --header-h: 72px;
+  }
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  min-height: 100svh;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+@media (min-width: 720px) {
+  body {
+    font-size: 1.0625rem;
+  }
+}
+
+::selection {
+  background: var(--color-marker);
+  color: var(--color-ink);
+}
+
+/* One static grain tile at about 3% on dark grounds. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 100;
+  padding: 12px 16px;
+  background: var(--color-platinum);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Layout
+   --------------------------------------------------------------------------------------------- */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+
+.band {
+  padding-block: 56px;
+}
+@media (min-width: 720px) {
+  .band {
+    padding-block: 64px;
+  }
+}
+@media (min-width: 1100px) {
+  .band {
+    padding-block: 104px;
+  }
+}
+
+.paper {
+  --bg: var(--color-paper);
+  --text: var(--color-ink);
+  --text-2: var(--color-ink-2);
+  --text-3: var(--color-ink-3);
+  --line: #cfd3d9;
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Type
+   --------------------------------------------------------------------------------------------- */
+.t-display {
+  font-size: clamp(2.9rem, 8.6vw, 8.25rem);
+  line-height: 0.9;
+  font-weight: 650;
+  font-stretch: 96%;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@media (min-width: 720px) {
+  .t-display {
+    font-stretch: 108%;
+  }
+}
+@media (min-width: 1100px) {
+  .t-display {
+    font-stretch: 114%;
+  }
+}
+
+.t-chapter {
+  font-size: clamp(2.4rem, 6vw, 5.6rem);
+  line-height: 0.94;
+  font-weight: 640;
+  font-stretch: 100%;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+@media (min-width: 720px) {
+  .t-chapter {
+    font-stretch: 114%;
+  }
+}
+
+.t-title {
+  font-size: clamp(1.9rem, 3.9vw, 3.6rem);
+  line-height: 1;
+  font-weight: 620;
+  font-stretch: 100%;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+@media (min-width: 720px) {
+  .t-title {
+    font-stretch: 112%;
+  }
+}
+
+.t-sub {
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  font-weight: 600;
+  font-stretch: 108%;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.t-h4 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 600;
+  font-stretch: 104%;
+}
+
+.t-lead {
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.5;
+  max-width: 46ch;
+  color: var(--text-2);
+}
+
+.t-body {
+  max-width: 62ch;
+  color: var(--text-2);
+}
+
+.t-small {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.t-label {
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  font-weight: 600;
+  font-stretch: 110%;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.t-value {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-2 {
+  color: var(--text-2);
+}
+.text-3 {
+  color: var(--text-3);
+}
+
+/* "My part" rule: the only place prose is marked. 3 px on dark, 8 px highlighter on paper. */
+.mine {
+  border-left: 3px solid var(--color-marker);
+  padding-left: 16px;
+}
+.paper .mine {
+  border-left-width: 8px;
+}
+.mine strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Text link */
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition:
+    text-decoration-thickness var(--d-hover),
+    text-decoration-color var(--d-hover);
+}
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+button.link {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+/* Quiet link (footer, lists): the underline draws in on hover. */
+.link-quiet {
+  color: var(--text-2);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition:
+    color var(--d-hover),
+    background-size 420ms var(--ease-out);
+}
+.link-quiet:hover {
+  color: var(--text);
+  background-size: 100% 1px;
+}
+/* Outbound link with an arrow that lifts toward its corner. */
+.link-out {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 0;
+  font-weight: 600;
+  font-stretch: 106%;
+  border-bottom: 1px solid var(--line);
+  transition: border-color var(--d-hover);
+}
+.link-out span[aria-hidden] {
+  display: inline-block;
+  transition: transform 320ms var(--ease-out);
+}
+.link-out:hover {
+  border-color: var(--text);
+}
+.link-out:hover span[aria-hidden] {
+  transform: translate(2px, -2px);
+}
+
+/* Chips: technologies, tags, linked projects. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--text-2);
+}
+.chip--link {
+  min-height: 40px;
+  color: var(--text);
+  transition:
+    border-color var(--d-hover),
+    background-color var(--d-hover);
+}
+.chip--link:hover {
+  border-color: var(--text);
+}
+.chip--link span[aria-hidden] {
+  transition: transform 300ms var(--ease-out);
+}
+.chip--link:hover span[aria-hidden] {
+  transform: translateX(3px);
+}
+.tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* "Needs your input": review-build flags for facts only Waqas can confirm. */
+.confirm {
+  margin-top: 28px;
+  max-width: 72ch;
+  padding: 14px 18px 16px;
+  border: 1px dashed color-mix(in srgb, var(--color-marker) 65%, transparent);
+  background: color-mix(in srgb, var(--color-marker) 5%, transparent);
+}
+.confirm__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+.confirm__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-marker);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-marker) 22%, transparent);
+}
+.confirm ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  padding-left: 18px;
+  list-style: square;
+  color: var(--text-2);
+}
+.confirm li::marker {
+  color: var(--color-marker);
+}
+.paper .confirm {
+  border-color: #8c7d00;
+  background: #fbf5c8;
+}
+.paper .confirm li::marker {
+  color: #8c7d00;
+}
+.missing {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px dashed var(--color-marker);
+  color: var(--text-2);
+}
+
+/* Status mark: shape and word, never colour alone. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+.status::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid currentColor;
+}
+.status[data-s="live"]::before {
+  background: currentColor;
+}
+.status[data-s="use"]::before {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.status[data-s="dev"]::before {
+  border-style: dashed;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------------------------------------- */
+.btn {
+  --h: 52px;
+  --wipe: var(--color-platinum);
+  --on-wipe: var(--color-obsidian);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: var(--h);
+  padding: 0 24px;
+  font: inherit;
+  font-weight: 600;
+  font-stretch: 106%;
+  font-size: 1rem;
+  line-height: 1.15;
+  border: 1px solid var(--color-line-ui);
+  border-radius: 2px;
+  color: var(--text);
+  background: transparent;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    border-color var(--d-hover),
+    color 260ms var(--ease-out),
+    box-shadow 360ms var(--ease-out),
+    translate 650ms var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn .arr {
+  display: inline-block;
+}
+/* The arrow slides out of the button and comes back in from the other side. */
+.motion-ok .btn:hover .arr {
+  animation: arr-through 560ms var(--ease-out);
+}
+.motion-ok .btn[data-dir="down"]:hover .arr {
+  animation-name: arr-down;
+}
+@keyframes arr-through {
+  0% {
+    transform: none;
+  }
+  42% {
+    transform: translateX(130%);
+    opacity: 0;
+  }
+  43% {
+    transform: translateX(-130%);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes arr-down {
+  0% {
+    transform: none;
+  }
+  42% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+  43% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+/* Fill wipes up from the bottom edge on hover: a precise, mechanical press-in. */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--wipe);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 420ms var(--ease-out);
+}
+.btn:hover {
+  color: var(--on-wipe);
+  border-color: var(--wipe);
+}
+.btn:hover::before {
+  transform: scaleY(1);
+}
+.btn:active {
+  scale: 0.98;
+}
+/* Primary: the marker yellow, the one strong colour on the site. */
+.btn-primary {
+  background: var(--color-marker);
+  color: var(--color-ink);
+  border-color: var(--color-marker);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 28px -16px rgba(245, 225, 51, 0.55);
+}
+.btn-primary:hover {
+  color: var(--color-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 16px 36px -18px rgba(233, 234, 237, 0.45);
+}
+/* On paper the secondary fills with ink; the primary is ink, and its wipe brings the yellow in. */
+.paper .btn {
+  --wipe: var(--color-ink);
+  --on-wipe: var(--color-paper);
+  border-color: #8b919c;
+}
+.paper .btn.btn-primary {
+  --wipe: var(--color-marker);
+  --on-wipe: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+  box-shadow: none;
+}
+.paper .btn.btn-primary:hover {
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+/* Quiet: text with a rule that draws out under it. */
+.btn.btn-quiet {
+  --h: 44px;
+  padding: 0 2px;
+  border-color: transparent;
+  overflow: visible;
+}
+.btn.btn-quiet::before {
+  inset: auto 0 9px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.3);
+  transform-origin: 0 50%;
+}
+.btn.btn-quiet:hover {
+  color: var(--text);
+  border-color: transparent;
+}
+.btn.btn-quiet:hover::before {
+  transform: scaleX(1);
+}
+/* Magnetic buttons (M-12): they lean toward a fine pointer and spring back. */
+.magnetic {
+  translate: var(--mx, 0px) var(--my, 0px);
+}
+.magnetic:not(.btn) {
+  transition: translate 650ms var(--ease-spring);
+}
+html:not(.motion-ok) .magnetic {
+  translate: none;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Entrance and reveals (only when motion is allowed: html.motion-ok is set before first paint)
+   --------------------------------------------------------------------------------------------- */
+@keyframes rise {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0.001;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.word {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+.word > span {
+  display: inline-block;
+}
+.motion-ok .word > span {
+  animation: rise 820ms var(--ease-out) both;
+  animation-delay: calc(40ms + var(--i, 0) * 55ms);
+}
+.motion-ok [data-enter] {
+  /* "backwards", not "both": once finished, the element's own opacity (scroll fade) applies again. */
+  animation: fade-up 620ms var(--ease-out) backwards;
+  animation-delay: var(--delay, 200ms);
+}
+
+/* Shared scroll reveal (one IntersectionObserver, see app/lib/reveal.ts). */
+.motion-ok [data-reveal] {
+  opacity: 0.001;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity var(--d-reveal) var(--ease-out),
+    transform var(--d-reveal) var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+.motion-ok [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+.motion-ok [data-mask] {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1100ms var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+.motion-ok [data-mask].is-in {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Page transitions (View Transitions API through React Router's viewTransition)
+   --------------------------------------------------------------------------------------------- */
+/* The old page settles back and dims; the new one rises over it behind a clean horizontal edge.
+   Shared names (project titles and media) morph between the two. */
+::view-transition-old(root) {
+  animation: vt-out 560ms var(--ease-in-out) both;
+}
+::view-transition-new(root) {
+  animation: vt-in 760ms var(--ease-out) both;
+}
+::view-transition-group(*) {
+  animation-duration: 720ms;
+  animation-timing-function: var(--ease-out);
+}
+@keyframes vt-out {
+  to {
+    transform: translate3d(0, -2.5%, 0) scale(0.985);
+    filter: brightness(0.45);
+  }
+}
+@keyframes vt-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translate3d(0, 7%, 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 10;
+}
+/* Filtering the project index: only the rows move. */
+html.vt-filter::view-transition-old(root),
+html.vt-filter::view-transition-new(root) {
+  animation: none;
+}
+html.vt-filter::view-transition-group(*) {
+  animation-duration: 460ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+html[data-motion="off"]::view-transition-group(*),
+html[data-motion="off"]::view-transition-old(*),
+html[data-motion="off"]::view-transition-new(*) {
+  animation: none !important;
+}

@@ -1,0 +1,192 @@
+{
+  "bd-dashboard": {
+    "id": "bd-dashboard",
+    "alt": "Buildora dashboard for a fictional contractor: cash and bank, receivables, payables, money in and out by month, cost breakdown and project progress.",
+    "note": "Local build of the client's app with a fictional demo company. No client data.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoUAA0APu1kqk4ppaQiMAgBMB2JZwAAetEN48AA/vB8gcJ7QeLikiEizk4DNlaIAAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/buildora/bd-dashboard-960.avif 960w, /media/buildora/bd-dashboard-1440.avif 1440w, /media/buildora/bd-dashboard-2160.avif 2160w, /media/buildora/bd-dashboard-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/buildora/bd-dashboard-960.webp 960w, /media/buildora/bd-dashboard-1440.webp 1440w, /media/buildora/bd-dashboard-2160.webp 2160w, /media/buildora/bd-dashboard-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/buildora/bd-dashboard-1440.webp"
+  },
+  "bd-site-report": {
+    "id": "bd-site-report",
+    "alt": "Buildora daily site report: site conditions, work done today and progress by stage.",
+    "note": "Local build of the client's app with a fictional demo company. No client data.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAAAwAwCdASoUAA0APu1mqk4ppaOiMAgBMB2JZwBTAAogjRbgAP7wrDY+FzVKU+77aEVAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/buildora/bd-site-report-960.avif 960w, /media/buildora/bd-site-report-1440.avif 1440w, /media/buildora/bd-site-report-2160.avif 2160w, /media/buildora/bd-site-report-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/buildora/bd-site-report-960.webp 960w, /media/buildora/bd-site-report-1440.webp 1440w, /media/buildora/bd-site-report-2160.webp 2160w, /media/buildora/bd-site-report-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/buildora/bd-site-report-1440.webp"
+  },
+  "bd-quotation": {
+    "id": "bd-quotation",
+    "alt": "A quotation printed by Buildora in English and Arabic, with line items, VAT and terms. Fictional company and client.",
+    "note": "Local build of the client's app with a fictional demo company. No client data.",
+    "width": 1600,
+    "height": 2264,
+    "placeholder": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAgCdASoUABwAPu1ur1IppiQjqAgBMB2JaQAAPaOgAP7wk1lwEHEC9q9IAAAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/buildora/bd-quotation-480.avif 480w, /media/buildora/bd-quotation-720.avif 720w, /media/buildora/bd-quotation-1080.avif 1080w, /media/buildora/bd-quotation-1600.avif 1600w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/buildora/bd-quotation-480.webp 480w, /media/buildora/bd-quotation-720.webp 720w, /media/buildora/bd-quotation-1080.webp 1080w, /media/buildora/bd-quotation-1600.webp 1600w"
+      }
+    ],
+    "fallback": "/media/buildora/bd-quotation-720.webp"
+  },
+  "bd-invoice": {
+    "id": "bd-invoice",
+    "alt": "A VAT tax invoice printed by Buildora in English and Arabic. Fictional company and client.",
+    "note": "Local build of the client's app with a fictional demo company. No client data.",
+    "width": 1600,
+    "height": 2264,
+    "placeholder": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAgCdASoUABwAPu1ur1KppiQjqAgBMB2JaQAAPaXUAAD+8H/QZCoWbGGSk4uuQAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/buildora/bd-invoice-480.avif 480w, /media/buildora/bd-invoice-720.avif 720w, /media/buildora/bd-invoice-1080.avif 1080w, /media/buildora/bd-invoice-1600.avif 1600w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/buildora/bd-invoice-480.webp 480w, /media/buildora/bd-invoice-720.webp 720w, /media/buildora/bd-invoice-1080.webp 1080w, /media/buildora/bd-invoice-1600.webp 1600w"
+      }
+    ],
+    "fallback": "/media/buildora/bd-invoice-720.webp"
+  },
+  "bd-receipt": {
+    "id": "bd-receipt",
+    "alt": "A receipt voucher printed by Buildora in English and Arabic. Fictional company and client.",
+    "note": "Local build of the client's app with a fictional demo company. No client data.",
+    "width": 1600,
+    "height": 1129,
+    "placeholder": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAAAQAwCdASoUAA4APu1iqU2ppaQiMAgBMB2JaQAAetEIGAAA/vCXD8vZOgAAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/buildora/bd-receipt-480.avif 480w, /media/buildora/bd-receipt-720.avif 720w, /media/buildora/bd-receipt-1080.avif 1080w, /media/buildora/bd-receipt-1600.avif 1600w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/buildora/bd-receipt-480.webp 480w, /media/buildora/bd-receipt-720.webp 720w, /media/buildora/bd-receipt-1080.webp 1080w, /media/buildora/bd-receipt-1600.webp 1600w"
+      }
+    ],
+    "fallback": "/media/buildora/bd-receipt-720.webp"
+  },
+  "bd-stock": {
+    "id": "bd-stock",
+    "alt": "Buildora stock balances by location: the main store and three project sites.",
+    "note": "Local build of the client's app with a fictional demo company. No client data.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAAAQAwCdASoUAA0APu1iqk2ppaQiMAgBMB2JaQAAetFE0AAA/vCRlwNZ9spYHwAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/buildora/bd-stock-960.avif 960w, /media/buildora/bd-stock-1440.avif 1440w, /media/buildora/bd-stock-2160.avif 2160w, /media/buildora/bd-stock-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/buildora/bd-stock-960.webp 960w, /media/buildora/bd-stock-1440.webp 1440w, /media/buildora/bd-stock-2160.webp 2160w, /media/buildora/bd-stock-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/buildora/bd-stock-1440.webp"
+  },
+  "bd-budget": {
+    "id": "bd-budget",
+    "alt": "Buildora budget against actual cost by category, flagged when a category reaches 80 percent.",
+    "note": "Local build of the client's app with a fictional demo company. No client data.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAgCdASoUAA0APu1iqU2ppaOiMAgBMB2JaQAAetCIAAD+8JBaTYKsemo0AA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/buildora/bd-budget-960.avif 960w, /media/buildora/bd-budget-1440.avif 1440w, /media/buildora/bd-budget-2160.avif 2160w, /media/buildora/bd-budget-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/buildora/bd-budget-960.webp 960w, /media/buildora/bd-budget-1440.webp 1440w, /media/buildora/bd-budget-2160.webp 2160w, /media/buildora/bd-budget-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/buildora/bd-budget-1440.webp"
+  },
+  "bd-reports": {
+    "id": "bd-reports",
+    "alt": "Buildora report centre: every report with preview, print, PDF and CSV export.",
+    "note": "Local build of the client's app with a fictional demo company. No client data.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAAAQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JaQAAetFV2AAA/vCWesYq31VHF0AA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/buildora/bd-reports-960.avif 960w, /media/buildora/bd-reports-1440.avif 1440w, /media/buildora/bd-reports-2160.avif 2160w, /media/buildora/bd-reports-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/buildora/bd-reports-960.webp 960w, /media/buildora/bd-reports-1440.webp 1440w, /media/buildora/bd-reports-2160.webp 2160w, /media/buildora/bd-reports-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/buildora/bd-reports-1440.webp"
+  },
+  "bd-audit": {
+    "id": "bd-audit",
+    "alt": "Buildora audit log: backups, daily reports, quotations and receipts, with who made each change.",
+    "note": "Local build of the client's app with a fictional demo company. No client data.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAgCdASoUAA0APu1iqk2ppaQiMAgBMB2JaQAAetFiAAD+8KWOm4pSZZAAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/buildora/bd-audit-960.avif 960w, /media/buildora/bd-audit-1440.avif 1440w, /media/buildora/bd-audit-2160.avif 2160w, /media/buildora/bd-audit-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/buildora/bd-audit-960.webp 960w, /media/buildora/bd-audit-1440.webp 1440w, /media/buildora/bd-audit-2160.webp 2160w, /media/buildora/bd-audit-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/buildora/bd-audit-1440.webp"
+  },
+  "bd-pin": {
+    "id": "bd-pin",
+    "alt": "Buildora asks for a PIN before it opens.",
+    "note": "Local build of the client's app with a fictional demo company. No client data.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAgCdASoUAA0APu1iqU2ppaQiMAgBMB2JaQAAe/QAAP7wj6Q0KAAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/buildora/bd-pin-960.avif 960w, /media/buildora/bd-pin-1440.avif 1440w, /media/buildora/bd-pin-2160.avif 2160w, /media/buildora/bd-pin-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/buildora/bd-pin-960.webp 960w, /media/buildora/bd-pin-1440.webp 1440w, /media/buildora/bd-pin-2160.webp 2160w, /media/buildora/bd-pin-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/buildora/bd-pin-1440.webp"
+  }
+}

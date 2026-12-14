@@ -1,0 +1,17 @@
+{
+  "alt": "Portrait of Waqas Gul",
+  "width": 960,
+  "height": 1200,
+  "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAwCdASoUABkAPu1kqU2ppaQiMAgBMB2JZwAAW+uIcWN85gaAAP7uhA0nSl+ogfQ6PineNM3bIGfMEfJsd708CC1+LkgAAAA=",
+  "sources": [
+    {
+      "type": "image/avif",
+      "srcset": "/media/portrait/waqas-gul-480.avif 480w, /media/portrait/waqas-gul-720.avif 720w, /media/portrait/waqas-gul-960.avif 960w"
+    },
+    {
+      "type": "image/webp",
+      "srcset": "/media/portrait/waqas-gul-480.webp 480w, /media/portrait/waqas-gul-720.webp 720w, /media/portrait/waqas-gul-960.webp 960w"
+    }
+  ],
+  "fallback": "/media/portrait/waqas-gul-720.webp"
+}

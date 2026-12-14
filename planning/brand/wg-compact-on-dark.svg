@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+  <title id="t">Compact mark: W with the yellow stroke as an underline, for small sizes</title>
+  <polygon points="72.75,78 87.75,78 108,18 93,18" fill="#AEB3BD"/>
+  <polygon points="52.5,18 67.5,18 87.75,78 72.75,78" fill="#E9EAED"/>
+  <polygon points="32.25,78 47.25,78 67.5,18 52.5,18" fill="#AEB3BD"/>
+  <polygon points="12,18 27,18 47.25,78 32.25,78" fill="#E9EAED"/>
+  <rect x="12" y="90" width="96" height="12" fill="#F5E133"/>
+</svg>
