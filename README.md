@@ -1,50 +1,39 @@
-# 🌐 Modern Developer Portfolio
+# Waqas Gul · Portfolio
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/6b8f8b9a-1b9a-4b1a-8b0a-5b0a9b0a8b0a/deploy-status)](https://app.netlify.com/sites/wgdeveloper/deploys)
-[![React](https://img.shields.io/badge/React-18.2-%2361DAFB)](https://reactjs.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.3-%2306B6D4)](https://tailwindcss.com/)
+The source of [wgdeveloper.netlify.app](https://wgdeveloper.netlify.app/), the portfolio of Waqas Gul,
+a full-stack software engineer working across web, mobile, desktop and cloud.
 
-A high-performance portfolio website built with React.js and Tailwind CSS, featuring modern design principles and optimal user experience.
+| Path | Contents |
+| --- | --- |
+| `site/` | The website: React Router (pre-rendered, no server), React 19, TypeScript, Tailwind CSS, GSAP and Three.js |
+| `planning/` | The design and engineering plans the site was built from |
+| `netlify.toml` | Build and hosting settings for Netlify |
 
-## 🎥 Live Demo
+## Run it locally
 
-[![Portfolio Screenshot](/screenshot.png)](https://wgdeveloper.netlify.app/)
+Node 22.22 or later (`site/.nvmrc`).
 
-[![Visit Portfolio](https://img.shields.io/badge/VISIT_PORTFOLIO-Netlify-success)](https://wgdeveloper.netlify.app/)
+```sh
+cd site
+npm ci
+npm run dev       # development server
+npm run build     # production build in site/build/client
+npm run preview   # serves that build at http://127.0.0.1:4173
+```
 
-## ✨ Key Features
+## Deployment
 
-- **Lightning Fast Performance** (90+ Lighthouse score)
-- **Fully Responsive Design** (Mobile-first approach)
-- **Modern UI/UX** with Tailwind CSS
-- **Interactive Project Showcase**
-- **Contact Form** with email integration
-- **Dark/Light Mode Toggle** (System preference aware)
-- **SEO Optimized** (React Helmet)
-- **Smooth Animations** (Framer Motion)
+Netlify builds `main` from `site/` with `npm run build` and publishes `site/build/client`. Only the
+production build can be indexed by search engines. Deploy previews and branch deploys stay noindex.
 
-## 🚀 Technologies Used
+## Branches
 
-### Frontend
-- React.js (Functional Components + Hooks)
-- Tailwind CSS (Utility-first styling)
-- React Router (Navigation)
-- Framer Motion (Animations)
-- React Icons (SVG icons)
-- React Helmet (SEO management)
+- `main`: the live site.
+- `version_3`: this portfolio, merged into `main`.
+- `version_2`: the previous portfolio (React, Vite and Tailwind CSS), kept unchanged.
+- `develop` and `verion_1`: earlier work, kept unchanged.
 
-### Backend (Optional)
-- FormSubmit/Netlify Forms (Contact form handling)
+## Rights
 
-### Development Tools
-- Vite (Build tool)
-- ESLint + Prettier (Code quality)
-- Git (Version control)
-- Netlify (Hosting & CI/CD)
-
-## 📦 Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/waqas-gul/react-portfolio
-   cd portfolio
+The code is shared for reference. Screenshots of client and company products belong to their
+owners and are shown with their permission. The photograph and the CV are personal.

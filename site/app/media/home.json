@@ -1,0 +1,164 @@
+{
+  "fx-admin-dashboard": {
+    "id": "fx-admin-dashboard",
+    "alt": "FixMate operations dashboard: Dashboard overview",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JaQAAUqppljoAAP6teifMr84VJ5ryEAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-admin-dashboard-960.avif 960w, /media/fixmate/fx-admin-dashboard-1440.avif 1440w, /media/fixmate/fx-admin-dashboard-2160.avif 2160w, /media/fixmate/fx-admin-dashboard-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-admin-dashboard-960.webp 960w, /media/fixmate/fx-admin-dashboard-1440.webp 1440w, /media/fixmate/fx-admin-dashboard-2160.webp 2160w, /media/fixmate/fx-admin-dashboard-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-admin-dashboard-1440.webp"
+  },
+  "fx-customer-booking": {
+    "id": "fx-customer-booking",
+    "alt": "FixMate customer app: Booking status with assigned provider",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoUACsAPu1ur1GppiQipWsxMB2JaWtyABMic4tYAP7wfNk9fr1m221THyWfebgP6jE79c5pOVYAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-customer-booking-360.avif 360w, /media/fixmate/fx-customer-booking-540.avif 540w, /media/fixmate/fx-customer-booking-780.avif 780w, /media/fixmate/fx-customer-booking-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-customer-booking-360.webp 360w, /media/fixmate/fx-customer-booking-540.webp 540w, /media/fixmate/fx-customer-booking-780.webp 780w, /media/fixmate/fx-customer-booking-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-customer-booking-540.webp"
+  },
+  "fx-provider-offer": {
+    "id": "fx-provider-offer",
+    "alt": "FixMate provider app: Home with live job offer and countdown",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoUACsAPu1opU2ppqMjMBqqqTAdiWUALv/A397F6q4l/ge13XjgAAD+8UKYNw9VHDrnDTmktHq9bxEAFua1I6pwR5sULGIv3CG9KB5c/cLXIgn5rjO22unHan2xoAAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fixmate/fx-provider-offer-360.avif 360w, /media/fixmate/fx-provider-offer-540.avif 540w, /media/fixmate/fx-provider-offer-780.avif 780w, /media/fixmate/fx-provider-offer-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fixmate/fx-provider-offer-360.webp 360w, /media/fixmate/fx-provider-offer-540.webp 540w, /media/fixmate/fx-provider-offer-780.webp 780w, /media/fixmate/fx-provider-offer-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/fixmate/fx-provider-offer-540.webp"
+  },
+  "bd-dashboard": {
+    "id": "bd-dashboard",
+    "alt": "Buildora dashboard for a fictional contractor: cash and bank, receivables, payables, money in and out by month, cost breakdown and project progress.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoUAA0APu1kqk4ppaQiMAgBMB2JZwAAetEN48AA/vB8gcJ7QeLikiEizk4DNlaIAAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/buildora/bd-dashboard-960.avif 960w, /media/buildora/bd-dashboard-1440.avif 1440w, /media/buildora/bd-dashboard-2160.avif 2160w, /media/buildora/bd-dashboard-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/buildora/bd-dashboard-960.webp 960w, /media/buildora/bd-dashboard-1440.webp 1440w, /media/buildora/bd-dashboard-2160.webp 2160w, /media/buildora/bd-dashboard-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/buildora/bd-dashboard-1440.webp"
+  },
+  "bd-quotation": {
+    "id": "bd-quotation",
+    "alt": "A quotation printed by Buildora in English and Arabic, with line items, VAT and terms. Fictional company and client.",
+    "width": 1600,
+    "height": 2264,
+    "placeholder": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAgCdASoUABwAPu1ur1IppiQjqAgBMB2JaQAAPaOgAP7wk1lwEHEC9q9IAAAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/buildora/bd-quotation-480.avif 480w, /media/buildora/bd-quotation-720.avif 720w, /media/buildora/bd-quotation-1080.avif 1080w, /media/buildora/bd-quotation-1600.avif 1600w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/buildora/bd-quotation-480.webp 480w, /media/buildora/bd-quotation-720.webp 720w, /media/buildora/bd-quotation-1080.webp 1080w, /media/buildora/bd-quotation-1600.webp 1600w"
+      }
+    ],
+    "fallback": "/media/buildora/bd-quotation-720.webp"
+  },
+  "rms-admin-02": {
+    "id": "rms-admin-02",
+    "alt": "RMS orders monitor: every open order on a board from waiting to served, with late and unpaid flags. Order 0015 for table T4, sent from the staff app, is ready.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAgCdASoUAA0APu1iqk2tJaQiMAgBoB2JaQAAe/QAAP7wlB8yH/eUDmJClKs48OehAAAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/rms/rms-admin-02-960.avif 960w, /media/rms/rms-admin-02-1440.avif 1440w, /media/rms/rms-admin-02-2160.avif 2160w, /media/rms/rms-admin-02-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/rms/rms-admin-02-960.webp 960w, /media/rms/rms-admin-02-1440.webp 1440w, /media/rms/rms-admin-02-2160.webp 2160w, /media/rms/rms-admin-02-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/rms/rms-admin-02-1440.webp"
+  },
+  "rms-staff-07": {
+    "id": "rms-staff-07",
+    "alt": "RMS staff app: ready to serve, with order 0015 for table T4 marked ready by the kitchen.",
+    "width": 780,
+    "height": 1732,
+    "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBQCdASoUACwAPu1uslCppqUiqrgKATAdiWUAzcAituFUyFJny/th6fiSHvhetpI874AA/vHPuruz1dOMyScs9J+8kpxXgXEZSsdhRKVESFxOAelJenHsk5/j78QoeCkvwoORpgn2Den1HZxxj0LI55pC7YAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/rms/rms-staff-07-360.avif 360w, /media/rms/rms-staff-07-540.avif 540w, /media/rms/rms-staff-07-780.avif 780w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/rms/rms-staff-07-360.webp 360w, /media/rms/rms-staff-07-540.webp 540w, /media/rms/rms-staff-07-780.webp 780w"
+      }
+    ],
+    "fallback": "/media/rms/rms-staff-07-540.webp"
+  },
+  "bp-en-desktop-01": {
+    "id": "bp-en-desktop-01",
+    "alt": "BeautyPick home page in English: headline, product search and beauty categories, laid out left to right.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAwCdASoUAA0APu1kqU2ppaOiMAgBMB2JZwDImCHfxBxC9mgbggAA/u+3QMgzVCt2W8QmvKzPM1as+AAAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/beautypick/bp-en-desktop-01-960.avif 960w, /media/beautypick/bp-en-desktop-01-1440.avif 1440w, /media/beautypick/bp-en-desktop-01-2160.avif 2160w, /media/beautypick/bp-en-desktop-01-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/beautypick/bp-en-desktop-01-960.webp 960w, /media/beautypick/bp-en-desktop-01-1440.webp 1440w, /media/beautypick/bp-en-desktop-01-2160.webp 2160w, /media/beautypick/bp-en-desktop-01-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/beautypick/bp-en-desktop-01-1440.webp"
+  },
+  "fm-desktop-01": {
+    "id": "fm-desktop-01",
+    "alt": "FMECC home page: the hero with its background video and the four service tabs.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQAwCdASoUAA0APu1kqU2ppaOiMAgBMB2JZQCdMoAEZwtAAAD+76d37p4i+f5+vlhP6+Ej9o82FwZiyGcjcxZM+I+QAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fmecc/fm-desktop-01-960.avif 960w, /media/fmecc/fm-desktop-01-1440.avif 1440w, /media/fmecc/fm-desktop-01-2160.avif 2160w, /media/fmecc/fm-desktop-01-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fmecc/fm-desktop-01-960.webp 960w, /media/fmecc/fm-desktop-01-1440.webp 1440w, /media/fmecc/fm-desktop-01-2160.webp 2160w, /media/fmecc/fm-desktop-01-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/fmecc/fm-desktop-01-1440.webp"
+  }
+}

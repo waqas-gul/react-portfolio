@@ -1,0 +1,173 @@
+{
+  "fm-desktop-01": {
+    "id": "fm-desktop-01",
+    "alt": "FMECC home page: the hero with its background video and the four service tabs.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQAwCdASoUAA0APu1kqU2ppaOiMAgBMB2JZQCdMoAEZwtAAAD+76d37p4i+f5+vlhP6+Ej9o82FwZiyGcjcxZM+I+QAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fmecc/fm-desktop-01-960.avif 960w, /media/fmecc/fm-desktop-01-1440.avif 1440w, /media/fmecc/fm-desktop-01-2160.avif 2160w, /media/fmecc/fm-desktop-01-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fmecc/fm-desktop-01-960.webp 960w, /media/fmecc/fm-desktop-01-1440.webp 1440w, /media/fmecc/fm-desktop-01-2160.webp 2160w, /media/fmecc/fm-desktop-01-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/fmecc/fm-desktop-01-1440.webp"
+  },
+  "fm-desktop-02": {
+    "id": "fm-desktop-02",
+    "alt": "FMECC process section: a 3D lattice tower part-way through assembling, at step 3 of 5.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAgCdASoUAA0APu1iqU2ppaQiMAgBMB2JZQAAfj4AAP7wcnlpHBXh16MTb9TTVwEl5ghShH3VPAAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fmecc/fm-desktop-02-960.avif 960w, /media/fmecc/fm-desktop-02-1440.avif 1440w, /media/fmecc/fm-desktop-02-2160.avif 2160w, /media/fmecc/fm-desktop-02-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fmecc/fm-desktop-02-960.webp 960w, /media/fmecc/fm-desktop-02-1440.webp 1440w, /media/fmecc/fm-desktop-02-2160.webp 2160w, /media/fmecc/fm-desktop-02-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/fmecc/fm-desktop-02-1440.webp"
+  },
+  "fm-desktop-03": {
+    "id": "fm-desktop-03",
+    "alt": "FMECC process section: the 3D lattice tower complete with antennas, at step 5 of 5.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAwAwCdASoUAA0APu1iqk4ppaQiMAgBMB2JZwDE2DBhfKkYAP7wnVuWiWm4TQfm+QQgAAAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fmecc/fm-desktop-03-960.avif 960w, /media/fmecc/fm-desktop-03-1440.avif 1440w, /media/fmecc/fm-desktop-03-2160.avif 2160w, /media/fmecc/fm-desktop-03-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fmecc/fm-desktop-03-960.webp 960w, /media/fmecc/fm-desktop-03-1440.webp 1440w, /media/fmecc/fm-desktop-03-2160.webp 2160w, /media/fmecc/fm-desktop-03-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/fmecc/fm-desktop-03-1440.webp"
+  },
+  "fm-desktop-04": {
+    "id": "fm-desktop-04",
+    "alt": "FMECC building construction page: a 3D massing model rising floor by floor as the page scrolls, labelled by the site as an illustrative model.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZwC7AC0H2BASQAD+8IvwZQLnQityCYH4de8qHKoAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fmecc/fm-desktop-04-960.avif 960w, /media/fmecc/fm-desktop-04-1440.avif 1440w, /media/fmecc/fm-desktop-04-2160.avif 2160w, /media/fmecc/fm-desktop-04-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fmecc/fm-desktop-04-960.webp 960w, /media/fmecc/fm-desktop-04-1440.webp 1440w, /media/fmecc/fm-desktop-04-2160.webp 2160w, /media/fmecc/fm-desktop-04-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/fmecc/fm-desktop-04-1440.webp"
+  },
+  "fm-desktop-05": {
+    "id": "fm-desktop-05",
+    "alt": "FMECC telecom tower rollout page: title, quotation button and tower photograph.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 2880,
+    "height": 1800,
+    "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoUAA0APu1orU6ppiSiMAgBMB2JYwCdACHMvyueBqfv6AD+7IzzlCGyLbJe6cnlWo9xAAZ0AW4uBFU11aDezSnutCxbXmoiu7U/VHzNM/gAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fmecc/fm-desktop-05-960.avif 960w, /media/fmecc/fm-desktop-05-1440.avif 1440w, /media/fmecc/fm-desktop-05-2160.avif 2160w, /media/fmecc/fm-desktop-05-2880.avif 2880w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fmecc/fm-desktop-05-960.webp 960w, /media/fmecc/fm-desktop-05-1440.webp 1440w, /media/fmecc/fm-desktop-05-2160.webp 2160w, /media/fmecc/fm-desktop-05-2880.webp 2880w"
+      }
+    ],
+    "fallback": "/media/fmecc/fm-desktop-05-1440.webp"
+  },
+  "fm-mobile-01": {
+    "id": "fm-mobile-01",
+    "alt": "FMECC home page on a phone: the hero with a still image in place of the video.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADQBQCdASoUACsAPu1kpU4ppaMiMBqqqTAdiUAYU2o4AzJxlPftojmJqkb/T8evkhLYMJCf72sAAP2crMrWjiAgKiUMdessQoRKprUU3jVWtzP8n6mO1EkIfU2j9gfaPq6iNujUffr0X+k2F6bBALYjkaVfhgQcmgYXLdIrGUry2FZFL/Ky0fCCltjcdoQAAAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fmecc/fm-mobile-01-360.avif 360w, /media/fmecc/fm-mobile-01-540.avif 540w, /media/fmecc/fm-mobile-01-780.avif 780w, /media/fmecc/fm-mobile-01-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fmecc/fm-mobile-01-360.webp 360w, /media/fmecc/fm-mobile-01-540.webp 540w, /media/fmecc/fm-mobile-01-780.webp 780w, /media/fmecc/fm-mobile-01-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/fmecc/fm-mobile-01-540.webp"
+  },
+  "fm-mobile-02": {
+    "id": "fm-mobile-02",
+    "alt": "FMECC process section on a phone: the 3D tower pinned at the top while the steps scroll beneath.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoUACsAPu1grk+ppSSiMBVaqTAdiWMAyJg4dD8YPI8jc2QSRRavUsBHcAD+8v99+KJ2HR0++lvg19l0frwoZ3qhuGpRGrNNPCQmdZeUvPac6SonYzhcqSFeDEGOPhrR8HAAAA==",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fmecc/fm-mobile-02-360.avif 360w, /media/fmecc/fm-mobile-02-540.avif 540w, /media/fmecc/fm-mobile-02-780.avif 780w, /media/fmecc/fm-mobile-02-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fmecc/fm-mobile-02-360.webp 360w, /media/fmecc/fm-mobile-02-540.webp 540w, /media/fmecc/fm-mobile-02-780.webp 780w, /media/fmecc/fm-mobile-02-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/fmecc/fm-mobile-02-540.webp"
+  },
+  "fm-mobile-03": {
+    "id": "fm-mobile-03",
+    "alt": "FMECC on a phone: a drag-to-compare figure between a concept drawing and an illustrative construction stage.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 1170,
+    "height": 2532,
+    "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQBACdASoUACsAPt1cok2opSMiNUgBEBuJZwDN/EBr/9POFnDh23/9KFWuAP7wsvCDlHhxdRpD3Kt+bB5DwXqg9vgpdGHm67W8T33wC/Xjt3di5lPe4M/Bw3LB+b+jo5PNAcPnAAA=",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fmecc/fm-mobile-03-360.avif 360w, /media/fmecc/fm-mobile-03-540.avif 540w, /media/fmecc/fm-mobile-03-780.avif 780w, /media/fmecc/fm-mobile-03-1170.avif 1170w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fmecc/fm-mobile-03-360.webp 360w, /media/fmecc/fm-mobile-03-540.webp 540w, /media/fmecc/fm-mobile-03-780.webp 780w, /media/fmecc/fm-mobile-03-1170.webp 1170w"
+      }
+    ],
+    "fallback": "/media/fmecc/fm-mobile-03-540.webp"
+  },
+  "fm-tower-poster": {
+    "id": "fm-tower-poster",
+    "alt": "FMECC telecom tower page: the 3D tower at the start of its assembly sequence.",
+    "note": "Captured from the client’s live site, 11 December 2026.",
+    "width": 1440,
+    "height": 900,
+    "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZQC7ACKfANqkOitUjAAA/kE5rsz/WnNjSgS5fkOrHPWH4Lx6vwh8WT4kUQAA",
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcset": "/media/fmecc/fm-tower-poster-960.avif 960w, /media/fmecc/fm-tower-poster-1440.avif 1440w"
+      },
+      {
+        "type": "image/webp",
+        "srcset": "/media/fmecc/fm-tower-poster-960.webp 960w, /media/fmecc/fm-tower-poster-1440.webp 1440w"
+      }
+    ],
+    "fallback": "/media/fmecc/fm-tower-poster-1440.webp"
+  }
+}

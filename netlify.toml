@@ -1,0 +1,27 @@
+# Netlify builds the portfolio from site/. These settings override the ones in the Netlify UI.
+[build]
+  base = "site"
+  command = "npm run build"
+  # Relative to the base directory: site/build/client. Node comes from site/.nvmrc.
+  publish = "build/client"
+
+[build.environment]
+  # No review notes in any Netlify build.
+  VITE_REVIEW_NOTES = "0"
+
+# Only production may be indexed. Deploy previews and branch deploys keep noindex on every page.
+[context.production.environment]
+  VITE_INDEXABLE = "1"
+
+# Hashed build assets never change under the same name.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+  <title id="t">Favicon: compact mark on an obsidian tile</title>
+  <rect width="120" height="120" rx="22" fill="#0A0B0D"/>
+  <!-- Flat platinum at this size: the two-tone fold is lost below about 32 px. -->
+  <g fill="#E9EAED">
+    <polygon points="16,24 32,24 49.5,76 33.5,76"/>
+    <polygon points="33.5,76 49.5,76 68,24 52,24"/>
+    <polygon points="52,24 68,24 86.5,76 70.5,76"/>
+    <polygon points="70.5,76 86.5,76 104,24 88,24"/>
+  </g>
+  <rect x="16" y="86" width="88" height="13" fill="#F5E133"/>
+</svg>
