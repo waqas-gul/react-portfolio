@@ -4,7 +4,9 @@
 import { copyFile, readdir, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync, brotliCompressSync } from "node:zlib";
-import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { CARD, cardAlt, cardFor, cardName, pngSize, readManifest, titleOf } from "./og-cards.mjs";
 
 const client = "build/client";
 await copyFile(join(client, "404/index.html"), join(client, "404.html"));
@@ -49,6 +51,64 @@ if (!indexable) writeFileSync(join(client, "_headers"), "/*\n  X-Robots-Tag: noi
 console.log(
   `${urls.length} pages in sitemap.xml; ${indexable ? "indexable (production)" : "noindex (not production)"}.`,
 );
+
+// Link previews. LinkedIn, WhatsApp, Slack and X read these tags from the served HTML and run no
+// script, so they are written into each pre-rendered page here, beside its canonical link, rather
+// than rendered by React (which leaves extra <meta> in <head> alone when it hydrates). Each card is
+// drawn by `npm run og`; the build stops if one is missing or shows an old title. The `v` query
+// changes with the image, so a preview cached by a network is fetched again.
+const attr = (s) =>
+  s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const drawn = readManifest();
+const homeTitle = titleOf(readFileSync(join(client, "index.html"), "utf8"));
+const stale = [];
+let tagged = 0;
+for (const f of (await walk(client)).filter((f) => f.endsWith("index.html"))) {
+  let html = readFileSync(f, "utf8");
+  const link = /<link rel="canonical" href="([^"]+)"\/?>/.exec(html);
+  if (!link) continue;
+  const url = link[1];
+  const name = cardName(new URL(url).pathname);
+  const title = titleOf(html);
+  const card = cardFor(url, title, homeTitle);
+  const file = join(client, "og", `${name}.png`);
+  const png = existsSync(file) ? readFileSync(file) : null;
+  const size = png && pngSize(png);
+  if (
+    !size ||
+    size.width !== CARD.width ||
+    size.height !== CARD.height ||
+    JSON.stringify(drawn[name]) !== JSON.stringify(card)
+  ) {
+    stale.push(new URL(url).pathname);
+    continue;
+  }
+  const version = createHash("sha256").update(png).digest("hex").slice(0, 10);
+  const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? "";
+  const tags = [
+    ["property", "og:type", "website"],
+    ["property", "og:site_name", attr(homeTitle.split(" · ")[0])],
+    ["property", "og:url", url],
+    ["property", "og:title", attr(title)],
+    ["property", "og:description", description],
+    ["property", "og:image", `${new URL(`/og/${name}.png`, url)}?v=${version}`],
+    ["property", "og:image:width", String(CARD.width)],
+    ["property", "og:image:height", String(CARD.height)],
+    ["property", "og:image:alt", attr(cardAlt(card))],
+    ["name", "twitter:card", "summary_large_image"],
+  ];
+  html = html.replace(
+    link[0],
+    link[0] + tags.map(([k, key, value]) => `<meta ${k}="${key}" content="${value}"/>`).join(""),
+  );
+  writeFileSync(f, html);
+  tagged++;
+}
+if (stale.length)
+  throw new Error(
+    `Link preview cards are missing or out of date for ${stale.join(", ")}: run npm run og.`,
+  );
+console.log(`${tagged} pages carry link preview tags and their card.`);
 
 // Size report (compressed), so budgets are visible on every build.
 const files = (await walk(client)).filter((f) => /\.(js|css|html)$/.test(f));

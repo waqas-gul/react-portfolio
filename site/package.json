@@ -19,6 +19,7 @@
     "portrait": "node scripts/media.mjs portrait",
     "media": "node scripts/media.mjs",
     "cv": "node scripts/cv.mjs",
+    "og": "react-router build && node scripts/og.mjs",
     "shots": "node scripts/shots.mjs",
     "lh": "node scripts/lh.mjs"
   },

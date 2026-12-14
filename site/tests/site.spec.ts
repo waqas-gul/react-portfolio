@@ -232,6 +232,116 @@ test.describe("every page", () => {
       expect((description ?? "").length, `${path} description`).toBeGreaterThan(40);
     }
   });
+
+  // What LinkedIn, WhatsApp, Slack and X read from the served HTML: they run no JavaScript.
+  test("each page has its own link preview: tags and a 1200 × 630 card", async ({
+    request,
+  }, info) => {
+    test.skip(info.project.name !== "desktop", "one run is enough");
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
+    expect(paths.length).toBe(TOTAL_PROJECTS + 6);
+    const cards = new Set<string>();
+    for (const path of paths) {
+      const html = await (await request.get(path)).text();
+      const tag = (key: string) =>
+        new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`).exec(html)?.[1];
+      const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
+      expect(tag("og:title"), path).toBe(/<title>([^<]*)<\/title>/.exec(html)?.[1]);
+      expect(tag("og:description"), path).toBe(tag("description"));
+      expect(tag("og:url"), path).toBe(canonical);
+      expect(tag("og:type"), path).toBe("website");
+      expect(tag("og:site_name"), path).toBe("Waqas Gul");
+      expect(tag("twitter:card"), path).toBe("summary_large_image");
+      expect([tag("og:image:width"), tag("og:image:height")], path).toEqual(["1200", "630"]);
+      expect(tag("og:image:alt") ?? "", path).toMatch(/Waqas Gul/);
+      const image = new URL(tag("og:image") ?? "", "http://missing.invalid");
+      expect(image.origin, `${path} card address is absolute`).toBe(new URL(canonical!).origin);
+      cards.add(image.pathname);
+      const png = await request.get(image.pathname);
+      expect(png.status(), `${path} card`).toBe(200);
+      expect(png.headers()["content-type"]).toBe("image/png");
+      const bytes = await png.body();
+      expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], `${path} card size`).toEqual([
+        1200, 630,
+      ]);
+    }
+    expect(cards.size, "one card per page").toBe(paths.length);
+  });
+});
+
+// M-04: where a dark band meets a paper band, the outgoing band holds for the last 30% of a screen
+// while the next slides over it. Desktop with motion only.
+test.describe("section transitions", () => {
+  const frame = (page: Page) =>
+    page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const holds = (page: Page) =>
+    page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter((a) => (a as CSSAnimation).animationName === "band-hold")
+        .map((a) => ((a.effect as KeyframeEffect).target as HTMLElement).className),
+    );
+
+  for (const [path, selector] of [
+    ["/experience", "section.timeline"],
+    ["/", "section.work"],
+  ] as const) {
+    test(`${path}: the dark band holds while the paper band slides over it`, async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== "desktop", "the full-motion desktop layout");
+      await page.goto(path);
+      const at = async (top: number) => {
+        await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+        await frame(page);
+        return page.evaluate((sel) => {
+          const band = document.querySelector(sel)!;
+          const sheet = band.nextElementSibling!;
+          const hit = document.elementFromPoint(innerWidth / 2, innerHeight - 30);
+          return {
+            band: band.getBoundingClientRect().top,
+            sheet: sheet.getBoundingClientRect().top,
+            sheetOnTop: sheet.contains(hit),
+          };
+        }, selector);
+      };
+      // The hold starts when the band's foot reaches the foot of the screen.
+      const start = await page.evaluate((sel) => {
+        const band = document.querySelector(sel)!;
+        return Math.round(band.getBoundingClientRect().bottom + scrollY - innerHeight);
+      }, selector);
+      const a = await at(start);
+      const b = await at(start + 150);
+      expect(Math.abs(b.band - a.band), "the band holds").toBeLessThan(2);
+      expect(Math.abs(a.sheet - b.sheet - 150), "the sheet slides").toBeLessThan(2);
+      expect(b.sheetOnTop, "the sheet passes over the band, not under it").toBe(true);
+      const c = await at(start + 270 + 150); // 30% of the 900 px screen, then 150 px more
+      expect(Math.abs(b.band - c.band - 150), "then both scroll on together").toBeLessThan(2);
+    });
+  }
+
+  test("a band holding a pinned section is left alone", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "the pin is the full-motion desktop layout");
+    await page.goto("/work/fixmate");
+    await page.waitForLoadState("networkidle"); // hydrated: the screens gallery has pinned
+    await expect(page.locator("[data-pinned]")).toHaveCount(1);
+    const animated = await holds(page);
+    expect(animated.some((c) => c.includes("case__screens"))).toBe(false);
+    expect(animated.some((c) => c.includes("paper"))).toBe(true);
+  });
+
+  test("phones and reduced motion scroll plainly", async ({ page }, info) => {
+    test.skip(
+      info.project.name !== "mobile" && info.project.name !== "reduced-motion",
+      "the hold is for desktop with motion",
+    );
+    for (const path of ["/", "/about", "/experience", "/work/buildora"]) {
+      await page.goto(path);
+      await scrollThrough(page);
+      expect(await holds(page), path).toEqual([]);
+    }
+  });
 });
 
 test.describe("work index", () => {

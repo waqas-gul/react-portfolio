@@ -1,0 +1,146 @@
+{
+  "about": {
+    "heading": "About",
+    "kicker": null,
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/about"
+  },
+  "contact": {
+    "heading": "Contact",
+    "kicker": null,
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/contact"
+  },
+  "experience": {
+    "heading": "Experience",
+    "kicker": null,
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/experience"
+  },
+  "expertise": {
+    "heading": "Expertise",
+    "kicker": null,
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/expertise"
+  },
+  "home": {
+    "heading": "Waqas Gul",
+    "kicker": null,
+    "byline": "Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app"
+  },
+  "work": {
+    "heading": "Work",
+    "kicker": null,
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work"
+  },
+  "work-ai-complaint-management": {
+    "heading": "AI Complaint Management System",
+    "kicker": "Project",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/ai-complaint-management"
+  },
+  "work-beautypick": {
+    "heading": "BeautyPick",
+    "kicker": "Case study",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/beautypick"
+  },
+  "work-buildora": {
+    "heading": "Buildora",
+    "kicker": "Case study",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/buildora"
+  },
+  "work-fixmate": {
+    "heading": "FixMate",
+    "kicker": "Case study",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/fixmate"
+  },
+  "work-fmecc": {
+    "heading": "FMECC",
+    "kicker": "Case study",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/fmecc"
+  },
+  "work-itsolera-website": {
+    "heading": "ITsolera website",
+    "kicker": "Project",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/itsolera-website"
+  },
+  "work-local-saver": {
+    "heading": "Local Saver",
+    "kicker": "Project",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/local-saver"
+  },
+  "work-mindtune-website": {
+    "heading": "MindTune Innovations website",
+    "kicker": "Project",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/mindtune-website"
+  },
+  "work-moneybook": {
+    "heading": "MoneyBook",
+    "kicker": "Project",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/moneybook"
+  },
+  "work-movers-and-packers-dubai": {
+    "heading": "Movers and Packers Dubai",
+    "kicker": "Project",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/movers-and-packers-dubai"
+  },
+  "work-restaurant-management-system": {
+    "heading": "Restaurant Management System",
+    "kicker": "Case study",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/restaurant-management-system"
+  },
+  "work-shadesco": {
+    "heading": "ShadesCo",
+    "kicker": "Project",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/shadesco"
+  },
+  "work-soc-dashboard": {
+    "heading": "SOC Dashboard",
+    "kicker": "Project",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/soc-dashboard"
+  },
+  "work-stockflow": {
+    "heading": "StockFlow",
+    "kicker": "Project",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/stockflow"
+  },
+  "work-zaroori-zameen": {
+    "heading": "Zaroori Zameen",
+    "kicker": "Project",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/zaroori-zameen"
+  },
+  "work-zone": {
+    "heading": "Zone",
+    "kicker": "Case study",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/zone"
+  },
+  "work-zone-cognitive-assessment": {
+    "heading": "Zone Cognitive Assessment",
+    "kicker": "Case study",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/zone-cognitive-assessment"
+  },
+  "work-zone-eeg-sdk": {
+    "heading": "Zone EEG SDK",
+    "kicker": "Case study",
+    "byline": "Waqas Gul · Full-stack software engineer and product builder",
+    "label": "wgdeveloper.netlify.app/work/zone-eeg-sdk"
+  }
+}

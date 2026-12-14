@@ -25,7 +25,13 @@ export default defineConfig(
   },
   {
     // Browser automation: callbacks passed to page.evaluate run in the page.
-    files: ["scripts/shots.mjs", "scripts/demo.mjs", "scripts/lh.mjs", "tests/**/*.ts"],
+    files: [
+      "scripts/shots.mjs",
+      "scripts/demo.mjs",
+      "scripts/lh.mjs",
+      "scripts/og.mjs",
+      "tests/**/*.ts",
+    ],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 );

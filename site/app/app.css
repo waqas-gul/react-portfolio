@@ -186,6 +186,43 @@ body {
   color-scheme: light;
 }
 
+/* M-04 section transitions, desktop only. Where a dark band meets a paper band, either way round,
+   the outgoing band holds still for the last 30% of a screen while the next one slides over it as a
+   flat sheet with a hairline edge. A scroll-driven animation does it without script; `position:
+   sticky` cannot, because the hold would need each band's own height. A band that holds a GSAP pin
+   is left alone: its transform would break the pin's fixed positioning. Each sheet stacks above the
+   band it covers (the home page's work band sits at 3, over the sculpture), and the footer, already
+   an opaque sheet, above them all. Phones, tablets, reduced motion, "Pause motion" and browsers
+   without scroll timelines keep plain scrolling. */
+@media (min-width: 1100px) {
+  @supports (animation-timeline: view()) {
+    .motion-ok
+      :is(
+        :not(.paper):has(+ .paper.band),
+        .paper.band:has(+ :not(.paper)),
+        main > .paper:last-child
+      ):not(.pin-spacer, :has(.pin-spacer)) {
+      animation: band-hold linear forwards;
+      animation-timeline: view();
+      animation-range: exit 0% exit 30vh;
+    }
+    .motion-ok :is(:not(.paper) + .paper.band, .paper.band + :not(.paper)) {
+      position: relative;
+      z-index: 4;
+      background: var(--bg);
+      box-shadow: inset 0 1px 0 var(--line);
+    }
+    .motion-ok .site-footer {
+      z-index: 5;
+    }
+  }
+}
+@keyframes band-hold {
+  to {
+    transform: translateY(30vh);
+  }
+}
+
 /* ---------------------------------------------------------------------------------------------
    Type
    --------------------------------------------------------------------------------------------- */
