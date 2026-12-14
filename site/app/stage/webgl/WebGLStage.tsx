@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NeutralToneMapping, type PerspectiveCamera } from "three";
 import type { StageClock } from "../clock";
 import { FOV_DEG, perspectivePx, type Pose, type StageInputs, type StageLayout } from "../pose";
+import { styleWriter } from "../styleWriter";
 import type { Quality } from "../tier";
 import { SculptureRig, type LabelPoint } from "./rig";
 
@@ -73,6 +74,7 @@ function Rig({
     rigRef.current = rig;
     const cam = camera as PerspectiveCamera;
     const points: LabelPoint[] = [];
+    const style = styleWriter();
     let readySent = false;
     let lastH = 0;
 
@@ -117,19 +119,19 @@ function Rig({
       const now = performance.now();
       advance(now);
 
-      // Label positions for the DOM overlay.
+      // Label positions for the DOM overlay, written only when they change (styleWriter.ts).
       if (pose.labels > 0.001) {
         rig.labelPoints(cam, l.width, l.height, points);
         points.forEach((p, i) => {
           const el = labels.current[i];
           if (!el) return;
-          el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`;
+          style.set(el, "transform", `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`);
           const dim = pose.parts[i]!.dim;
-          el.style.opacity = (pose.labels * (1 - dim * 0.55)).toFixed(3);
-          el.style.setProperty("--f", (inputs.focus[i] ?? 0).toFixed(3));
+          style.set(el, "opacity", (pose.labels * (1 - dim * 0.55)).toFixed(3));
+          style.set(el, "--f", (inputs.focus[i] ?? 0).toFixed(3));
         });
       } else {
-        labels.current.forEach((el) => el && (el.style.opacity = "0"));
+        labels.current.forEach((el) => style.set(el, "opacity", "0"));
       }
 
       if (!readySent) {

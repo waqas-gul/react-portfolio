@@ -254,7 +254,9 @@ main {
   background: var(--color-marker);
   vertical-align: -0.02em;
 }
-.motion-ok .site-footer__line::after {
+/* It blinks only while the line is on screen (Footer.tsx). Left running, the blink made Chrome restyle
+   the page on every frame of every visit, wherever the reader was. */
+.motion-ok .site-footer__line[data-blink]::after {
   animation: caret 1.1s steps(1) infinite;
 }
 @keyframes caret {
@@ -575,20 +577,8 @@ main {
     width: 68%;
   }
 }
-/* Hero text gives way as the object travels across it; the facts, which lie in its path, have gone
-   before it arrives. */
-.hero__text > *,
-.hero__facts {
-  opacity: calc(1 - var(--travel, 0) * 1.9);
-}
-.hero__facts {
-  opacity: calc(1 - var(--travel, 0) * 3.2);
-}
-/* The portrait's caption lies where the mark sets off: it makes way as soon as the mark moves (it
-   repeats the name and city the hero already gives). */
-.hero .portrait__cap {
-  opacity: calc(1 - var(--travel, 0) * 4);
-}
+/* As the object travels, the hero text and the portrait's caption give way, and the portrait lifts
+   and fades: the stage writes those values onto the elements themselves (app/stage/heroMotion.ts). */
 .hero__mark .static-mark {
   width: 100%;
   height: 100%;
@@ -642,11 +632,6 @@ main {
   order: 6;
 }
 @media (max-width: 719px) {
-  /* The mark starts inside the photograph, below all of the text, so the text never gives way. */
-  .hero__text > *,
-  .hero__facts {
-    opacity: 1;
-  }
   .hero__lead {
     font-size: 1.0625rem;
   }
@@ -658,9 +643,6 @@ main {
   .hero .portrait {
     width: min(100%, 440px);
     margin-top: 8px;
-    /* The photograph is on the second screen here: it stays at full strength while it is being
-       looked at, and only fades once it is leaving the top. */
-    opacity: calc(1 - max(0, var(--travel, 0) - 0.45) * 1.8);
   }
 }
 
@@ -741,13 +723,8 @@ main {
   position: relative;
   z-index: 1;
   margin: 0;
-  transform: translate3d(
-      calc(var(--px, 0) * -9px),
-      calc(var(--py, 0) * -6px + var(--travel, 0) * -48px),
-      0
-    )
-    scale(calc(1 - var(--travel, 0) * 0.07));
-  opacity: calc(1 - var(--travel, 0) * 0.85);
+  /* In the hero it lifts, shrinks a little and fades with the travel, and moves against the pointer
+     (heroMotion.ts). */
   transform-origin: 50% 30%;
 }
 .portrait__frame {
@@ -791,9 +768,9 @@ main {
   object-position: 50% 20%;
   background-size: cover;
   /* The grade is in the photograph itself (scripts/portrait-grade.py): no filter at rest. */
-  /* Depth: the photograph drifts slightly against its frame as the pointer moves. */
+  /* Depth: in the hero the photograph drifts slightly against its frame as the pointer moves
+     (heroMotion.ts). */
   scale: 1.04;
-  translate: calc(var(--px, 0) * 5px) calc(var(--py, 0) * 4px);
 }
 /* The photograph carries its own light (key from the left, like the sculpture's). The frame only
    lets its foot fall into the page. */

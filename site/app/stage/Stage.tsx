@@ -9,6 +9,7 @@ import {
   type ComponentType,
 } from "react";
 import { useMotion } from "~/lib/motion";
+import type { HeroMotion } from "./heroMotion";
 import { makeParts } from "./parts";
 import { useStage } from "./StageContext";
 import { chooseTier, probeCapabilities, type TierChoice } from "./tier";
@@ -129,15 +130,16 @@ export function Stage() {
       const lr = layersAnchor.getBoundingClientRect();
       return { x: lr.left - st.left, y: lr.top - st.top, stageTop: st.top };
     };
+    // The portrait, its caption and the hero text answer the travel and the pointer (heroMotion.ts,
+    // loaded with GSAP below).
+    let heroFx: HeroMotion | null = null;
     clock.onFrame = () => {
       const p = slot();
       clock.layout.to.x = p.x;
       clock.layout.to.y = p.y;
       clock.layout.from.y = heroDocTop - window.scrollY - p.stageTop;
       const s = clock.inputs;
-      heroSection.style.setProperty("--px", s.px.toFixed(4));
-      heroSection.style.setProperty("--py", s.py.toFixed(4));
-      heroSection.style.setProperty("--travel", s.travel.toFixed(4));
+      heroFx?.apply(s.travel, s.px, s.py);
     };
 
     let raf = 0;
@@ -191,11 +193,13 @@ export function Stage() {
     }
 
     (async () => {
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+      const [{ gsap }, { ScrollTrigger }, { heroMotion }] = await Promise.all([
         import("gsap"),
         import("gsap/ScrollTrigger"),
+        import("./heroMotion"),
       ]);
       if (disposed) return;
+      heroFx = heroMotion(heroSection);
       gsap.registerPlugin(ScrollTrigger);
       gsapRef.current = gsap;
       const ctx = gsap.context(() => {
@@ -278,13 +282,12 @@ export function Stage() {
       clock.onFrame = undefined;
       clock.stop();
       cleanups.forEach((f) => f());
-      heroSection.style.removeProperty("--px");
-      heroSection.style.removeProperty("--py");
-      heroSection.style.removeProperty("--travel");
+      heroFx?.reset();
     };
   }, [tier, choice, clock, anchors, articles, setLayer, startEntrance]);
 
-  // 3. Load the WebGL chunk: at once on desktop, after the first interaction on phones.
+  // 3. Load the WebGL chunk: at once on desktop; on phones after the first interaction, at the
+  //    first quiet moment with the stage on screen (whenQuiet.ts, itself fetched only there).
   useEffect(() => {
     setGL(null);
     setGlState("off");
@@ -298,15 +301,15 @@ export function Stage() {
         .catch(() => !cancelled && setGlState("failed"));
     };
     if (choice.deferUntilInteraction) {
-      const events = ["pointerdown", "touchstart", "scroll", "keydown", "wheel"] as const;
-      const once = () => {
-        events.forEach((e) => window.removeEventListener(e, once));
-        load();
-      };
-      events.forEach((e) => window.addEventListener(e, once, { passive: true }));
+      let stop: (() => void) | undefined;
+      import("./whenQuiet")
+        .then((m) => {
+          if (!cancelled) stop = m.whenQuiet(stageRef.current?.parentElement ?? null, load);
+        })
+        .catch(() => !cancelled && setGlState("failed"));
       return () => {
         cancelled = true;
-        events.forEach((e) => window.removeEventListener(e, once));
+        stop?.();
       };
     }
     load();

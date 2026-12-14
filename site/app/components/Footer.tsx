@@ -1,4 +1,5 @@
 import { Pause, Play } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 import { PERSON } from "~/content/profile";
 import { useMotion } from "~/lib/motion";
@@ -10,12 +11,23 @@ export function Footer() {
   const { paused, setPaused, reduced } = useMotion();
   // The contact page already asks the question; the footer does not repeat it there.
   const onContact = useLocation().pathname.replace(/\/$/, "") === "/contact";
+  // The caret after the question blinks only while the line is on screen (see site.css).
+  const line = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    const el = line.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) =>
+      el.toggleAttribute("data-blink", !!e?.isIntersecting),
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [onContact]);
   return (
     <footer className="site-footer">
       <div className="wrap">
         {!onContact && (
           <div className="site-footer__top">
-            <p className="t-display site-footer__line">
+            <p ref={line} className="t-display site-footer__line">
               Have a product <br />
               to build?
             </p>

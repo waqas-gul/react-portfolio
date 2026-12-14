@@ -3,6 +3,7 @@ import { ENGRAVINGS } from "./engravings";
 import { makeParts, PLATE, svgPath } from "./parts";
 import { perspectivePx, type Pose, type StageInputs, type StageLayout } from "./pose";
 import type { StageClock } from "./clock";
+import { styleWriter } from "./styleWriter";
 
 // Tier 1: six layered SVG strokes moved with CSS 3D transforms, from the same pose as WebGL.
 // Elements are sized at the largest scale they reach and only ever scaled down, so they stay crisp.
@@ -35,6 +36,9 @@ export function CssStage({ clock, visible }: Props) {
   useEffect(() => {
     const deg = 180 / Math.PI;
     let lastB = 0;
+    // The opacities below are inherited by every slice and engraving inside a part or plate, so
+    // each is written only when it changes (styleWriter.ts).
+    const style = styleWriter();
     const render = (pose: Pose, inputs: StageInputs, l: StageLayout) => {
       const r = root.current,
         g = group.current;
@@ -47,27 +51,33 @@ export function CssStage({ clock, visible }: Props) {
         r.style.perspective = `${perspectivePx(l.height)}px`;
       }
       const k = pose.group.scale / B;
-      g.style.transform =
+      style.set(
+        g,
+        "transform",
         `translate3d(${pose.group.x}px, ${-pose.group.y}px, 0) ` +
-        `rotateX(${-pose.group.pitch * deg}deg) rotateY(${pose.group.yaw * deg}deg) scale3d(${k}, ${k}, ${k})`;
+          `rotateX(${-pose.group.pitch * deg}deg) rotateY(${pose.group.yaw * deg}deg) scale3d(${k}, ${k}, ${k})`,
+      );
 
       pose.parts.forEach((p, i) => {
         const el = partEls.current[i];
         if (el) {
-          el.style.transform =
+          style.set(
+            el,
+            "transform",
             `translate3d(${p.x * B}px, ${-p.y * B}px, ${p.z * B}px) ` +
-            `rotateX(${-p.rx * deg}deg) rotateY(${p.ry * deg}deg) rotateZ(${-p.rz * deg}deg)`;
-          el.style.setProperty("--o", (p.opacity * (1 - p.dim * 0.62)).toFixed(3));
+              `rotateX(${-p.rx * deg}deg) rotateY(${p.ry * deg}deg) rotateZ(${-p.rz * deg}deg)`,
+          );
+          style.set(el, "--o", (p.opacity * (1 - p.dim * 0.62)).toFixed(3));
         }
         const pl = plateEls.current[i];
         if (pl) {
           const o = pose.plates * (1 - p.dim * 0.55);
-          pl.style.transform = `translate3d(${p.x * B}px, 0, ${(p.z - PLATE_OFFSET) * B}px)`;
-          pl.style.setProperty("--o", o.toFixed(3));
-          pl.style.setProperty("--e", (pose.engrave * (1 - p.dim * 0.7)).toFixed(3));
-          pl.style.setProperty("--l", (pose.labels * (1 - p.dim * 0.5)).toFixed(3));
-          pl.style.setProperty("--f", (inputs.focus[i] ?? 0).toFixed(3));
-          pl.style.visibility = o > 0.002 ? "visible" : "hidden";
+          style.set(pl, "transform", `translate3d(${p.x * B}px, 0, ${(p.z - PLATE_OFFSET) * B}px)`);
+          style.set(pl, "--o", o.toFixed(3));
+          style.set(pl, "--e", (pose.engrave * (1 - p.dim * 0.7)).toFixed(3));
+          style.set(pl, "--l", (pose.labels * (1 - p.dim * 0.5)).toFixed(3));
+          style.set(pl, "--f", (inputs.focus[i] ?? 0).toFixed(3));
+          style.set(pl, "visibility", o > 0.002 ? "visible" : "hidden");
         }
       });
     };

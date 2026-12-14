@@ -20,7 +20,10 @@ export interface Capabilities {
 export interface TierChoice {
   tier: Tier;
   quality: Quality;
-  /** For mobile WebGL: load only after the first interaction, so the first screen stays light. */
+  /**
+   * For mobile WebGL: load only after the first interaction, so the first screen stays light, and
+   * then at the first quiet moment with the stage on screen (whenQuiet.ts).
+   */
   deferUntilInteraction: boolean;
   reason: string;
 }
