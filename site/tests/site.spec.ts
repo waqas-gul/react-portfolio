@@ -368,6 +368,22 @@ test.describe("every page", () => {
     }
     expect(cards.size, "one card per page").toBe(paths.length);
   });
+
+  // Every build is the published site: none of the review-only notes reach a page.
+  test("no page calls itself a review build or shows an unfinished note", async ({
+    request,
+  }, info) => {
+    test.skip(info.project.name !== "desktop", "one run is enough");
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
+    expect(paths.length).toBe(TOTAL_PROJECTS + 6);
+    for (const path of [...paths, "/no-such-page"]) {
+      const html = await (await request.get(path)).text();
+      expect(html, path).not.toMatch(
+        /Review build|not published|Captures? pending|Needs your input/,
+      );
+    }
+  });
 });
 
 // M-04: where a dark band meets a paper band, the outgoing band holds for the last 30% of a screen
@@ -627,6 +643,38 @@ test.describe("contact", () => {
     expect(
       await page.getByLabel("Your name").evaluate((el: HTMLInputElement) => el.validity.valid),
     ).toBe(false);
+  });
+
+  test("the form posts to Netlify Forms and thanks the sender", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "one run is enough");
+    // Netlify accepts the post on the real host; here the test answers it, so nothing leaves.
+    let sent = "";
+    await page.route(
+      (url) => url.pathname === "/",
+      async (route) => {
+        if (route.request().method() !== "POST") return route.fallback();
+        sent = route.request().postData() ?? "";
+        await route.fulfill({ status: 200, body: "" });
+      },
+    );
+    await page.goto("/contact");
+    await page.waitForLoadState("networkidle"); // hydrated: the form sends through fetch
+    await page.getByRole("radio", { name: "A full-time role" }).check();
+    await page.getByLabel("Your name").fill("Sample Visitor");
+    await page.getByLabel("Email", { exact: true }).fill("visitor@example.com");
+    await page.getByLabel("Message").fill("A sample message, to test the form.");
+    await page.getByRole("button", { name: /Send message/ }).click();
+    await expect(page.locator("#form-note")).toHaveText(
+      "Thank you. Your message is on its way; I reply by email.",
+    );
+    const fields = Object.fromEntries(new URLSearchParams(sent));
+    expect(fields).toMatchObject({
+      "form-name": "contact",
+      need: "A full-time role",
+      name: "Sample Visitor",
+      email: "visitor@example.com",
+      message: "A sample message, to test the form.",
+    });
   });
 
   test("the CV downloads as a PDF", async ({ page, request }, info) => {

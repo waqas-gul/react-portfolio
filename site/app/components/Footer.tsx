@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 import { PERSON } from "~/content/profile";
 import { useMotion } from "~/lib/motion";
-import { REVIEW_BUILD } from "~/lib/review";
 import { Monogram } from "./Monogram";
 import { NAV } from "./nav";
 
@@ -126,10 +125,7 @@ export function Footer() {
           </div>
         </div>
         <div className="site-footer__legal">
-          <p className="t-value">
-            © 2026 {PERSON.name}
-            {REVIEW_BUILD && " · Review build, not published"}
-          </p>
+          <p className="t-value">© 2026 {PERSON.name}</p>
           <a href="#main" className="site-footer__up">
             Back to top
           </a>

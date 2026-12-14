@@ -255,7 +255,15 @@ for (const [view, opts] of Object.entries(VIEWS)) {
   await pause(500);
   await section("Contact");
   await pause(700);
-  // Review build: the form validates and reports, but sends nothing anywhere.
+  // Netlify Forms receives the form on the real host; here the post is answered on this machine,
+  // so the recording ends on the thank-you note and nothing is sent anywhere.
+  await page.route(
+    (url) => url.pathname === "/",
+    (route) =>
+      route.request().method() === "POST"
+        ? route.fulfill({ status: 200, body: "" })
+        : route.fallback(),
+  );
   await page.getByRole("radio", { name: "A full-time role" }).check();
   await page.getByLabel("Your name").pressSequentially("Sample Visitor", { delay: 45 });
   await page.getByLabel("Email", { exact: true }).pressSequentially("visitor@example.com", {
