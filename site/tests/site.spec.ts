@@ -197,6 +197,106 @@ test.describe("navigation", () => {
   });
 });
 
+test.describe("footer", () => {
+  /** The mask image that draws an element's icon (a local SVG; CSS draws it, not script). */
+  const glyph = (el: Element) => {
+    const s = getComputedStyle(el, "::after");
+    return { mask: s.maskImage, width: parseFloat(s.width) };
+  };
+
+  test("GitHub, LinkedIn, email and the CV are icon buttons, each with its own icon", async ({
+    page,
+  }) => {
+    await page.goto("/about");
+    const footer = page.getByRole("contentinfo");
+    const buttons = footer.getByRole("list", { name: "Elsewhere" }).getByRole("link");
+    await expect(buttons).toHaveCount(4);
+    const github = footer.getByRole("link", { name: "GitHub (opens in a new tab)", exact: true });
+    await expect(github).toHaveAttribute("href", "https://github.com/waqas-gul");
+    await expect(github).toHaveAttribute("target", "_blank");
+    await expect(
+      footer.getByRole("link", { name: "LinkedIn (opens in a new tab)", exact: true }),
+    ).toHaveAttribute("href", "https://www.linkedin.com/in/waqas-gul-b7580826b/");
+    await expect(footer.getByRole("link", { name: "Email", exact: true })).toHaveAttribute(
+      "href",
+      "mailto:engrwaqasgul@gmail.com",
+    );
+    await expect(footer.getByRole("link", { name: "CV (PDF)", exact: true })).toHaveAttribute(
+      "download",
+      "",
+    );
+    const icons = await Promise.all((await buttons.all()).map((b) => b.evaluate(glyph)));
+    for (const icon of icons) {
+      expect(icon.mask).toMatch(/^url\(/);
+      expect(icon.width).toBeGreaterThanOrEqual(18);
+    }
+    expect(new Set(icons.map((i) => i.mask)).size).toBe(4);
+  });
+
+  test("an icon button shows its name on hover", async ({ page }, info) => {
+    test.skip(info.project.name === "mobile", "phones do not hover");
+    await page.goto("/about");
+    const github = page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "GitHub (opens in a new tab)", exact: true });
+    const name = github.getByText("GitHub", { exact: true });
+    await expect(name).toHaveCSS("opacity", "0");
+    await github.hover();
+    await expect(name).toHaveCSS("opacity", "1");
+  });
+
+  test("the brand block gives his title and availability", async ({ page }) => {
+    await page.goto("/about");
+    const footer = page.getByRole("contentinfo");
+    await expect(
+      footer.getByText("Full-stack software engineer and product builder"),
+    ).toBeVisible();
+    await expect(footer.getByText("Open to full-time roles and freelance projects.")).toBeVisible();
+  });
+
+  test("the contact column lists the email, the city and the time zone", async ({ page }) => {
+    await page.goto("/about");
+    const footer = page.getByRole("contentinfo");
+    await expect(
+      footer.getByRole("link", { name: "engrwaqasgul@gmail.com", exact: true }),
+    ).toHaveAttribute("href", "mailto:engrwaqasgul@gmail.com");
+    await expect(footer.getByText("Islamabad, Pakistan", { exact: true })).toBeVisible();
+    await expect(footer.getByText("UTC+5", { exact: true })).toBeVisible();
+  });
+
+  test("brand and columns share a row on a desktop; on a phone Site and Contact do", async ({
+    page,
+  }, info) => {
+    await page.goto("/about");
+    const top = (sel: string) =>
+      page.locator(sel).evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    const site = await top('.site-footer nav[aria-label="Footer"]');
+    expect(await top(".site-footer__contact")).toBe(site);
+    if (info.project.name !== "mobile") expect(await top(".site-footer__brand")).toBe(site);
+  });
+
+  test("back to top returns to the top of the page", async ({ page }) => {
+    await page.goto("/about");
+    await page.getByRole("contentinfo").getByRole("link", { name: "Back to top" }).click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
+  test("the motion button draws its pause and play glyphs", async ({ page }) => {
+    await page.goto("/about");
+    const pause = page.getByRole("button", { name: "Pause motion" });
+    const before = await pause.evaluate(glyph);
+    await pause.click();
+    const play = page.getByRole("button", { name: "Play motion" });
+    const after = await play.evaluate(glyph);
+    for (const g of [before, after]) {
+      expect(g.mask).toMatch(/^url\(/);
+      expect(g.width).toBeGreaterThanOrEqual(16);
+    }
+    expect(after.mask).not.toBe(before.mask);
+    await play.click();
+  });
+});
+
 test.describe("every page", () => {
   for (const path of PAGES) {
     test(`${path} loads clean: one heading, every image, a quiet console`, async ({ page }) => {
