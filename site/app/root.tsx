@@ -24,6 +24,13 @@ export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
 ];
 
+// Netlify adds a line break and an HTML comment to the <head> of production pages. React hydrates the
+// whole document and would count both as a mismatch, so comments and blank text are removed from
+// <head> before hydration (React puts neither there itself). Runs inline, as the head is parsed,
+// ahead of the deferred module scripts.
+const HEAD_CLEAN =
+  "for(var n=document.head.firstChild,x;n;n=x){x=n.nextSibling;if(n.nodeType===8||n.nodeType===3&&!n.data.trim())n.remove()};";
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   // Every address the site knows has its own route; the catch-all is the 404 page.
@@ -39,7 +46,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {!(INDEXABLE && page) && <meta name="robots" content="noindex, nofollow" />}
         {page && <link rel="canonical" href={canonicalUrl(pathname)} />}
         <meta name="theme-color" content="#0A0B0D" />
-        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
+        <script dangerouslySetInnerHTML={{ __html: HEAD_CLEAN + MOTION_BOOT }} />
         <Meta />
         <Links />
       </head>
