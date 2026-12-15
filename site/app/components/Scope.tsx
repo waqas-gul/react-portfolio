@@ -1,10 +1,20 @@
 import { useEffect, useRef } from "react";
 import { useMotion } from "~/lib/motion";
-import { makeChannel, valueAt, type Channel } from "~/lib/signal";
+import {
+  bandLimit,
+  finestHz,
+  forEachSample,
+  makeChannel,
+  valueAt,
+  type Channel,
+} from "~/lib/signal";
 import { useTheme } from "~/lib/theme";
 
 // A canvas oscilloscope for synthetic EEG-like traces. Streams while visible and motion is allowed;
 // otherwise draws one still frame. In "scrub" mode the caller drives the time axis (scroll).
+// The traces slide rather than redraw: each sample keeps its moment as it moves (forEachSample), and
+// waves too fast for the canvas's width are left out (bandLimit). On a phone the card is under 300 px
+// wide, and sampled at fixed screen positions its lines changed shape on every frame.
 
 export interface ScopeProps {
   seeds: number[];
@@ -57,29 +67,36 @@ export function Scope({
       h = 0,
       dpr = 1,
       raf = 0,
-      visible = false;
+      visible = false,
+      drawn: Channel[] = chans;
     const start = performance.now();
 
     const size = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // The screen's own pixels (3 per CSS pixel on many phones): lines are sharp where they are
+      // shown, and move by a third of a pixel rather than by whole ones.
+      dpr = Math.min(window.devicePixelRatio || 1, 3);
       w = canvas.clientWidth;
       h = canvas.clientHeight;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
+      drawn = chans.map((c) => bandLimit(c, finestHz(w, seconds)));
     };
 
     const draw = (t0: number) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      // Grid: one line per 0.5 s, and a centre line per channel.
+      // Grid: one line per 0.5 s, moving with the traces, and a centre line per channel. The moving
+      // lines sit on whole screen pixels, so they stay sharp and keep pace with the traces.
       ctx.strokeStyle = gridColour;
       ctx.lineWidth = 1;
       ctx.beginPath();
       const step = w / (seconds * 2);
       const offset = ((t0 * 2) % 1) * step;
+      const odd = Math.round(dpr) % 2 ? 0.5 : 0;
       for (let x = -offset; x < w; x += step) {
-        ctx.moveTo(Math.round(x) + 0.5, 0);
-        ctx.lineTo(Math.round(x) + 0.5, h);
+        const sx = (Math.round(x * dpr) + odd) / dpr;
+        ctx.moveTo(sx, 0);
+        ctx.lineTo(sx, h);
       }
       const band = h / chans.length;
       chans.forEach((_, i) => {
@@ -89,19 +106,20 @@ export function Scope({
       });
       ctx.stroke();
 
-      chans.forEach((c, i) => {
+      drawn.forEach((c, i) => {
         const mid = band * (i + 0.5);
         ctx.strokeStyle = strokes[i % strokes.length]!;
         ctx.lineWidth = 1.4;
         ctx.lineJoin = "round";
         ctx.beginPath();
-        for (let x = 0; x <= w; x += 2) {
-          const t = t0 + (x / w) * seconds;
+        let first = true;
+        forEachSample(w, seconds, t0, 1, (x, t) => {
           const g = gainRef.current ? gainRef.current(t, i) : 1;
           const y = mid - valueAt(c, t, g) * band * 0.42;
-          if (x) ctx.lineTo(x, y);
-          else ctx.moveTo(x, y);
-        }
+          if (first) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+          first = false;
+        });
         ctx.stroke();
         const label = labels[i];
         if (label) {
@@ -112,9 +130,11 @@ export function Scope({
       });
     };
 
-    const frame = () => {
+    // Timed by the frame, not by when this callback happens to run: the traces move the same
+    // distance every frame.
+    const frame = (now: number) => {
       raf = 0;
-      const t = timeRef.current ? timeRef.current() : (performance.now() - start) / 1000;
+      const t = timeRef.current ? timeRef.current() : (now - start) / 1000;
       draw(t);
       if (visible && (allowed || timeRef.current)) raf = requestAnimationFrame(frame);
     };

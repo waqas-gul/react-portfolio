@@ -46,6 +46,47 @@ export function valueAt(c: Channel, t: number, gain = 1): number {
   return (v / 1.9) * gain;
 }
 
+/**
+ * The samples of a moving trace: `seconds` of signal across `w` px from time `t0`, one every `step`
+ * px, as fn(x, t). They lie on a fixed grid of the signal's own time, not of the screen, so as `t0`
+ * advances each sample keeps its moment (and value) and only slides left: the trace scrolls. Taken
+ * at fixed screen positions instead, every frame lands on new moments, and on a narrow canvas the
+ * fast waves come out different each time: the line flickers. The first and last samples lie just
+ * outside the window, so the line reaches both edges.
+ */
+export function forEachSample(
+  w: number,
+  seconds: number,
+  t0: number,
+  step: number,
+  fn: (x: number, t: number) => void,
+) {
+  if (!(w > 0 && seconds > 0 && step > 0)) return; // not laid out yet
+  const pxPerSecond = w / seconds;
+  const dt = step / pxPerSecond;
+  const last = Math.ceil((t0 + seconds) / dt);
+  for (let k = Math.floor(t0 / dt); k <= last; k++) {
+    const t = k * dt;
+    fn((t - t0) * pxPerSecond, t);
+  }
+}
+
+/** The fastest wave a trace of `seconds` across `w` px can draw: one wave per 3 px. */
+export const finestHz = (w: number, seconds: number) => w / seconds / 3;
+
+/**
+ * The channel without its waves faster than `maxHz`: up to three quarters of it as they were, then
+ * fading out, gone at the limit.
+ */
+export function bandLimit(c: Channel, maxHz: number): Channel {
+  const parts: Channel["parts"] = [];
+  for (const q of c.parts) {
+    const k = Math.min(1, (maxHz - q.f) / (0.25 * maxHz));
+    if (k > 0) parts.push(k < 1 ? { ...q, a: q.a * k } : q);
+  }
+  return { parts };
+}
+
 /** SVG path for a trace across `w` x `h`, covering `seconds` of signal starting at `t0`. */
 export function tracePath(
   c: Channel,
