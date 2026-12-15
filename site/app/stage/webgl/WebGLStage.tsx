@@ -1,6 +1,7 @@
 import { Canvas, useThree } from "@react-three/fiber";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NeutralToneMapping, type PerspectiveCamera } from "three";
+import { useTheme, type Theme } from "~/lib/theme";
 import type { StageClock } from "../clock";
 import { FOV_DEG, perspectivePx, type Pose, type StageInputs, type StageLayout } from "../pose";
 import { styleWriter } from "../styleWriter";
@@ -22,6 +23,8 @@ export interface WebGLStageProps {
 const DPR_STEPS = { high: [1.75, 1.25, 1], lite: [1.5, 1.15, 1] };
 
 export default function WebGLStage(props: WebGLStageProps) {
+  // Read here and passed down: the Canvas renders its children in a separate React root.
+  const { theme } = useTheme();
   const steps = DPR_STEPS[props.quality];
   const [step, setStep] = useState(0);
   const dpr = Math.min(
@@ -42,6 +45,7 @@ export default function WebGLStage(props: WebGLStageProps) {
     >
       <Rig
         {...props}
+        theme={theme}
         dpr={dpr}
         onStepDown={() => setStep((s) => s + 1)}
         canStepDown={step < steps.length - 1}
@@ -60,17 +64,26 @@ function Rig({
   dpr,
   onStepDown,
   canStepDown,
-}: WebGLStageProps & { dpr: number; onStepDown: () => void; canStepDown: boolean }) {
+  theme,
+}: WebGLStageProps & {
+  dpr: number;
+  onStepDown: () => void;
+  canStepDown: boolean;
+  theme: Theme;
+}) {
   const { gl, scene, camera, advance } = useThree();
   const rigRef = useRef<SculptureRig | null>(null);
   const callbacks = useRef({ onReady, onSlow, onStats, onStepDown, canStepDown, dpr });
   callbacks.current = { onReady, onSlow, onStats, onStepDown, canStepDown, dpr };
+  // The rig is built in the theme of the moment; a later switch recolours it in place (below).
+  const themeRef = useRef(theme);
+  themeRef.current = theme;
 
   useLayoutEffect(() => {
     gl.toneMapping = NeutralToneMapping;
     gl.toneMappingExposure = 1.02;
     gl.setClearColor(0x000000, 0);
-    const rig = new SculptureRig(gl, scene, quality);
+    const rig = new SculptureRig(gl, scene, quality, themeRef.current);
     rigRef.current = rig;
     const cam = camera as PerspectiveCamera;
     const points: LabelPoint[] = [];
@@ -170,6 +183,16 @@ function Rig({
       rigRef.current = null;
     };
   }, [gl, scene, camera, advance, clock, quality, labels]);
+
+  // A theme switch: draw the new colours at once, and again when the engravings are redrawn.
+  useLayoutEffect(() => {
+    const rig = rigRef.current;
+    if (!rig) return;
+    void rig.setTheme(theme).then(() => {
+      if (rigRef.current === rig) clock.renderNow();
+    });
+    clock.renderNow();
+  }, [theme, clock]);
 
   // A resize or pixel-ratio change clears the drawing buffer: draw once at the new size.
   const size = useThree((s) => s.size);

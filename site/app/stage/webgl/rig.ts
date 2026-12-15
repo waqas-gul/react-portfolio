@@ -34,6 +34,7 @@ import {
   type WebGLRenderTarget,
 } from "three";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import type { Theme } from "~/lib/theme";
 import { makeParts, PLATE, type Part } from "../parts";
 import { engravingSvg } from "../engravings";
 import type { Pose } from "../pose";
@@ -41,6 +42,45 @@ import type { Quality } from "../tier";
 
 export const DEPTH = 9;
 const PLATE_OFFSET = DEPTH / 2 + 3.2;
+
+/**
+ * Finishes per theme. On the light ground the metals darken to graphite, as the brand's on-light
+ * mark does, the enamel bar keeps its yellow, and the glass plates turn to frosted white with ink
+ * edges (the CSS tier's look). Brushed parts give [face, wall].
+ */
+const PALETTE = {
+  dark: {
+    bright: ["#E2E5E9", "#EEF0F3"],
+    dark: ["#A8AEB8", "#C3C8D0"],
+    polished: "#E4E6EA",
+    edge: "#E9EAED",
+    art: "#E9EAED",
+    plate: { colour: "#8F98A3", glow: 0, env: 1.7, opacity: 0.2, edge: 0.5 },
+  },
+  light: {
+    bright: ["#4A5058", "#61676F"],
+    dark: ["#8A909A", "#A3A9B2"],
+    polished: "#5A6068",
+    edge: "#0E1013",
+    art: "#0E1013",
+    plate: { colour: "#FFFFFF", glow: 0.75, env: 0.35, opacity: 0.5, edge: 0.35 },
+  },
+} as const;
+const ENAMEL = "#F5E133";
+
+function paintPlate(m: MeshPhysicalMaterial, theme: Theme) {
+  const p = PALETTE[theme].plate;
+  m.color.set(p.colour);
+  m.emissive.set(p.colour).multiplyScalar(p.glow);
+  m.envMapIntensity = p.env;
+}
+
+function finishColours(part: Part, theme: Theme): readonly string[] {
+  const p = PALETTE[theme];
+  if (part.finish === "enamel") return [ENAMEL];
+  if (part.finish === "polished") return [p.polished];
+  return part.finish === "bright" ? p.bright : p.dark;
+}
 
 interface PartRig {
   part: Part;
@@ -188,11 +228,13 @@ export class SculptureRig {
   private disposed = false;
   private renderer: WebGLRenderer;
   private lite: boolean;
+  private theme: Theme;
 
-  constructor(renderer: WebGLRenderer, scene: Scene, quality: Quality) {
+  constructor(renderer: WebGLRenderer, scene: Scene, quality: Quality, theme: Theme = "dark") {
     this.scene = scene;
     this.renderer = renderer;
     this.lite = quality === "lite";
+    this.theme = theme;
     this.key = new DirectionalLight(0xffffff, 1.1);
     this.key.position.set(-0.6, 0.9, 0.8);
     scene.add(this.key);
@@ -258,18 +300,17 @@ export class SculptureRig {
 
       // Glass layer plate with a machined edge line and an engraved schematic.
       const plateMat = new MeshPhysicalMaterial({
-        color: new Color(0x8f98a3),
         metalness: 0,
         roughness: 0.12,
         clearcoat: lite ? 0 : 1,
         clearcoatRoughness: 0.06,
-        envMapIntensity: 1.7,
         transparent: true,
         opacity: 0,
         depthWrite: false,
       });
+      paintPlate(plateMat, this.theme);
       const edgeMat = new LineBasicMaterial({
-        color: 0xe9eaed,
+        color: PALETTE[this.theme].edge,
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -293,22 +334,26 @@ export class SculptureRig {
       plate.visible = false;
       this.root.add(plate);
 
-      rasterise(engravingSvg(i), lite ? 618 : 1236, lite ? 288 : 576).then((tex) => {
-        if (this.disposed) {
-          tex.dispose();
-          return;
-        }
-        this.textures.push(tex);
-        artMat.map = tex;
-        artMat.needsUpdate = true;
-      });
+      const theme = this.theme;
+      rasterise(engravingSvg(i, PALETTE[theme].art), lite ? 618 : 1236, lite ? 288 : 576).then(
+        (tex) => {
+          // After a theme switch, setTheme() has drawn this engraving again in the new colour.
+          if (this.disposed || this.theme !== theme) {
+            tex.dispose();
+            return;
+          }
+          this.textures.push(tex);
+          artMat.map = tex;
+          artMat.needsUpdate = true;
+        },
+      );
 
       this.parts.push({
         part,
         holder,
         mesh,
         materials,
-        base: materials.map((m) => m.color.clone()),
+        base: finishColours(part, theme).map((c) => new Color(c)),
         baseEnv: materials.map((m) => m.envMapIntensity),
         plate,
         plateMat,
@@ -321,13 +366,15 @@ export class SculptureRig {
 
   private materialsFor(part: Part, brushed: CanvasTexture, lite: boolean): MeshPhysicalMaterial[] {
     const out: MeshPhysicalMaterial[] = [];
+    // apply() sets each colour from the part's base on every frame; these are the first values.
+    const [face, wall] = finishColours(part, this.theme);
     if (part.finish === "enamel") {
       // Lacquered enamel in Marker yellow. Clear coat gives the lacquer its crisp highlight; a trace of
       // self-colour keeps it reading as yellow rather than olive in the dark studio.
       out.push(
         new MeshPhysicalMaterial({
-          color: new Color("#F5E133"),
-          emissive: new Color("#F5E133"),
+          color: new Color(ENAMEL),
+          emissive: new Color(ENAMEL),
           emissiveIntensity: 0.2,
           metalness: 0,
           roughness: 0.38,
@@ -342,7 +389,7 @@ export class SculptureRig {
       // coat for a second, crisp glint.
       out.push(
         new MeshPhysicalMaterial({
-          color: new Color("#E4E6EA"),
+          color: new Color(face),
           metalness: 1,
           roughness: 0.28,
           envMapIntensity: 1.8,
@@ -358,8 +405,8 @@ export class SculptureRig {
       tex.needsUpdate = true;
       this.textures.push(tex);
       const bright = part.finish === "bright";
-      const face = new MeshPhysicalMaterial({
-        color: new Color(bright ? "#E2E5E9" : "#A8AEB8"),
+      const faceMat = new MeshPhysicalMaterial({
+        color: new Color(face),
         metalness: 1,
         roughness: bright ? 0.4 : 0.42,
         roughnessMap: tex,
@@ -369,13 +416,13 @@ export class SculptureRig {
       });
       // Walls and bevels: machined, finer and brighter than the brushed faces. No grain map and no
       // anisotropy here: the face projection has no usable tangent direction on the walls.
-      const wall = new MeshPhysicalMaterial({
-        color: new Color(bright ? "#EEF0F3" : "#C3C8D0"),
+      const wallMat = new MeshPhysicalMaterial({
+        color: new Color(wall),
         metalness: 1,
         roughness: 0.24,
         envMapIntensity: 1.2,
       });
-      out.push(face, wall);
+      out.push(faceMat, wallMat);
     }
     for (const m of out) {
       m.transparent = true; // parts fade in during the entrance; opaque in practice afterwards
@@ -397,21 +444,65 @@ export class SculptureRig {
       r.holder.position.set(cx + p.x, cy + p.y, p.z);
       r.holder.rotation.set(p.rx, p.ry, p.rz, "XYZ");
       r.holder.visible = p.opacity > 0.001;
+      // Out of focus, a part recedes into the ground: on the dark theme it darkens; on the light
+      // theme it fades, as the CSS tier's parts do.
+      const light = this.theme === "light";
       const shade = 1 - p.dim * 0.78;
+      const opacity = light ? p.opacity * (1 - p.dim * 0.62) : p.opacity;
       r.materials.forEach((m, k) => {
-        m.opacity = p.opacity;
-        m.depthWrite = p.opacity > 0.98;
-        m.color.copy(r.base[k]!).multiplyScalar(shade);
-        m.envMapIntensity = r.baseEnv[k]! * (1 - p.dim * 0.7);
+        m.opacity = opacity;
+        m.depthWrite = opacity > 0.98;
+        if (light) {
+          m.color.copy(r.base[k]!);
+          m.envMapIntensity = r.baseEnv[k]!;
+        } else {
+          m.color.copy(r.base[k]!).multiplyScalar(shade);
+          m.envMapIntensity = r.baseEnv[k]! * (1 - p.dim * 0.7);
+        }
       });
 
       const plate = pose.plates * (1 - p.dim * 0.55);
+      const glass = PALETTE[this.theme].plate;
       r.plate.visible = pose.plates > 0.002;
       r.plate.position.set(p.x, 0, p.z - PLATE_OFFSET);
-      r.plateMat.opacity = 0.2 * plate;
-      r.edgeMat.opacity = 0.5 * plate;
+      r.plateMat.opacity = glass.opacity * plate;
+      r.edgeMat.opacity = glass.edge * plate;
       r.artMat.opacity = 0.62 * pose.engrave * (1 - p.dim * 0.7);
     });
+  }
+
+  /**
+   * Recolours the parts, plate edges and engravings for the page's theme, without a rebuild.
+   * Resolves once the engravings are drawn again; the caller then renders a frame.
+   */
+  setTheme(theme: Theme): Promise<void> {
+    if (theme === this.theme) return Promise.resolve();
+    this.theme = theme;
+    const pal = PALETTE[theme];
+    const lite = this.lite;
+    const jobs = this.parts.map((r, i) => {
+      r.base = finishColours(r.part, theme).map((c) => new Color(c));
+      r.edgeMat.color.set(pal.edge);
+      paintPlate(r.plateMat, theme);
+      return rasterise(engravingSvg(i, pal.art), lite ? 618 : 1236, lite ? 288 : 576).then(
+        (tex) => {
+          // A later switch, or disposal, wins over this one.
+          if (this.disposed || this.theme !== theme) {
+            tex.dispose();
+            return;
+          }
+          const old = r.artMat.map;
+          r.artMat.map = tex;
+          r.artMat.needsUpdate = true;
+          this.textures.push(tex);
+          if (old) {
+            old.dispose();
+            this.textures.splice(this.textures.indexOf(old), 1);
+          }
+        },
+      );
+    });
+    return Promise.all(jobs).then(() => {});
   }
 
   /** Screen positions (stage pixels, top-left origin) for the layer labels. */

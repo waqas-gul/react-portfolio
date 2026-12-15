@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { PERSON } from "~/content/profile";
 import { useMotion } from "~/lib/motion";
+import { useTheme } from "~/lib/theme";
 import { Monogram } from "./Monogram";
 import { NAV } from "./nav";
 
@@ -15,6 +16,7 @@ export function Header() {
   const [wanted, setWanted] = useState(false);
   const location = useLocation();
   const { reduced, paused } = useMotion();
+  const { theme, setTheme } = useTheme();
   const sheetRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -111,6 +113,20 @@ export function Header() {
             })}
           </ul>
         </nav>
+        {/* A sun while the site is dark, a moon while it is light (site.css). */}
+        <button
+          type="button"
+          className="theme-switch"
+          aria-label="Light theme"
+          aria-pressed={theme === "light"}
+          onClick={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            setTheme(theme === "light" ? "dark" : "light", {
+              x: r.left + r.width / 2,
+              y: r.top + r.height / 2,
+            });
+          }}
+        />
         {PERSON.hasCv && (
           <a href={PERSON.cv} className="btn site-header__cv" download data-dir="down">
             CV{" "}

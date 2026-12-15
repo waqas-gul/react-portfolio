@@ -59,7 +59,13 @@ export default function Fmecc() {
   return (
     <article
       className="case case--fmecc"
-      style={{ "--room": "#070B12", "--room-accent": "#3B82F6" } as CSSProperties}
+      style={
+        {
+          "--room": "#070B12",
+          "--room-accent": "#3B82F6",
+          "--room-day": "#EEF2F9",
+        } as CSSProperties
+      }
     >
       <CaseHero p={p}>
         <div className="fm-hero" style={{ viewTransitionName: "fmecc-media" }}>

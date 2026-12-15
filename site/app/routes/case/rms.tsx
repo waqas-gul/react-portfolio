@@ -148,7 +148,14 @@ export default function Rms() {
   return (
     <article
       className="case case--rms"
-      style={{ "--room": "#0E0C0A", "--room-accent": "#F5E133" } as CSSProperties}
+      style={
+        {
+          "--room": "#0E0C0A",
+          "--room-accent": "#F5E133",
+          "--room-day": "#F6F3EA",
+          "--room-accent-day": "#8C7D00",
+        } as CSSProperties
+      }
     >
       <CaseHero p={p}>
         <div

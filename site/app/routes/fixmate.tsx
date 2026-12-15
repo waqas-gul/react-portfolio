@@ -156,7 +156,13 @@ export default function FixMate() {
     <ShotsContext value={FX}>
       <article
         className="case"
-        style={{ "--room": "#100D0B", "--room-accent": "#E8590C" } as CSSProperties}
+        style={
+          {
+            "--room": "#100D0B",
+            "--room-accent": "#E8590C",
+            "--room-day": "#F7F1EC",
+          } as CSSProperties
+        }
       >
         <header className="case__hero wrap">
           <p className="case__crumb t-value">

@@ -39,7 +39,7 @@ export function ScatteredMark({ className }: { className?: string }) {
               } as CSSProperties
             }
           >
-            <path d={svgPath(p)} fill={FILL[p.finish]} />
+            <path className={`sm-${p.finish}`} d={svgPath(p)} fill={FILL[p.finish]} />
           </g>
         );
       })}

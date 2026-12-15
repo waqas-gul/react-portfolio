@@ -152,6 +152,79 @@ html:not(.motion-ok) .site-nav__text::after {
 .site-header__burger[data-open="true"] i:last-child {
   transform: rotate(-45deg);
 }
+/* Light or dark: a square like the footer's icon buttons, filling from its bottom edge. It shows a
+   sun while the site is dark and a moon while it is light, and needs JavaScript to work. */
+.theme-switch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-line-ui);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    color 260ms var(--ease-out),
+    border-color var(--d-hover);
+  -webkit-tap-highlight-color: transparent;
+}
+html:not(.js) .theme-switch {
+  display: none;
+}
+/* It sits close to the button after it (the CV, or Menu on narrower screens). */
+html.js .theme-switch ~ :is(.site-header__cv, .site-header__menu) {
+  margin-left: -16px;
+}
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-platinum);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 420ms var(--ease-out);
+}
+.theme-switch::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url("./icons/sun.svg") center / contain no-repeat;
+  transition: rotate 600ms var(--ease-out);
+}
+html[data-theme="light"] .theme-switch::after {
+  mask-image: url("./icons/moon.svg");
+}
+.theme-switch:active {
+  color: var(--color-obsidian);
+  border-color: var(--color-platinum);
+}
+.theme-switch:active::before {
+  transform: scaleY(1);
+}
+@media (hover: hover) {
+  .theme-switch:hover {
+    color: var(--color-obsidian);
+    border-color: var(--color-platinum);
+  }
+  .theme-switch:hover::before {
+    transform: scaleY(1);
+  }
+  .motion-ok .theme-switch:hover::after {
+    rotate: 45deg;
+  }
+  html.motion-ok[data-theme="light"] .theme-switch:hover::after {
+    rotate: -24deg;
+  }
+}
+
 @media (max-width: 1099px) {
   .site-nav,
   .site-header__cv {
@@ -163,6 +236,13 @@ html:not(.motion-ok) .site-nav__text::after {
   .site-header__logo,
   .site-header[data-scrolled="true"] .site-header__logo {
     width: 44px;
+  }
+}
+/* Phones show the monogram alone, as the design system's mobile header has it. The link still
+   reads "Waqas Gul, home", and the home hero shows the name. */
+@media (max-width: 719px) {
+  .site-header__name {
+    display: none;
   }
 }
 
@@ -2511,4 +2591,213 @@ html:not(.motion-ok) .flow__stage > * {
     font-size: 0.75rem;
     gap: 10px;
   }
+}
+
+/* =============================================================================================
+   Light theme (tokens in app.css). Yellow stays a fill behind ink; lines, arrows and focus rings
+   that are yellow on dark become ink.
+   ============================================================================================= */
+html[data-theme="light"] .site-header[data-scrolled="true"] {
+  box-shadow: 0 14px 34px -26px rgba(14, 16, 19, 0.3);
+}
+/* The current page and the layer being read: a highlighter stroke behind the name. */
+html[data-theme="light"] :is(.site-nav__link, .layers__chip[aria-current]) {
+  isolation: isolate;
+}
+html[data-theme="light"] :is(.site-nav__link, .layers__chip[aria-current])::after {
+  bottom: 13px;
+  height: 8px;
+  z-index: -1;
+}
+html[data-theme="light"] .layers__chip[aria-current] {
+  background: transparent;
+}
+html[data-theme="light"]
+  :is(.menu-sheet__link:hover, .menu-sheet__link:focus-visible)
+  .menu-sheet__arr,
+html[data-theme="light"] .zone-card__link:hover .zone-card__arr,
+html[data-theme="light"] .pair-card__title a:hover .pair-card__arr {
+  color: var(--color-ink);
+}
+/* The caret after the closing question is ink, like a text cursor. */
+html[data-theme="light"] .site-footer__line::after {
+  background: var(--color-ink);
+}
+html[data-theme="light"] .site-footer__status::before {
+  color: var(--color-ink);
+  background: var(--color-marker);
+}
+html[data-theme="light"] .social__name {
+  color: var(--color-paper);
+}
+
+/* The sculpture in darkened metals, lit the same way; the crossbar keeps its yellow enamel. The
+   CSS tier (CssStage.tsx): each finish's front gradient, then its sides. */
+html[data-theme="light"] .cs-a.cs-bright {
+  stop-color: #5c626b;
+}
+html[data-theme="light"] .cs-b.cs-bright {
+  stop-color: #262a30;
+}
+html[data-theme="light"] .cs-a.cs-dark {
+  stop-color: #8a909a;
+}
+html[data-theme="light"] .cs-b.cs-dark {
+  stop-color: #4e545d;
+}
+html[data-theme="light"] .cs-a.cs-polished {
+  stop-color: #6b717b;
+}
+html[data-theme="light"] .cs-b.cs-polished {
+  stop-color: #1c1f24;
+}
+html[data-theme="light"] :is(.cs-side.cs-bright, .cs-side.cs-polished) {
+  fill: #0e1013;
+}
+html[data-theme="light"] .cs-side.cs-dark {
+  fill: #24282e;
+}
+html[data-theme="light"] .css-plate::before {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(14, 16, 19, 0.3);
+}
+html[data-theme="light"] :is(.css-plate__label, .stage-label) {
+  color: color-mix(in srgb, var(--color-steel), var(--color-ink) calc(var(--f, 0) * 100%));
+}
+/* The still drawing (StaticStack.tsx) and the 404 page's scattered strokes. */
+html[data-theme="light"] :is(.ss-face.ss-bright, .ss-face.ss-polished) {
+  fill: #2e3238;
+}
+html[data-theme="light"] :is(.ss-side.ss-bright, .ss-side.ss-polished) {
+  fill: #0e1013;
+}
+html[data-theme="light"] .ss-face.ss-dark {
+  fill: #6a707a;
+}
+html[data-theme="light"] .ss-side.ss-dark {
+  fill: #2e3238;
+}
+html[data-theme="light"] .ss-plate {
+  fill: rgba(255, 255, 255, 0.55);
+  stroke: rgba(14, 16, 19, 0.3);
+}
+/* Taken apart, the G's side shows past the last plate: in the tone it has under a plate, so it
+   does not stand out in ink beside the faded arc. */
+html[data-theme="light"] .layers__mark .ss-side.ss-polished {
+  fill: #8f949c;
+}
+html[data-theme="light"] .ss-label {
+  fill: #5f6570;
+}
+html[data-theme="light"] .sm-bright {
+  fill: var(--color-ink);
+}
+html[data-theme="light"] .sm-dark {
+  fill: var(--color-ink-2);
+}
+html[data-theme="light"] .sm-polished {
+  fill: #2e3238;
+}
+html[data-theme="light"] .sm-enamel {
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+/* The flat mark: ink only (planning/brand/wg-monogram-on-light.svg). */
+html[data-theme="light"] :is(.mono-front, .mono-bar) {
+  fill: var(--color-ink);
+}
+html[data-theme="light"] .mono-back {
+  fill: var(--color-ink-2);
+}
+html[data-theme="light"] .mono-arc {
+  stroke: var(--color-ink);
+}
+
+/* Hero: a pool of white light behind the composition, and "whole" marked with a highlighter. */
+html[data-theme="light"] .hero {
+  background:
+    radial-gradient(56% 64% at 74% 44%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(36% 30% at 62% 86%, rgba(245, 225, 51, 0.08), transparent 72%),
+    var(--color-obsidian);
+}
+html[data-theme="light"] .hero__title .is-marked > span {
+  isolation: isolate;
+}
+html[data-theme="light"] .hero__title .is-marked > span::after {
+  bottom: 0.04em;
+  height: 0.3em;
+  z-index: -1;
+}
+/* On the light page the photograph keeps its own dark ground, edge to edge; only under the resting
+   mark does a pale pool lie, so the dark metal reads over the photograph. */
+html[data-theme="light"] .portrait__frame::after {
+  background: none;
+}
+html[data-theme="light"] .hero .portrait__frame::after {
+  background: radial-gradient(
+    var(--pool, 40% 26% at 16% 87%),
+    rgba(242, 243, 244, 0.72),
+    rgba(242, 243, 244, 0.36) 55%,
+    transparent
+  );
+}
+
+/* Selected work. */
+html[data-theme="light"] .chapter__title a {
+  background-size: 0 0.3em;
+  background-position: 0 88%;
+}
+html[data-theme="light"] .chapter__title a:hover {
+  background-size: 100% 0.3em;
+}
+html[data-theme="light"] .zone-card {
+  background:
+    radial-gradient(80% 60% at 20% 0%, rgba(255, 255, 255, 0.9), transparent 70%), #f4f2ef;
+}
+html[data-theme="light"] .zone-card__link:hover {
+  background: rgba(14, 16, 19, 0.04);
+}
+html[data-theme="light"] .plates__plate {
+  border-color: rgba(14, 16, 19, 0.38);
+  background: rgba(255, 255, 255, 0.62);
+}
+html[data-theme="light"] .plates__plate:last-child {
+  border-color: var(--color-ink);
+  background: rgba(245, 225, 51, 0.42);
+}
+
+/* Devices keep their dark hardware and cast warmer, lighter shadows, as on paper. */
+html[data-theme="light"] .phone__body {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.06),
+    0 42px 80px -34px rgba(30, 24, 14, 0.5),
+    0 18px 40px -22px rgba(30, 24, 14, 0.32);
+}
+html[data-theme="light"] :is(.browser, .appwin) {
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.05),
+    0 40px 80px -42px rgba(30, 24, 14, 0.55),
+    0 16px 34px -22px rgba(30, 24, 14, 0.35);
+}
+
+/* Case studies: each room in its light tone (--room-day on the route), and devices not in focus
+   step back by fading instead of darkening. */
+html[data-theme="light"] .case:not(.paper) {
+  background: var(--room-day, var(--color-obsidian));
+}
+html[data-theme="light"] .flow__stage[data-step="0"] > :not(.flow__customer),
+html[data-theme="light"] .flow__stage[data-step="1"] > :not(.flow__provider),
+html[data-theme="light"] .flow__stage[data-step="2"] > :not(.flow__admin) {
+  filter: saturate(0.5);
+  opacity: 0.5;
+}
+html[data-theme="light"] :is(.phone-video__toggle, .gallery__track):focus-visible {
+  outline-color: var(--color-ink);
+}
+html[data-theme="light"] .phone-video__icon {
+  background: var(--color-ink);
+}
+html[data-theme="light"] .gallery__progress span {
+  background: var(--room-accent-day, var(--room-accent, var(--color-ink)));
 }

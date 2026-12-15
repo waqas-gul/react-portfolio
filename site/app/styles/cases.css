@@ -1708,3 +1708,82 @@ html:not(.motion-ok) .desk__win {
     grid-column: 1 / -1;
   }
 }
+
+/* ---------------------------------------------------------------------------------------------
+   Light theme (tokens in app.css; rooms in site.css). Each route can give --room-day, its room in
+   the light theme, and --room-accent-day where its accent is too pale for a light room. The SDK
+   console and its workflow list stay dark instruments (app.css).
+   --------------------------------------------------------------------------------------------- */
+html[data-theme="light"] .case__next-arr {
+  color: var(--room-accent-day, var(--room-accent, var(--color-ink)));
+}
+html[data-theme="light"] .case__next-link:hover .case__next-name > span:first-child {
+  text-decoration-color: var(--color-ink);
+}
+html[data-theme="light"] :is(.own__col--mine li, .also-zone__item[aria-current])::before {
+  background: var(--color-ink);
+}
+/* Zone's recording: an ink playhead in a yellow halo, and an ink rule over the moment being read. */
+html[data-theme="light"] .zone-rec__playhead {
+  background: var(--color-ink);
+  box-shadow: 0 0 0 3px rgba(245, 225, 51, 0.6);
+}
+html[data-theme="light"] .zone-rec__moments li[data-on="true"] {
+  border-top-color: var(--color-ink);
+}
+/* The SDK's data path in a teal that reads on a light room. */
+html[data-theme="light"] .datapath__step {
+  border-top-color: rgba(14, 124, 142, 0.45);
+}
+html[data-theme="light"] .datapath__node {
+  background: var(--room-day, var(--color-obsidian));
+}
+html[data-theme="light"] .datapath__wire {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 124, 142, 0.08),
+    rgba(14, 124, 142, 0.45),
+    rgba(14, 124, 142, 0.08)
+  );
+}
+/* BeautyPick's labels sit on the captures, so they stay dark with light text. */
+html[data-theme="light"] .compare__tag {
+  color: #e9eaed;
+}
+/* The restaurant relay: the device not in use fades back toward the room while its tag stays
+   readable (the screens' own opacity is the cross-fade, so the fade is a filter); the live wire, the
+   server and the order in transit are ink, with a yellow halo where yellow lit them on dark. */
+html[data-theme="light"] .relay__dev[data-focus="false"] {
+  filter: none;
+}
+html[data-theme="light"] .relay__dev > .relay__screen {
+  transition:
+    opacity 520ms var(--ease-out),
+    filter 700ms var(--ease-out);
+}
+html[data-theme="light"] .relay__dev[data-focus="false"] > .relay__screen {
+  filter: saturate(0.6) opacity(0.5);
+}
+html[data-theme="light"] .relay__stage:not([data-dir="idle"]) .relay__line {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(14, 16, 19, 0.7) 0 6px,
+    transparent 6px 11px
+  );
+}
+html[data-theme="light"] .relay__node {
+  background: var(--room-day, var(--color-obsidian));
+}
+html[data-theme="light"] :is(.relay__stage:not([data-dir="idle"]) .relay__node, .topo__box--core) {
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 4px rgba(245, 225, 51, 0.55);
+}
+html[data-theme="light"] .relay__packet {
+  box-shadow: 0 0 0 1.5px var(--color-ink);
+}
+html[data-theme="light"] .relay__steps::before {
+  background: linear-gradient(90deg, var(--color-ink) var(--fill, 20%), var(--line) 0);
+}
+html[data-theme="light"] .topo__link i {
+  background: var(--color-ink);
+}

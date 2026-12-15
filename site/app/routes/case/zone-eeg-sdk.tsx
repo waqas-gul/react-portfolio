@@ -79,7 +79,14 @@ export default function ZoneSdk() {
   return (
     <article
       className="case case--sdk"
-      style={{ "--room": "#07090B", "--room-accent": "#6FD3E6" } as CSSProperties}
+      style={
+        {
+          "--room": "#07090B",
+          "--room-accent": "#6FD3E6",
+          "--room-day": "#EEF4F5",
+          "--room-accent-day": "#0E7C8E",
+        } as CSSProperties
+      }
     >
       <CaseHero p={p} aside={<AlsoFromZone current="zone-eeg-sdk" />}>
         <figure className="sdk-hero" style={{ viewTransitionName: "zone-eeg-sdk-media" }}>

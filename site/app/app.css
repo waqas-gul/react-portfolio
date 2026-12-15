@@ -81,6 +81,66 @@
   }
 }
 
+/* The synthetic signal's strokes (Scope.tsx reads these). */
+:root {
+  --scope-1: #e9eaed;
+  --scope-2: #a9aeb8;
+  --scope-grid: rgba(233, 234, 237, 0.07);
+  --scope-label: rgba(169, 174, 184, 0.9);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Light theme. html[data-theme="light"] is set before first paint (app/lib/theme.tsx). The dark
+   tokens take light values, so every surface built on them turns with them: obsidian grounds
+   become paper, platinum text becomes ink, and the reading bands become white sheets. The rules
+   that need more than new colours sit at the end of each stylesheet under "Light theme". On light
+   grounds the marker yellow is only ever a fill behind ink (DESIGN_SYSTEM.md 1.3). A few dark
+   instruments (the SDK console) stay dark inside the light page.
+   --------------------------------------------------------------------------------------------- */
+html[data-theme="light"] {
+  --color-obsidian: #f2f3f4;
+  --color-graphite-1: #ffffff;
+  --color-graphite-2: #e6e8eb;
+  --color-hairline: #d0d4da;
+  --color-line-ui: #7a808b;
+  --color-platinum: #0e1013;
+  --color-silver: #4a505a;
+  --color-steel: #5f6570;
+  --color-alert: #b3261e;
+  --color-signal: #0e7c8e;
+  --scope-1: #0e1013;
+  --scope-2: #5f6570;
+  --scope-grid: rgba(14, 16, 19, 0.08);
+  --scope-label: rgba(74, 80, 90, 0.95);
+  color-scheme: light;
+}
+html[data-theme="light"] :is([data-theme="dark"], .sdk-hero__console, .runs) {
+  --color-obsidian: #0a0b0d;
+  --color-graphite-1: #111317;
+  --color-graphite-2: #191c21;
+  --color-hairline: #272b33;
+  --color-line-ui: #646a76;
+  --color-platinum: #e9eaed;
+  --color-silver: #a9aeb8;
+  --color-steel: #7f8591;
+  --color-alert: #ff7a6e;
+  --color-signal: #6fd3e6;
+  --scope-1: #e9eaed;
+  --scope-2: #a9aeb8;
+  --scope-grid: rgba(233, 234, 237, 0.07);
+  --scope-label: rgba(169, 174, 184, 0.9);
+  --bg: var(--color-obsidian);
+  --text: var(--color-platinum);
+  --text-2: var(--color-silver);
+  --text-3: var(--color-steel);
+  --line: var(--color-hairline);
+  color-scheme: dark;
+  color: var(--text);
+}
+html[data-theme="light"] .paper.band {
+  --bg: #ffffff;
+}
+
 html {
   scroll-padding-top: calc(var(--header-h) + 16px);
 }
@@ -806,4 +866,58 @@ html[data-motion="off"]::view-transition-group(*),
 html[data-motion="off"]::view-transition-old(*),
 html[data-motion="off"]::view-transition-new(*) {
   animation: none !important;
+}
+
+/* Switching theme: the new colours open as a circle from the switch (app/lib/theme.tsx). For that
+   moment the page is one picture, with no shared names, so everything turns together. */
+html.vt-theme * {
+  view-transition-name: none !important;
+}
+html.vt-theme::view-transition-old(root) {
+  animation: none;
+}
+html.vt-theme::view-transition-new(root) {
+  animation: theme-open 680ms var(--ease-in-out) both;
+}
+@keyframes theme-open {
+  from {
+    clip-path: circle(0 at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Light theme (tokens at the top of this file)
+   --------------------------------------------------------------------------------------------- */
+html[data-theme="light"] .skip-link {
+  color: var(--color-paper);
+}
+/* "My part" on a light ground: the highlighter width the paper bands already use. */
+html[data-theme="light"] .mine {
+  border-left-width: 8px;
+}
+/* The primary button is ink, and its wipe brings the yellow in, as on paper. */
+html[data-theme="light"] .btn.btn-primary {
+  --wipe: var(--color-marker);
+  --on-wipe: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+  box-shadow: none;
+}
+html[data-theme="light"] .btn.btn-primary:hover {
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+/* Page transitions: the outgoing page settles back and greys a little, instead of going dark. */
+html[data-theme="light"]:not(.vt-theme, .vt-filter)::view-transition-old(root) {
+  animation-name: vt-out-light;
+}
+@keyframes vt-out-light {
+  to {
+    transform: translate3d(0, -2.5%, 0) scale(0.985);
+    filter: brightness(0.9) saturate(0.6);
+  }
 }

@@ -30,7 +30,13 @@ export default function BeautyPick() {
   return (
     <article
       className="case case--bp"
-      style={{ "--room": "#120F10", "--room-accent": "#E0569A" } as CSSProperties}
+      style={
+        {
+          "--room": "#120F10",
+          "--room-accent": "#E0569A",
+          "--room-day": "#FAF2F5",
+        } as CSSProperties
+      }
     >
       <CaseHero p={p}>
         <div className="bp-hero" style={{ viewTransitionName: "beautypick-media" }}>

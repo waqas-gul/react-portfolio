@@ -725,26 +725,91 @@ test.describe("not found", () => {
   }
 });
 
+test.describe("theme", () => {
+  const html = (page: Page) => page.locator("html");
+  const ground = (page: Page) =>
+    page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+
+  test("the switch turns the site light and back, and the choice outlives the page", async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== "desktop", "one run is enough");
+    await page.goto("/");
+    await expect(html(page)).toHaveAttribute("data-theme", "dark");
+    await page.waitForLoadState("networkidle"); // hydrated: the switch answers
+    const toggle = page.getByRole("button", { name: "Light theme" });
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await toggle.click();
+    await expect(html(page)).toHaveAttribute("data-theme", "light");
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(await ground(page)).toBe("rgb(242, 243, 244)");
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#F2F3F4");
+    // The next page is light before any of the app's scripts arrive: it never flashes dark.
+    await page.route(/\.js$/, (route) => route.abort());
+    await page.goto("/about");
+    await expect(html(page)).toHaveAttribute("data-theme", "light");
+    expect(await ground(page)).toBe("rgb(242, 243, 244)");
+    await page.unroute(/\.js$/);
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await toggle.click();
+    await expect(html(page)).toHaveAttribute("data-theme", "dark");
+    expect(await ground(page)).toBe("rgb(10, 11, 13)");
+  });
+
+  test("a first visit follows the device's setting until the switch is used", async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== "desktop", "one run is enough");
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    await expect(html(page)).toHaveAttribute("data-theme", "light");
+    await page.waitForLoadState("networkidle");
+    // The device changes its setting while the page is open: the page follows.
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect(html(page)).toHaveAttribute("data-theme", "dark");
+    // A choice made on the site wins over the device from then on.
+    await page.getByRole("button", { name: "Light theme" }).click();
+    await page.reload();
+    await expect(html(page)).toHaveAttribute("data-theme", "light");
+  });
+});
+
+/** Scrolls the page through, then lists its serious and critical axe violations. */
+async function axeViolations(page: Page, path: string, theme?: "light") {
+  await page.goto(path);
+  if (theme) await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+  await scrollThrough(page); // reveals shown, lazy content in
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForTimeout(1600); // entrances finished
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  return results.violations
+    .filter((v) => v.impact === "serious" || v.impact === "critical")
+    .map(
+      (v) =>
+        `${v.id} (${v.impact}): ${v.nodes
+          .map((n) => n.target.join(" "))
+          .slice(0, 4)
+          .join(" | ")}`,
+    );
+}
+
 test.describe("accessibility", () => {
   for (const path of [...PAGES, "/no-such-page"]) {
     test(`no serious or critical axe violations on ${path}`, async ({ page }) => {
-      await page.goto(path);
-      await scrollThrough(page); // reveals shown, lazy content in
-      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-      await page.waitForTimeout(1600); // entrances finished
-      const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-        .analyze();
-      const bad = results.violations
-        .filter((v) => v.impact === "serious" || v.impact === "critical")
-        .map(
-          (v) =>
-            `${v.id} (${v.impact}): ${v.nodes
-              .map((n) => n.target.join(" "))
-              .slice(0, 4)
-              .join(" | ")}`,
-        );
-      expect(bad).toEqual([]);
+      expect(await axeViolations(page, path)).toEqual([]);
+    });
+  }
+  // The light theme is a second set of colours, so every page is checked in it as well.
+  for (const path of [...PAGES, "/no-such-page"]) {
+    test(`no serious or critical axe violations on ${path} in the light theme`, async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== "desktop", "one run is enough");
+      await page.addInitScript(() => localStorage.setItem("wg-theme", "light"));
+      expect(await axeViolations(page, path, "light")).toEqual([]);
     });
   }
 });

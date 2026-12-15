@@ -927,3 +927,39 @@ a.direct__link {
 a.direct__link:hover {
   text-decoration-color: var(--color-marker);
 }
+
+/* ---------------------------------------------------------------------------------------------
+   Light theme (tokens in app.css): yellow only as a fill behind ink
+   --------------------------------------------------------------------------------------------- */
+html[data-theme="light"] .cases__preview > div {
+  box-shadow: 0 40px 80px -30px rgba(30, 24, 14, 0.35);
+}
+html[data-theme="light"] :is(.index__link, a.direct__link):hover {
+  text-decoration-color: var(--color-ink);
+}
+html[data-theme="light"] .index__case {
+  border-color: var(--color-marker);
+  background: var(--color-marker);
+  color: var(--color-ink);
+}
+html[data-theme="light"] .xp__jump-link:hover {
+  border-color: var(--color-ink);
+}
+html[data-theme="light"] .xp__plate[data-on="true"] {
+  border-color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-marker) 26%, #ffffff);
+}
+html[data-theme="light"] .timeline__fill {
+  background: var(--color-ink);
+}
+html[data-theme="light"] .role:first-child .role__dot {
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 5px rgba(245, 225, 51, 0.45);
+}
+html[data-theme="light"] .pick input:checked + span {
+  border-color: var(--color-ink);
+}
+html[data-theme="light"] :is(.field input, .field textarea):focus {
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgba(245, 225, 51, 0.6);
+}

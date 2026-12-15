@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useMotion } from "~/lib/motion";
 import { makeChannel, valueAt, type Channel } from "~/lib/signal";
+import { useTheme } from "~/lib/theme";
 
 // A canvas oscilloscope for synthetic EEG-like traces. Streams while visible and motion is allowed;
 // otherwise draws one still frame. In "scrub" mode the caller drives the time axis (scroll).
@@ -9,7 +10,7 @@ export interface ScopeProps {
   seeds: number[];
   labels?: string[];
   seconds?: number;
-  /** Stroke colours per channel. */
+  /** Stroke colours per channel. Without them (and the grid), the theme's --scope-* colours. */
   colors?: string[];
   grid?: string;
   className?: string;
@@ -25,8 +26,8 @@ export function Scope({
   seeds,
   labels = [],
   seconds = 4,
-  colors = ["#E9EAED", "#A9AEB8"],
-  grid = "rgba(233,234,237,0.07)",
+  colors,
+  grid,
   className = "",
   ariaLabel,
   time,
@@ -34,6 +35,7 @@ export function Scope({
 }: ScopeProps) {
   const ref = useRef<HTMLCanvasElement>(null);
   const { allowed } = useMotion();
+  const { theme } = useTheme();
   const timeRef = useRef(time);
   const gainRef = useRef(gain);
   timeRef.current = time;
@@ -45,6 +47,12 @@ export function Scope({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const chans: Channel[] = seeds.map((s) => makeChannel(s));
+    // Read once per theme (the effect runs again on a switch), not on every frame.
+    const css = getComputedStyle(canvas);
+    const token = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
+    const strokes = colors ?? [token("--scope-1", "#E9EAED"), token("--scope-2", "#A9AEB8")];
+    const gridColour = grid ?? token("--scope-grid", "rgba(233,234,237,0.07)");
+    const labelColour = token("--scope-label", "rgba(169,174,184,0.9)");
     let w = 0,
       h = 0,
       dpr = 1,
@@ -64,7 +72,7 @@ export function Scope({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       // Grid: one line per 0.5 s, and a centre line per channel.
-      ctx.strokeStyle = grid;
+      ctx.strokeStyle = gridColour;
       ctx.lineWidth = 1;
       ctx.beginPath();
       const step = w / (seconds * 2);
@@ -83,7 +91,7 @@ export function Scope({
 
       chans.forEach((c, i) => {
         const mid = band * (i + 0.5);
-        ctx.strokeStyle = colors[i % colors.length]!;
+        ctx.strokeStyle = strokes[i % strokes.length]!;
         ctx.lineWidth = 1.4;
         ctx.lineJoin = "round";
         ctx.beginPath();
@@ -97,7 +105,7 @@ export function Scope({
         ctx.stroke();
         const label = labels[i];
         if (label) {
-          ctx.fillStyle = "rgba(169,174,184,0.9)";
+          ctx.fillStyle = labelColour;
           ctx.font = "500 11px 'JetBrains Mono Variable', ui-monospace, monospace";
           ctx.fillText(label, 8, band * i + 16);
         }
@@ -129,7 +137,7 @@ export function Scope({
       io.disconnect();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allowed, seeds.join(","), seconds]);
+  }, [allowed, seeds.join(","), seconds, theme]);
 
   return <canvas ref={ref} className={`scope ${className}`} role="img" aria-label={ariaLabel} />;
 }

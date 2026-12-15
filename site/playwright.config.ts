@@ -19,7 +19,9 @@ export default defineConfig({
   fullyParallel: true,
   workers: 4,
   reporter: [["list"]],
-  use: { baseURL: "http://127.0.0.1:4174", channel: "chrome" },
+  // The site follows the device's light or dark setting; the suite runs dark unless a test asks
+  // for the light theme.
+  use: { baseURL: "http://127.0.0.1:4174", channel: "chrome", colorScheme: "dark" },
   webServer: {
     command: "node scripts/serve.mjs --port 4174",
     url: "http://127.0.0.1:4174/",

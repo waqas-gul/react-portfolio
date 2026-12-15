@@ -116,7 +116,14 @@ export default function Zone() {
   return (
     <article
       className="case case--zone"
-      style={{ "--room": "#0D0C0B", "--room-accent": "#E9EAED" } as CSSProperties}
+      style={
+        {
+          "--room": "#0D0C0B",
+          "--room-accent": "#E9EAED",
+          "--room-day": "#F4F2EF",
+          "--room-accent-day": "#0E1013",
+        } as CSSProperties
+      }
     >
       <CaseHero p={p} aside={<AlsoFromZone current="zone" />}>
         <figure className="zone-hero" style={{ viewTransitionName: "zone-media" }}>

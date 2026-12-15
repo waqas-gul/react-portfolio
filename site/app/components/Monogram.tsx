@@ -19,12 +19,19 @@ export function Monogram({ className, title, tone = "dark" }: Props) {
       aria-hidden={title ? undefined : true}
       aria-label={title}
     >
-      <polygon points="83,96 99,96 120,24 104,24" fill={b} />
-      <polygon points="62,24 78,24 99,96 83,96" fill={a} />
-      <polygon points="41,96 57,96 78,24 62,24" fill={b} />
-      <polygon points="20,24 36,24 57,96 41,96" fill={a} />
-      <path d="M187.8 40.2 A28 28 0 1 0 196 60" fill="none" stroke={a} strokeWidth="16" />
-      <rect x="168" y="52" width="36" height="16" fill={bar} />
+      {/* The classes let the light theme recolour the dark-ground mark (site.css). */}
+      <polygon className="mono-back" points="83,96 99,96 120,24 104,24" fill={b} />
+      <polygon className="mono-front" points="62,24 78,24 99,96 83,96" fill={a} />
+      <polygon className="mono-back" points="41,96 57,96 78,24 62,24" fill={b} />
+      <polygon className="mono-front" points="20,24 36,24 57,96 41,96" fill={a} />
+      <path
+        className="mono-arc"
+        d="M187.8 40.2 A28 28 0 1 0 196 60"
+        fill="none"
+        stroke={a}
+        strokeWidth="16"
+      />
+      <rect className="mono-bar" x="168" y="52" width="36" height="16" fill={bar} />
     </svg>
   );
 }

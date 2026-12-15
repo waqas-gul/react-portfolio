@@ -124,15 +124,28 @@ export function CssStage({ clock, visible }: Props) {
                       className="css-part__slice"
                       style={{ transform: `translateZ(calc(${s * DEPTH} * var(--B) * 1px))` }}
                     >
+                      {/* The classes carry the light theme's colours (site.css). */}
                       {front && (
                         <defs>
                           <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stopColor={c[0]} />
-                            <stop offset="1" stopColor={c[1]} />
+                            <stop
+                              className={`cs-a cs-${part.finish}`}
+                              offset="0"
+                              stopColor={c[0]}
+                            />
+                            <stop
+                              className={`cs-b cs-${part.finish}`}
+                              offset="1"
+                              stopColor={c[1]}
+                            />
                           </linearGradient>
                         </defs>
                       )}
-                      <path d={d} fill={front ? `url(#${gid})` : c[2]} />
+                      <path
+                        className={front ? undefined : `cs-side cs-${part.finish}`}
+                        d={d}
+                        fill={front ? `url(#${gid})` : c[2]}
+                      />
                     </svg>
                   );
                 })}

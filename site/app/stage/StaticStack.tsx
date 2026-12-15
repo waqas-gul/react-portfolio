@@ -27,18 +27,21 @@ export function StaticStack({ variant, className }: Props) {
         const c = FILL[p.finish]!;
         return (
           <g key={p.id}>
+            {/* The classes carry the light theme's colours (site.css). */}
             {plate && (
               <path
+                className="ss-plate"
                 d={plate.d}
                 fill="rgba(25,28,33,0.55)"
                 stroke="rgba(233,234,237,0.38)"
                 strokeWidth="0.8"
               />
             )}
-            <path d={p.side} fill={c.side} />
-            <path d={p.d} fill={c.face} />
+            <path className={`ss-side ss-${p.finish}`} d={p.side} fill={c.side} />
+            <path className={`ss-face ss-${p.finish}`} d={p.d} fill={c.face} />
             {label && (
               <text
+                className="ss-label"
                 x={label.x}
                 y={label.y - 3}
                 fill="#A9AEB8"
