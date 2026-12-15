@@ -93,6 +93,26 @@ describe("pose", () => {
     // 22 degree vertical field of view on a 900 px stage.
     expect(perspectivePx(900)).toBeCloseTo(450 / Math.tan((11 * Math.PI) / 180), 6);
   });
+
+  it("looks from the centre of a full-screen stage", () => {
+    const p = computePose({ ...restingInputs(), intro: 1, travel: 0.4 }, layout);
+    expect(p.eye).toEqual({ x: 720, y: 450, d: perspectivePx(900) });
+  });
+
+  it("on a stage that scrolls with the page, looks from the screen's centre for that travel", () => {
+    const phone: StageLayout = {
+      ...layout,
+      width: 360,
+      height: 916,
+      compact: true,
+      eye: { x: 180, y0: 254, y1: 1680, d: perspectivePx(708) },
+    };
+    const eye = (travel: number) =>
+      computePose({ ...restingInputs(), intro: 1, travel }, phone).eye;
+    expect(eye(0)).toEqual({ x: 180, y: 254, d: perspectivePx(708) });
+    expect(eye(0.5).y).toBeCloseTo(967, 6);
+    expect(eye(1.3).y).toBe(1680);
+  });
 });
 
 const desktop: Capabilities = {

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { ENGRAVINGS } from "./engravings";
 import { makeParts, PLATE, svgPath } from "./parts";
-import { perspectivePx, type Pose, type StageInputs, type StageLayout } from "./pose";
+import type { Pose, StageInputs, StageLayout } from "./pose";
 import type { StageClock } from "./clock";
 import { styleWriter } from "./styleWriter";
 
@@ -48,8 +48,10 @@ export function CssStage({ clock, visible }: Props) {
         lastB = B;
         base.current = B;
         r.style.setProperty("--B", String(B));
-        r.style.perspective = `${perspectivePx(l.height)}px`;
       }
+      // The eye moves with the travel on the phone stage (pose.ts).
+      style.set(r, "perspective", `${pose.eye.d.toFixed(1)}px`);
+      style.set(r, "perspective-origin", `${pose.eye.x.toFixed(1)}px ${pose.eye.y.toFixed(1)}px`);
       const k = pose.group.scale / B;
       style.set(
         g,

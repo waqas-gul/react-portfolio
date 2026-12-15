@@ -38,6 +38,12 @@ export interface StageLayout {
   to: Rect;
   /** Narrow layouts use a gentler swing so the stack stays inside the screen. */
   compact: boolean;
+  /**
+   * A stage that scrolls with the page (phones) is seen from where the centre of the screen is at
+   * each point of the travel: y0 at its start, y1 at its end (stage pixels), d the distance. So the
+   * mark looks as it would on a full-screen stage. Absent: the stage's own centre.
+   */
+  eye?: { x: number; y0: number; y1: number; d: number };
 }
 
 export interface PartPose {
@@ -64,6 +70,8 @@ export interface Pose {
   labels: number;
   /** Studio light rotation, radians (drives the specular sweep during the entrance). */
   light: number;
+  /** The vanishing point (stage pixels, top-left origin) and its distance in pixels. */
+  eye: { x: number; y: number; d: number };
 }
 
 export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -170,6 +178,9 @@ export function computePose(s: StageInputs, l: StageLayout): Pose {
     engrave: smoothstep(0.35, 1, separate),
     labels: smoothstep(0.55, 1, separate),
     light: lerp(-1.5, 0, easeOutExpo(clamp01(s.intro * 1.1))) + s.px * 0.12,
+    eye: l.eye
+      ? { x: l.eye.x, y: lerp(l.eye.y0, l.eye.y1, clamp01(s.travel)), d: l.eye.d }
+      : { x: l.width / 2, y: l.height / 2, d: perspectivePx(l.height) },
   };
 }
 

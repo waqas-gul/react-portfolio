@@ -133,24 +133,25 @@ test.describe("home", () => {
     await expect(page.getByRole("heading", { level: 3, name: "Data" })).toBeInViewport();
   });
 
-  test("on a phone, a layer opens in place and the work is one tap away", async ({
+  test("on a phone, every layer is in the scroll, the chips follow it, the work is one tap away", async ({
     page,
   }, info) => {
     test.skip(info.project.name !== "mobile", "narrow layout only");
     await page.goto("/");
     await page.locator("#layers").scrollIntoViewIfNeeded();
-    const before = await page.evaluate(() => document.documentElement.scrollHeight);
-    await page.getByRole("button", { name: /05\s*Delivery/ }).click();
-    await expect(page.getByRole("heading", { level: 3, name: "Delivery" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 3, name: "Interface" })).toBeHidden();
-    // One panel at a time: the section does not grow into six screens of scrolling.
-    const layers = await page
-      .locator("#layers")
-      .evaluate((el) => el.getBoundingClientRect().height);
-    expect(layers).toBeLessThan(2.6 * 915);
-    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(
-      before + 600,
-    );
+    // The mark rides inside the sticky strip, so the phone's own scrolling carries it.
+    await expect(page.locator("[data-sticky] > .stage")).toBeAttached();
+    for (const name of ["Interface", "Apps", "Services", "Data", "Delivery", "Devices"]) {
+      await expect(page.getByRole("heading", { level: 3, name, exact: true })).toBeVisible();
+    }
+    // A chip brings its layer up to the strip, and the chip of the layer being read lights up.
+    const delivery = page.getByRole("button", { name: /05\s*Delivery/ });
+    await delivery.click();
+    await expect(page.getByRole("heading", { level: 3, name: "Delivery" })).toBeInViewport();
+    await expect(delivery).toHaveAttribute("aria-current", "step");
+    const apps = page.getByRole("button", { name: /02\s*Apps/ });
+    await apps.click();
+    await expect(apps).toHaveAttribute("aria-current", "step");
     await page.getByRole("link", { name: /Skip to the work/ }).click();
     await expect(page.locator("#work")).toBeInViewport();
   });

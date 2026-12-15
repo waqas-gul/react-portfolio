@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { LAYERS } from "~/content/layers";
 import { useMotion } from "~/lib/motion";
@@ -6,31 +6,51 @@ import { StaticStack } from "~/stage/StaticStack";
 import { useStage } from "~/stage/StageContext";
 import { RevealHeading } from "./RevealHeading";
 
-// "Six layers": the interactive expertise section, kept short so the work is never far away.
-// Wide screens: the separated stack stays in a sticky column on the left, beside the heading and
-// the layers on the right, and a short scroll pulls each stroke out in turn; the mark flies down the
-// left, so it never crosses the heading. Narrow screens: the layer buttons switch one panel in place
-// (no long scroll), and the mark passes behind the heading band on its way to the strip.
+// "Six layers": the interactive expertise section. Every layer is in the scroll, and the stroke of
+// the layer being read comes forward. Wide screens: the separated stack stays in a sticky column on
+// the left, beside the heading and the layers on the right; the mark flies down the left, so it
+// never crosses the heading. Narrow screens: the stack and the layer buttons stay in a strip under
+// the header while the layers scroll under it, and the mark passes behind the heading band on its
+// way to the strip. "Skip to the work" is always at the top.
 
 const WIDE = "(min-width: 1100px)";
 
 export function Layers() {
-  const { setAnchor, articles, clock, layer, setLayer } = useStage();
+  const { setAnchor, articles, clock, layer, setLayer, tier } = useStage();
   const { allowed } = useMotion();
   const shown = layer < 0 ? 0 : layer;
+  const strip = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLOListElement>(null);
 
   const go = (i: number) => {
-    if (matchMedia(WIDE).matches) {
-      const el = articles.current[i];
-      if (!el) return;
-      el.scrollIntoView({ behavior: allowed ? "smooth" : "auto", block: "center" });
-      el.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
-    } else {
-      setLayer(i);
-      clock.target.layer = i;
-      clock.wake();
+    const el = articles.current[i];
+    const s = strip.current;
+    if (!el || !s) return;
+    const behavior = allowed ? "smooth" : "auto";
+    if (matchMedia(WIDE).matches) el.scrollIntoView({ behavior, block: "center" });
+    else {
+      // Narrow: up to the foot of the strip.
+      const foot = parseFloat(getComputedStyle(s).top) + s.offsetHeight;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - foot, behavior });
     }
+    el.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
+    // Without the stage there are no scroll triggers to follow the reading.
+    if (!tier) setLayer(i);
   };
+
+  // Narrow: the button row scrolls sideways. Keep the current button in view, without moving the
+  // page.
+  useEffect(() => {
+    const r = row.current;
+    const chip = r?.children[shown]?.firstElementChild;
+    if (!r || !chip || r.scrollWidth <= r.clientWidth) return;
+    const a = chip.getBoundingClientRect(),
+      b = r.getBoundingClientRect();
+    r.scrollTo({
+      left: r.scrollLeft + a.left - b.left - (b.width - a.width) / 2,
+      behavior: allowed ? "smooth" : "auto",
+    });
+  }, [shown, allowed]);
   const preview = (i: number | null) => {
     if (!matchMedia(WIDE).matches) return;
     clock.target.layer = i ?? layer;
@@ -68,12 +88,12 @@ export function Layers() {
             </p>
           </header>
 
-          <div className="layers__sticky" data-sticky>
+          <div ref={strip} className="layers__sticky" data-sticky>
             <div ref={setAnchor("layers")} className="layers__mark">
               <StaticStack variant="separated" className="static-mark" />
             </div>
             <nav className="layers__index" aria-label="Layers">
-              <ol>
+              <ol ref={row}>
                 {LAYERS.map((l, i) => (
                   <li key={l.id}>
                     <button
@@ -104,7 +124,6 @@ export function Layers() {
                 id={`layer-${l.id}`}
                 className="layer"
                 data-active={layer === i}
-                data-shown={shown === i}
                 style={{ "--i": i } as CSSProperties}
               >
                 <p className="layer__n t-value">

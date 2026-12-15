@@ -3,10 +3,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NeutralToneMapping, type PerspectiveCamera } from "three";
 import { useTheme, type Theme } from "~/lib/theme";
 import type { StageClock } from "../clock";
-import { FOV_DEG, perspectivePx, type Pose, type StageInputs, type StageLayout } from "../pose";
+import { FOV_DEG, type Pose, type StageInputs, type StageLayout } from "../pose";
 import { styleWriter } from "../styleWriter";
 import type { Quality } from "../tier";
 import { SculptureRig, type LabelPoint } from "./rig";
+import { aimCamera } from "./view";
 
 // Tier 2. Loaded as its own chunk. React Three Fiber hosts the renderer; the clock decides when a
 // frame is drawn (frameloop "never" + advance), so an idle page renders nothing.
@@ -37,6 +38,9 @@ export default function WebGLStage(props: WebGLStageProps) {
       // The sculpture is scenery. React Three Fiber gives its wrapper `pointer-events: auto` by
       // default, which would put a full-screen canvas in front of every link under the stage.
       style={{ pointerEvents: "none" }}
+      // It takes no pointer events, so it need not measure itself on every scroll (the phone stage
+      // moves with the page).
+      resize={{ scroll: false }}
       frameloop="never"
       dpr={dpr}
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance", stencil: false }}
@@ -89,7 +93,7 @@ function Rig({
     const points: LabelPoint[] = [];
     const style = styleWriter();
     let readySent = false;
-    let lastH = 0;
+    let view = "";
 
     // Frame-rate watch: only while frames are continuous (gaps over 120 ms reset the window).
     let acc = 0,
@@ -120,13 +124,12 @@ function Rig({
 
     const render = (pose: Pose, inputs: StageInputs, l: StageLayout) => {
       if (!compiled) return;
-      if (l.height !== lastH) {
-        lastH = l.height;
-        const D = perspectivePx(l.height);
-        cam.position.set(0, 0, D);
-        cam.near = D * 0.05;
-        cam.far = D * 8;
-        cam.updateProjectionMatrix();
+      // The eye moves with the travel on the phone stage; elsewhere it changes only with the size.
+      const { x, y, d } = pose.eye;
+      const key = `${l.width} ${l.height} ${x.toFixed(1)} ${y.toFixed(1)} ${d.toFixed(1)}`;
+      if (key !== view) {
+        view = key;
+        aimCamera(cam, l.width, l.height, pose.eye);
       }
       rig.apply(pose);
       const now = performance.now();

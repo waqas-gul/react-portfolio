@@ -622,6 +622,15 @@ main {
 .stage-content {
   position: relative;
 }
+/* Phones and tablets: the stage hangs inside the layers strip (wire.ts sets its top and height), from
+   just above the mark in the photograph down to the strip's foot. It scrolls with the page and sticks
+   with the strip on the compositor, so the mark cannot trail them, however busy the phone is. */
+.layers__sticky > .stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+}
 
 .css-stage {
   position: absolute;
@@ -1205,7 +1214,8 @@ main {
 }
 
 /* =============================================================================================
-   Six layers (home): short. Wide screens scroll a little; phones switch one panel in place.
+   Six layers (home): every layer is in the scroll; the stack beside them (wide) or in the strip
+   above them (narrow) brings the stroke of the layer being read forward.
    ============================================================================================= */
 .layers {
   position: relative;
@@ -1328,14 +1338,26 @@ main {
   justify-content: center;
   gap: 16px;
   padding-block: 32px 8px;
-  scroll-margin-top: calc(var(--header-h) + 30svh);
+  /* Narrow: just below the strip (its mark, its buttons and its padding). */
+  scroll-margin-top: calc(var(--header-h) + 24svh + 75px);
 }
-/* Phones: only the chosen layer is shown (all of them without JavaScript). */
-html.js .layer:not([data-shown="true"]) {
-  display: none;
+/* Layers not being read step back in colour, not in opacity, so their text keeps 4.5:1. */
+.layer
+  :is(
+    .layer__name,
+    .layer__line,
+    .layer__project,
+    .layer__project a,
+    .layer__fact,
+    .layer__stack,
+    .layer__n
+  ) {
+  transition: color 500ms var(--ease-out);
 }
-.motion-ok .layer[data-shown="true"] {
-  animation: fade-up 480ms var(--ease-out) both;
+.stage-wrap:not([data-tier="0"])
+  .layer:not([data-active="true"])
+  :is(.layer__name, .layer__line, .layer__project, .layer__project a, .layer__fact, .layer__stack) {
+  color: var(--color-steel);
 }
 .layer__n {
   display: flex;
@@ -1420,42 +1442,11 @@ html.js .layer:not([data-shown="true"]) {
     grid-row: 2;
     z-index: 3;
   }
-  /* Wide: every layer is in the scroll, about half a screen each. */
-  html.js .layer:not([data-shown="true"]) {
-    display: flex;
-  }
-  .motion-ok .layer[data-shown="true"] {
-    animation: none;
-  }
+  /* Wide: about half a screen each. */
   .layer {
     min-height: 54svh;
     padding-block: 40px;
     scroll-margin-top: 24svh;
-  }
-  /* Layers not being read step back in colour, not in opacity, so their text keeps 4.5:1. */
-  .layer
-    :is(
-      .layer__name,
-      .layer__line,
-      .layer__project,
-      .layer__project a,
-      .layer__fact,
-      .layer__stack,
-      .layer__n
-    ) {
-    transition: color 500ms var(--ease-out);
-  }
-  .stage-wrap:not([data-tier="0"])
-    .layer:not([data-active="true"])
-    :is(
-      .layer__name,
-      .layer__line,
-      .layer__project,
-      .layer__project a,
-      .layer__fact,
-      .layer__stack
-    ) {
-    color: var(--color-steel);
   }
 }
 
