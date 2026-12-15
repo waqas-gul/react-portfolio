@@ -9,6 +9,7 @@ import {
   type Project,
 } from "~/content/projects";
 import { Confirm } from "./Confirm";
+import { Tools } from "./Tools";
 
 // Shared pieces of every project page: the opening (whose work it is, first), the closing facts,
 // and the way on to the next project. What sits between them is each project's own presentation.
@@ -117,13 +118,7 @@ export function CaseEnd({ p, extra }: { p: Project; extra?: ReactNode }) {
           <h2 id={`${p.slug}-end`} className="sr-only">
             Stack, status and links
           </h2>
-          <ul className="chips" aria-label="Technologies">
-            {p.stack.map((s) => (
-              <li key={s} className="chip">
-                {s}
-              </li>
-            ))}
-          </ul>
+          <Tools items={p.stack} label="Technologies" />
         </div>
         <div className="case__end-side">
           <div>

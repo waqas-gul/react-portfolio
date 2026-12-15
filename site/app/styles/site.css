@@ -1349,14 +1349,14 @@ main {
     .layer__project,
     .layer__project a,
     .layer__fact,
-    .layer__stack,
+    .tools,
     .layer__n
   ) {
   transition: color 500ms var(--ease-out);
 }
 .stage-wrap:not([data-tier="0"])
   .layer:not([data-active="true"])
-  :is(.layer__name, .layer__line, .layer__project, .layer__project a, .layer__fact, .layer__stack) {
+  :is(.layer__name, .layer__line, .layer__project, .layer__project a, .layer__fact, .tools) {
   color: var(--color-steel);
 }
 .layer__n {
@@ -1397,8 +1397,13 @@ main {
   font-size: 0.9375rem;
   max-width: 56ch;
 }
-.layer__stack {
-  color: var(--color-silver);
+/* The tools follow their layer: bright while it is read, steel with the rest. */
+.layer .tools {
+  margin-top: 2px;
+  color: var(--text);
+}
+.layer .tools .chip {
+  color: inherit;
 }
 
 @media (min-width: 1100px) {

@@ -479,6 +479,15 @@ button.link {
   line-height: 1.3;
   color: var(--text-2);
 }
+/* Tools: each tag leads with the tool's icon, drawn in the tag's own colour. */
+.tools .chip {
+  gap: 8px;
+}
+.tools svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
 .chip--link {
   min-height: 40px;
   color: var(--text);

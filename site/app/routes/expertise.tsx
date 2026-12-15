@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { RevealHeading } from "~/components/RevealHeading";
+import { Tools } from "~/components/Tools";
 import { ALSO, LAYERS, type Evidence } from "~/content/layers";
 import { ENGRAVINGS } from "~/stage/engravings";
 import type { Route } from "./+types/expertise";
@@ -95,13 +96,7 @@ export default function Expertise() {
                   <Proof key={e.project + e.fact} e={e} />
                 ))}
               </ul>
-              <ul className="chips" aria-label={`${l.name} tools`}>
-                {l.stack.map((s) => (
-                  <li key={s} className="chip">
-                    {s}
-                  </li>
-                ))}
-              </ul>
+              <Tools items={l.stack} label={`${l.name} tools`} />
             </li>
           ))}
         </ol>

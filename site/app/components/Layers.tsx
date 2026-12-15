@@ -5,6 +5,7 @@ import { useMotion } from "~/lib/motion";
 import { StaticStack } from "~/stage/StaticStack";
 import { useStage } from "~/stage/StageContext";
 import { RevealHeading } from "./RevealHeading";
+import { Tools } from "./Tools";
 
 // "Six layers": the interactive expertise section. Every layer is in the scroll, and the stroke of
 // the layer being read comes forward. Wide screens: the separated stack stays in a sticky column on
@@ -153,7 +154,7 @@ export function Layers() {
                     </li>
                   ))}
                 </ul>
-                <p className="layer__stack t-value">{l.stack.join(" · ")}</p>
+                <Tools items={l.stack} label={`${l.name} tools`} />
               </li>
             ))}
           </ol>

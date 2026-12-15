@@ -157,6 +157,34 @@ test.describe("home", () => {
   });
 });
 
+test.describe("tools", () => {
+  test("every tool tag carries its icon, and the icon file holds each one", async ({
+    page,
+    request,
+  }, info) => {
+    test.skip(info.project.name !== "desktop", "one run is enough");
+    for (const [path, list] of [
+      ["/", "#layer-interface .tools"],
+      ["/expertise", "#interface .tools"],
+      ["/work/fmecc", ".case__end .tools"],
+      ["/work/stockflow", ".case__end .tools"],
+    ]) {
+      await page.goto(path!);
+      const hrefs = await page
+        .locator(`${list} .chip`)
+        .evaluateAll((chips) =>
+          chips.map((c) => c.querySelector("svg use")?.getAttribute("href") ?? ""),
+        );
+      expect(hrefs.length, path).toBeGreaterThan(0);
+      for (const href of hrefs) {
+        const [file, id] = href.split("#");
+        expect(id, `${path}: ${href}`).toBeTruthy();
+        expect(await (await request.get(file!)).text(), href).toContain(`<symbol id="${id}"`);
+      }
+    }
+  });
+});
+
 test.describe("navigation", () => {
   test("the header reaches every section and focus lands on the new heading", async ({
     page,
