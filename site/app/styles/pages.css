@@ -213,73 +213,72 @@
   color: var(--color-obsidian);
 }
 
-/* Phones: one short bar stands in for the groups, which open in a sheet from the bottom. The bar
-   needs the page's script, so it stays out of a page without JavaScript. */
-.filter-bar {
+/* Phones: a row of three buttons stands in for the groups; each opens its group in a sheet from
+   the bottom. The row needs the page's script, so it stays out of a page without JavaScript. */
+.filter-menus {
   display: none;
 }
 @media (max-width: 719.98px) {
   .filters {
     display: none;
   }
-  .js .filter-bar {
+  .js .filter-menus {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-top: 20px;
     padding-block: 12px;
     border-block: 1px solid var(--line);
   }
 }
-.filter-bar__open,
-.filter-bar__chip {
-  display: inline-flex;
+/* Each button is as wide as its words, and the row's spare width is shared out evenly, so the
+   longer names fit on a 360 px phone. A choice too long for its button ends in "…". */
+.filter-menu {
+  display: flex;
+  flex: 1 1 auto;
   align-items: center;
-  gap: 8px;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 0.9375rem;
-  cursor: pointer;
-}
-.filter-bar__open {
-  min-height: 44px;
-  padding: 0 16px;
-  border: 0;
-  background: var(--color-platinum);
-  color: var(--color-obsidian);
-}
-.filter-bar__count {
-  display: inline-grid;
-  place-items: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: var(--color-obsidian);
-  color: var(--color-platinum);
-  font-size: 0.75rem;
-  line-height: 1;
-}
-.filter-bar__chip {
-  min-height: 40px;
-  padding: 0 12px 0 15px;
+  gap: 6px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 8px 0 9px;
   border: 1px solid var(--line);
+  border-radius: 12px;
   background: transparent;
   color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    background-color 220ms var(--ease-out),
+    color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out);
 }
-.filter-bar__chip:hover {
+.filter-menu:hover {
   border-color: var(--text-2);
 }
-.filter-bar svg {
+.filter-menu[data-on] {
+  background: var(--color-platinum);
+  border-color: var(--color-platinum);
+  color: var(--color-obsidian);
+}
+.filter-menu__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.filter-menu svg {
+  flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.7;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.filter-bar__chip svg {
+.filter-menu__chev {
   stroke-width: 2.2;
-  color: var(--text-2);
+  opacity: 0.7;
 }
 
 .filter-sheet {
@@ -344,33 +343,49 @@ html:has(.filter-sheet[open]) {
   border-radius: 4px;
   background: var(--line);
 }
-.filter-sheet__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin: 4px 0 16px;
-}
 .filter-sheet__title {
+  margin: 4px 0 8px;
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
-.filter-sheet__groups {
-  display: grid;
-  gap: 16px;
+/* In the sheet, the group's choices are a list: one row each, a tick on the one that is on. */
+.filter-sheet .filters__group > .t-label {
+  display: none; /* the sheet's title names the group */
 }
-.filter-sheet__show {
-  display: block;
-  width: 100%;
-  min-height: 50px;
-  margin-top: 20px;
+.filter-sheet .filters__opts {
+  display: grid;
+  gap: 0;
+}
+.filter-sheet .filter,
+.filter-sheet .filter[aria-pressed="true"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 2px;
   border: 0;
-  border-radius: 999px;
-  background: var(--color-platinum);
-  color: var(--color-obsidian);
-  font: inherit;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
   font-size: 1rem;
-  cursor: pointer;
+  text-align: left;
+}
+.filter-sheet .filter:last-child {
+  border-bottom: 0;
+}
+.filter-sheet .filter[aria-pressed="true"] {
+  font-weight: 600;
+}
+.filter-sheet .filter[aria-pressed="true"]::after {
+  content: "";
+  width: 6px;
+  height: 12px;
+  margin: -3px 8px 0 0;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 .index {

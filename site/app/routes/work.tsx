@@ -5,6 +5,7 @@ import {
   useState,
   useSyncExternalStore,
   type CSSProperties,
+  type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
 import { Link, useSearchParams } from "react-router";
@@ -57,6 +58,25 @@ const FILTERS = {
 };
 
 type FilterKey = keyof typeof FILTERS;
+type Group = { key: FilterKey; label: string; value: string | null; options: [string, string][] };
+
+// The icons on the phone's three filter buttons.
+const MENU_ICON: Record<FilterKey, ReactNode> = {
+  type: (
+    <>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18" />
+    </>
+  ),
+  platform: (
+    <>
+      <rect x="2" y="4" width="13" height="10" rx="1.5" />
+      <path d="M5.5 18h6M8.5 14v4" />
+      <rect x="17" y="9" width="5" height="11" rx="1.2" />
+    </>
+  ),
+  status: <path d="M3 12h4l2.5-6 5 12 2.5-6h4" />,
+};
 
 const noop = () => () => {};
 
@@ -86,22 +106,39 @@ export default function Work() {
     [type, platform, status],
   );
 
-  // The filters that are on, for the phone's bar: a chip each, and their number on its button.
-  const active: { key: FilterKey; label: string }[] = [];
-  if (type) active.push({ key: "type", label: OWNERSHIP_LABEL[type] ?? type });
-  if (platform) active.push({ key: "platform", label: PLATFORM_LABEL[platform] ?? platform });
-  if (status) active.push({ key: "status", label: STATUS_GROUP_LABEL[status] ?? status });
+  // The three groups. From 720 px up their buttons sit on the page; on phones each group has one
+  // button in a row of three, which opens that group's choices in a sheet from the bottom.
+  const groups: Group[] = [
+    {
+      key: "type",
+      label: "Type",
+      value: type,
+      options: FILTERS.type.map((v) => [v, OWNERSHIP_LABEL[v]]),
+    },
+    {
+      key: "platform",
+      label: "Platform",
+      value: platform,
+      options: FILTERS.platform.map((v) => [v, PLATFORM_LABEL[v]]),
+    },
+    {
+      key: "status",
+      label: "Status",
+      value: status,
+      options: FILTERS.status.map((v) => [v, STATUS_GROUP_LABEL[v]]),
+    },
+  ];
 
-  // Phones show one short bar; its button opens the groups in a sheet from the bottom (<dialog>).
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const [sheetFor, setSheetFor] = useState<FilterKey | null>(null);
   const sheet = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = sheet.current;
-    if (sheetOpen && d && !d.open) d.showModal();
-    if (!sheetOpen && d?.open) d.close();
-  }, [sheetOpen]);
+    if (sheetFor && d && !d.open) d.showModal();
+    if (!sheetFor && d?.open) d.close();
+  }, [sheetFor]);
+  const inSheet = groups.find((g) => g.key === sheetFor);
 
-  // `glide` is off in the sheet: the list moves behind it, out of sight.
+  // `glide` is off for a choice made in the sheet: the list changes while the sheet closes.
   const set = (key: FilterKey, value: string | null, glide = true) => {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value);
@@ -115,30 +152,6 @@ export default function Work() {
       t.finished.finally(() => document.documentElement.classList.remove("vt-filter"));
     } else apply();
   };
-
-  // The three groups: on the page from 720 px up, in the sheet on phones.
-  const groups = (glide: boolean) => (
-    <>
-      <FilterGroup
-        label="Type"
-        value={type}
-        options={FILTERS.type.map((v) => [v, OWNERSHIP_LABEL[v]])}
-        onChange={(v) => set("type", v, glide)}
-      />
-      <FilterGroup
-        label="Platform"
-        value={platform}
-        options={FILTERS.platform.map((v) => [v, PLATFORM_LABEL[v]])}
-        onChange={(v) => set("platform", v, glide)}
-      />
-      <FilterGroup
-        label="Status"
-        value={status}
-        options={FILTERS.status.map((v) => [v, STATUS_GROUP_LABEL[v]])}
-        onChange={(v) => set("status", v, glide)}
-      />
-    </>
-  );
 
   return (
     <div className="work-page">
@@ -188,44 +201,48 @@ export default function Work() {
           </p>
         </div>
 
-        <div className="filters">{groups(true)}</div>
-
-        <div className="filter-bar">
-          <button
-            type="button"
-            className="filter-bar__open"
-            aria-haspopup="dialog"
-            onClick={() => setSheetOpen(true)}
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
-              <circle cx="16" cy="7" r="2" />
-              <circle cx="10" cy="17" r="2" />
-            </svg>
-            Filters
-            {active.length > 0 && (
-              <>
-                <span className="filter-bar__count" aria-hidden="true">
-                  {active.length}
-                </span>
-                <span className="sr-only">({active.length} active)</span>
-              </>
-            )}
-          </button>
-          {active.map((f) => (
-            <button
-              key={f.key}
-              type="button"
-              className="filter-bar__chip"
-              aria-label={`Remove filter: ${f.label}`}
-              onClick={() => set(f.key, null)}
-            >
-              {f.label}
-              <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 6l12 12M18 6 6 18" />
-              </svg>
-            </button>
+        <div className="filters">
+          {groups.map((g) => (
+            <FilterGroup
+              key={g.key}
+              label={g.label}
+              value={g.value}
+              options={g.options}
+              onChange={(v) => set(g.key, v)}
+            />
           ))}
+        </div>
+
+        <div className="filter-menus">
+          {groups.map((g) => {
+            // A button whose filter is on shows the choice in place of the group's name.
+            const chosen = g.value && (g.options.find(([v]) => v === g.value)?.[1] ?? g.value);
+            return (
+              <button
+                key={g.key}
+                type="button"
+                className="filter-menu"
+                aria-haspopup="dialog"
+                aria-label={chosen ? `${g.label}: ${chosen}` : undefined}
+                data-on={chosen ? "" : undefined}
+                onClick={() => setSheetFor(g.key)}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  {MENU_ICON[g.key]}
+                </svg>
+                <span className="filter-menu__text">{chosen || g.label}</span>
+                <svg
+                  className="filter-menu__chev"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            );
+          })}
         </div>
 
         {/* A tap on the dimmed page around the sheet closes it. Keys need no listener here: Escape
@@ -235,43 +252,29 @@ export default function Work() {
           ref={sheet}
           className="filter-sheet"
           aria-labelledby="filter-sheet-h"
-          onClose={() => setSheetOpen(false)}
-          onClick={(e) => e.target === e.currentTarget && setSheetOpen(false)}
+          onClose={() => setSheetFor(null)}
+          onClick={(e) => e.target === e.currentTarget && setSheetFor(null)}
         >
-          {sheetOpen && (
+          {inSheet && (
             <div className="filter-sheet__in">
               <button
                 type="button"
                 className="filter-sheet__grab"
-                aria-label="Close filters"
-                onClick={() => setSheetOpen(false)}
+                aria-label="Close"
+                onClick={() => setSheetFor(null)}
               />
-              <div className="filter-sheet__head">
-                <h2 id="filter-sheet-h" className="filter-sheet__title">
-                  Filters
-                </h2>
-                {active.length > 0 && (
-                  <button
-                    type="button"
-                    className="link"
-                    onClick={() =>
-                      setParams(new URLSearchParams(), { replace: true, preventScrollReset: true })
-                    }
-                  >
-                    Clear all
-                  </button>
-                )}
-              </div>
-              <div className="filter-sheet__groups">{groups(false)}</div>
-              <button
-                type="button"
-                className="filter-sheet__show"
-                onClick={() => setSheetOpen(false)}
-              >
-                {shown.length
-                  ? `Show ${shown.length} ${shown.length === 1 ? "project" : "projects"}`
-                  : "No project matches"}
-              </button>
+              <h2 id="filter-sheet-h" className="filter-sheet__title">
+                {inSheet.label}
+              </h2>
+              <FilterGroup
+                label={inSheet.label}
+                value={inSheet.value}
+                options={inSheet.options}
+                onChange={(v) => {
+                  set(inSheet.key, v, false);
+                  setSheetFor(null);
+                }}
+              />
             </div>
           )}
         </dialog>
