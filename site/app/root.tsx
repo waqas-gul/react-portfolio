@@ -18,7 +18,7 @@ import { Header } from "./components/Header";
 import { MOTION_BOOT, MotionProvider } from "./lib/motion";
 import { observeReveals } from "./lib/reveal";
 import { canonicalUrl, INDEXABLE } from "./lib/site";
-import { THEME_BOOT, THEME_COLOR, ThemeProvider } from "./lib/theme";
+import { THEME_BOOT, ThemeProvider } from "./lib/theme";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preload", href: archivoUrl, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
@@ -46,8 +46,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
             and never its 404 page (app/lib/site.ts). */}
         {!(INDEXABLE && page) && <meta name="robots" content="noindex, nofollow" />}
         {page && <link rel="canonical" href={canonicalUrl(pathname)} />}
-        {/* THEME_BOOT sets this to the visitor's theme; it must come before the script. */}
-        <meta name="theme-color" content={THEME_COLOR.dark} />
         <script dangerouslySetInnerHTML={{ __html: HEAD_CLEAN + MOTION_BOOT + THEME_BOOT }} />
         <Meta />
         <Links />

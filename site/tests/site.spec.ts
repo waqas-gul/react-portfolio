@@ -808,9 +808,14 @@ test.describe("theme", () => {
     await page.goto("/");
     await expect(html(page)).toHaveAttribute("data-theme", "light");
     await page.waitForLoadState("networkidle");
+    // One colour for the browser's own bar, the page's: hydration adds no second tag.
+    const bar = page.locator('meta[name="theme-color"]');
+    await expect(bar).toHaveCount(1);
+    await expect(bar).toHaveAttribute("content", "#F2F3F4");
     // The device changes its setting while the page is open: the page follows.
     await page.emulateMedia({ colorScheme: "dark" });
     await expect(html(page)).toHaveAttribute("data-theme", "dark");
+    await expect(bar).toHaveAttribute("content", "#0A0B0D");
     // A choice made on the site wins over the device from then on.
     await page.getByRole("button", { name: "Light theme" }).click();
     await page.reload();

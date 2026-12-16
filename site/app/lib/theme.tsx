@@ -11,8 +11,10 @@ import { flushSync } from "react-dom";
 
 // Light or dark. A first visit follows the device's setting, and keeps following it while the page
 // is open; once the switch in the header is used, that choice is kept on this device. THEME_BOOT
-// (root.tsx) sets data-theme on <html> as the head is parsed, before first paint, so a page never
-// shows the wrong colours first. Without JavaScript the site is dark.
+// (root.tsx) runs as the head is parsed, before first paint: it sets data-theme on <html>, so a page
+// never shows the wrong colours first, and adds the theme-color tag for the browser's own bar. React
+// does not render that tag: once its colour had changed, React would not recognise it and would add
+// a second one. Without JavaScript the site is dark.
 
 export type Theme = "light" | "dark";
 
@@ -21,7 +23,7 @@ const KEY = "wg-theme";
 /** The browser's own colour (a phone's address bar) for each theme: the page ground. */
 export const THEME_COLOR: Record<Theme, string> = { dark: "#0A0B0D", light: "#F2F3F4" };
 
-export const THEME_BOOT = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("${KEY}")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"${THEME_COLOR.light}":"${THEME_COLOR.dark}")})();`;
+export const THEME_BOOT = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("${KEY}")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);var m=document.createElement("meta");m.name="theme-color";m.content=t==="light"?"${THEME_COLOR.light}":"${THEME_COLOR.dark}";document.head.appendChild(m)})();`;
 
 const chosen = (): Theme | null => {
   try {
