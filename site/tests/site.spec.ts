@@ -377,7 +377,7 @@ test.describe("every page", () => {
   });
 
   // What LinkedIn, WhatsApp, Slack and X read from the served HTML: they run no JavaScript.
-  test("each page has its own link preview: tags and a 1200 × 630 card", async ({
+  test("each page has its own link preview: tags and a 1200 Ã— 630 card", async ({
     request,
   }, info) => {
     test.skip(info.project.name !== "desktop", "one run is enough");
@@ -509,9 +509,12 @@ test.describe("work index", () => {
       info.project.name === "no-webgl",
       "same code path as desktop; the page has no 3D stage",
     );
+    test.skip(info.project.name === "mobile", "phones filter in a sheet: tested below");
     await page.goto("/work");
     const rows = page.locator(".index__row:not(.index__row--head)");
     await expect(rows).toHaveCount(TOTAL_PROJECTS);
+    // Wide screens show the groups themselves, so there is no Filters button.
+    await expect(page.getByRole("button", { name: /^Filters/ })).toBeHidden();
     const type = page.getByRole("group", { name: "Type" });
     await type.getByRole("button", { name: "Freelance" }).click();
     await expect(page).toHaveURL(/type=/);
@@ -534,6 +537,53 @@ test.describe("work index", () => {
       .getByRole("button", { name: "All" })
       .click();
     await expect(rows).toHaveCount(TOTAL_PROJECTS);
+  });
+
+  test("on a phone, one Filters button opens the filters in a sheet", async ({ page }, info) => {
+    test.skip(info.project.name !== "mobile", "the sheet is for phones");
+    await page.goto("/work");
+    await page.waitForLoadState("networkidle"); // hydrated: the button answers
+    const rows = page.locator(".index__row:not(.index__row--head)");
+    // One short bar stands in for the three groups, so the list starts high on the screen.
+    await expect(page.getByRole("group", { name: "Type" })).toBeHidden();
+    const open = page.getByRole("button", { name: /^Filters/ });
+    await expect(open).toBeVisible();
+    await expect(open).toHaveAccessibleName("Filters");
+    const sheet = page.getByRole("dialog", { name: "Filters" });
+    await expect(sheet).toBeHidden();
+
+    await open.click();
+    await expect(sheet).toBeVisible();
+    await sheet
+      .getByRole("group", { name: "Platform" })
+      .getByRole("button", { name: "Mobile" })
+      .click();
+    await expect(page).toHaveURL(/platform=mobile/);
+    await expect.poll(() => rows.count()).toBeLessThan(TOTAL_PROJECTS);
+    const shown = await rows.count();
+    const axe = await new AxeBuilder({ page })
+      .include("dialog")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual(
+      [],
+    );
+    await sheet.getByRole("button", { name: `Show ${shown} projects` }).click();
+    await expect(sheet).toBeHidden();
+    await expect(page.getByText(`Showing ${shown} of ${TOTAL_PROJECTS}`)).toBeVisible();
+
+    // The bar says how many filters are on, and one tap takes a filter away.
+    await expect(open).toHaveAccessibleName("Filters (1 active)");
+    await page.getByRole("button", { name: "Remove filter: Mobile" }).click();
+    await expect(page).not.toHaveURL(/platform=/);
+    await expect(rows).toHaveCount(TOTAL_PROJECTS);
+    await expect(open).toHaveAccessibleName("Filters");
+
+    // A phone's back gesture (Escape here) closes the sheet as well.
+    await open.click();
+    await expect(sheet).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
   });
 
   test("a filtered address opens already filtered", async ({ page }, info) => {

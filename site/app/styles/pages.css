@@ -213,6 +213,166 @@
   color: var(--color-obsidian);
 }
 
+/* Phones: one short bar stands in for the groups, which open in a sheet from the bottom. The bar
+   needs the page's script, so it stays out of a page without JavaScript. */
+.filter-bar {
+  display: none;
+}
+@media (max-width: 719.98px) {
+  .filters {
+    display: none;
+  }
+  .js .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding-block: 12px;
+    border-block: 1px solid var(--line);
+  }
+}
+.filter-bar__open,
+.filter-bar__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.filter-bar__open {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: var(--color-platinum);
+  color: var(--color-obsidian);
+}
+.filter-bar__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--color-obsidian);
+  color: var(--color-platinum);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+.filter-bar__chip {
+  min-height: 40px;
+  padding: 0 12px 0 15px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+}
+.filter-bar__chip:hover {
+  border-color: var(--text-2);
+}
+.filter-bar svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.filter-bar__chip svg {
+  stroke-width: 2.2;
+  color: var(--text-2);
+}
+
+.filter-sheet {
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 88svh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--bg);
+  color: var(--text);
+  /* The hairline marks the sheet's edge where the shadow does not show: on the dark ground. */
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 -12px 40px rgb(0 0 0 / 0.18);
+  overscroll-behavior: contain;
+}
+.filter-sheet::backdrop {
+  background: rgb(8 9 11 / 0.45);
+}
+html:has(.filter-sheet[open]) {
+  overflow: hidden; /* the page behind stays put */
+}
+.motion-ok .filter-sheet[open] {
+  animation: filter-sheet-up 320ms var(--ease-out);
+}
+.motion-ok .filter-sheet[open]::backdrop {
+  animation: filter-scrim-in 320ms var(--ease-out);
+}
+@keyframes filter-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes filter-scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+.filter-sheet__in {
+  padding: 0 var(--gutter) calc(18px + env(safe-area-inset-bottom));
+}
+/* The handle: a tap on it closes the sheet. */
+.filter-sheet__grab {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.filter-sheet__grab::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: calc(50% - 20px);
+  width: 40px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+}
+.filter-sheet__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 4px 0 16px;
+}
+.filter-sheet__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.filter-sheet__groups {
+  display: grid;
+  gap: 16px;
+}
+.filter-sheet__show {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-platinum);
+  color: var(--color-obsidian);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
 .index {
   margin-top: 8px;
 }

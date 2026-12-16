@@ -56,6 +56,8 @@ const FILTERS = {
   status: Object.keys(STATUS_GROUP_LABEL) as StatusGroup[],
 };
 
+type FilterKey = keyof typeof FILTERS;
+
 const noop = () => () => {};
 
 export default function Work() {
@@ -84,19 +86,59 @@ export default function Work() {
     [type, platform, status],
   );
 
-  const set = (key: "type" | "platform" | "status", value: string | null) => {
+  // The filters that are on, for the phone's bar: a chip each, and their number on its button.
+  const active: { key: FilterKey; label: string }[] = [];
+  if (type) active.push({ key: "type", label: OWNERSHIP_LABEL[type] ?? type });
+  if (platform) active.push({ key: "platform", label: PLATFORM_LABEL[platform] ?? platform });
+  if (status) active.push({ key: "status", label: STATUS_GROUP_LABEL[status] ?? status });
+
+  // Phones show one short bar; its button opens the groups in a sheet from the bottom (<dialog>).
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const sheet = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = sheet.current;
+    if (sheetOpen && d && !d.open) d.showModal();
+    if (!sheetOpen && d?.open) d.close();
+  }, [sheetOpen]);
+
+  // `glide` is off in the sheet: the list moves behind it, out of sight.
+  const set = (key: FilterKey, value: string | null, glide = true) => {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value);
     else next.delete(key);
     const apply = () => setParams(next, { replace: true, preventScrollReset: true });
     // Rows glide to their new places (View Transitions, rows carry their own names).
     const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-    if (allowed && doc.startViewTransition) {
+    if (glide && allowed && doc.startViewTransition) {
       document.documentElement.classList.add("vt-filter");
       const t = doc.startViewTransition(() => flushSync(apply)) as { finished: Promise<void> };
       t.finished.finally(() => document.documentElement.classList.remove("vt-filter"));
     } else apply();
   };
+
+  // The three groups: on the page from 720 px up, in the sheet on phones.
+  const groups = (glide: boolean) => (
+    <>
+      <FilterGroup
+        label="Type"
+        value={type}
+        options={FILTERS.type.map((v) => [v, OWNERSHIP_LABEL[v]])}
+        onChange={(v) => set("type", v, glide)}
+      />
+      <FilterGroup
+        label="Platform"
+        value={platform}
+        options={FILTERS.platform.map((v) => [v, PLATFORM_LABEL[v]])}
+        onChange={(v) => set("platform", v, glide)}
+      />
+      <FilterGroup
+        label="Status"
+        value={status}
+        options={FILTERS.status.map((v) => [v, STATUS_GROUP_LABEL[v]])}
+        onChange={(v) => set("status", v, glide)}
+      />
+    </>
+  );
 
   return (
     <div className="work-page">
@@ -146,26 +188,93 @@ export default function Work() {
           </p>
         </div>
 
-        <div className="filters">
-          <FilterGroup
-            label="Type"
-            value={type}
-            options={FILTERS.type.map((v) => [v, OWNERSHIP_LABEL[v]])}
-            onChange={(v) => set("type", v)}
-          />
-          <FilterGroup
-            label="Platform"
-            value={platform}
-            options={FILTERS.platform.map((v) => [v, PLATFORM_LABEL[v]])}
-            onChange={(v) => set("platform", v)}
-          />
-          <FilterGroup
-            label="Status"
-            value={status}
-            options={FILTERS.status.map((v) => [v, STATUS_GROUP_LABEL[v]])}
-            onChange={(v) => set("status", v)}
-          />
+        <div className="filters">{groups(true)}</div>
+
+        <div className="filter-bar">
+          <button
+            type="button"
+            className="filter-bar__open"
+            aria-haspopup="dialog"
+            onClick={() => setSheetOpen(true)}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+              <circle cx="16" cy="7" r="2" />
+              <circle cx="10" cy="17" r="2" />
+            </svg>
+            Filters
+            {active.length > 0 && (
+              <>
+                <span className="filter-bar__count" aria-hidden="true">
+                  {active.length}
+                </span>
+                <span className="sr-only">({active.length} active)</span>
+              </>
+            )}
+          </button>
+          {active.map((f) => (
+            <button
+              key={f.key}
+              type="button"
+              className="filter-bar__chip"
+              aria-label={`Remove filter: ${f.label}`}
+              onClick={() => set(f.key, null)}
+            >
+              {f.label}
+              <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+          ))}
         </div>
+
+        {/* A tap on the dimmed page around the sheet closes it. Keys need no listener here: Escape
+            closes a modal <dialog> by itself. */}
+        {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
+        <dialog
+          ref={sheet}
+          className="filter-sheet"
+          aria-labelledby="filter-sheet-h"
+          onClose={() => setSheetOpen(false)}
+          onClick={(e) => e.target === e.currentTarget && setSheetOpen(false)}
+        >
+          {sheetOpen && (
+            <div className="filter-sheet__in">
+              <button
+                type="button"
+                className="filter-sheet__grab"
+                aria-label="Close filters"
+                onClick={() => setSheetOpen(false)}
+              />
+              <div className="filter-sheet__head">
+                <h2 id="filter-sheet-h" className="filter-sheet__title">
+                  Filters
+                </h2>
+                {active.length > 0 && (
+                  <button
+                    type="button"
+                    className="link"
+                    onClick={() =>
+                      setParams(new URLSearchParams(), { replace: true, preventScrollReset: true })
+                    }
+                  >
+                    Clear all
+                  </button>
+                )}
+              </div>
+              <div className="filter-sheet__groups">{groups(false)}</div>
+              <button
+                type="button"
+                className="filter-sheet__show"
+                onClick={() => setSheetOpen(false)}
+              >
+                {shown.length
+                  ? `Show ${shown.length} ${shown.length === 1 ? "project" : "projects"}`
+                  : "No project matches"}
+              </button>
+            </div>
+          )}
+        </dialog>
 
         <ol className="index" aria-label="Projects">
           <li className="index__row index__row--head" aria-hidden="true">
