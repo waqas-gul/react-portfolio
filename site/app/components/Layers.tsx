@@ -134,26 +134,6 @@ export function Layers() {
                   {l.name}
                 </h3>
                 <p className="t-lead layer__line">{l.line}</p>
-                <ul className="layer__proof">
-                  {l.evidence.slice(0, 2).map((e) => (
-                    <li key={e.project + e.fact}>
-                      <span className="layer__project">
-                        {e.href ? (
-                          <Link to={e.href} className="link" viewTransition>
-                            {e.project}
-                          </Link>
-                        ) : (
-                          e.project
-                        )}
-                        {e.note === "team" && <span className="tag t-value">team product</span>}
-                        {e.note === "company" && (
-                          <span className="tag t-value">company project</span>
-                        )}
-                      </span>
-                      <span className="layer__fact">{e.fact}</span>
-                    </li>
-                  ))}
-                </ul>
                 <Tools items={l.stack} label={`${l.name} tools`} />
               </li>
             ))}

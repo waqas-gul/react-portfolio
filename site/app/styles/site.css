@@ -1342,21 +1342,12 @@ main {
   scroll-margin-top: calc(var(--header-h) + 24svh + 75px);
 }
 /* Layers not being read step back in colour, not in opacity, so their text keeps 4.5:1. */
-.layer
-  :is(
-    .layer__name,
-    .layer__line,
-    .layer__project,
-    .layer__project a,
-    .layer__fact,
-    .tools,
-    .layer__n
-  ) {
+.layer :is(.layer__name, .layer__line, .tools, .layer__n) {
   transition: color 500ms var(--ease-out);
 }
 .stage-wrap:not([data-tier="0"])
   .layer:not([data-active="true"])
-  :is(.layer__name, .layer__line, .layer__project, .layer__project a, .layer__fact, .tools) {
+  :is(.layer__name, .layer__line, .tools) {
   color: var(--color-steel);
 }
 .layer__n {
@@ -1373,29 +1364,6 @@ main {
 }
 .layer__name:focus {
   outline: none;
-}
-.layer__proof {
-  display: grid;
-  margin-top: 4px;
-}
-.layer__proof li {
-  display: grid;
-  gap: 4px;
-  padding: 14px 0;
-  border-top: 1px solid var(--color-hairline);
-}
-.layer__project {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px;
-  font-weight: 600;
-  font-stretch: 106%;
-}
-.layer__fact {
-  color: var(--color-silver);
-  font-size: 0.9375rem;
-  max-width: 56ch;
 }
 /* The tools follow their layer: bright while it is read, steel with the rest. */
 .layer .tools {

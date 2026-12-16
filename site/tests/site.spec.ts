@@ -155,6 +155,20 @@ test.describe("home", () => {
     await page.getByRole("link", { name: /Skip to the work/ }).click();
     await expect(page.locator("#work")).toBeInViewport();
   });
+
+  test("the layers show tools, not projects; the projects stay on the Expertise page", async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== "desktop", "one run is enough");
+    await page.goto("/");
+    const layers = page.locator("#layers .layer");
+    await expect(layers).toHaveCount(6);
+    await expect(layers.locator(".tools")).toHaveCount(6);
+    // No project names or links in a layer: its tool tags speak for it.
+    await expect(layers.locator("a")).toHaveCount(0);
+    await page.goto("/expertise");
+    await expect(page.locator('#interface a[href="/work/fixmate"]')).toBeVisible();
+  });
 });
 
 test.describe("tools", () => {
