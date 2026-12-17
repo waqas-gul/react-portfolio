@@ -171,6 +171,105 @@ test.describe("home", () => {
   });
 });
 
+test.describe("selected work in depth", () => {
+  // One scene per project picture on the home page.
+  const SCENES = ["zone", "fixmate", "rms", "buildora", "beautypick", "fmecc"];
+
+  /** Puts a scene's top edge at a share of the viewport's height and lets the page settle. */
+  async function place(page: Page, name: string, share: number) {
+    await page.evaluate(
+      ([n, s]) => {
+        const el = document.querySelector<HTMLElement>(`.scene[data-scene="${n}"]`)!;
+        const top = el.getBoundingClientRect().top + scrollY - innerHeight * Number(s);
+        scrollTo({ top, behavior: "instant" });
+      },
+      [name, share] as const,
+    );
+    await page.waitForTimeout(250);
+  }
+
+  /** How squarely a scene's first layer faces the reader: 1 when it faces straight out. */
+  const facing = (page: Page, name: string) =>
+    page.evaluate((n) => {
+      const layer = document.querySelector(`.scene[data-scene="${n}"] .scene__layer`)!;
+      return new DOMMatrix(getComputedStyle(layer).transform).m33;
+    }, name);
+
+  test("every project's screens stand in depth, each layer turned in space", async ({ page }) => {
+    await page.goto("/");
+    for (const name of SCENES) {
+      const scene = page.locator(`.scene[data-scene="${name}"]`);
+      await expect(scene, name).toHaveCount(1);
+      await place(page, name, 0.3);
+      const seen = await scene.evaluate((el) => ({
+        vantage: getComputedStyle(el).perspective,
+        layers: [...el.querySelectorAll(".scene__layer")].map((l) => getComputedStyle(l).transform),
+      }));
+      expect(seen.vantage, `${name} has a vantage point`).not.toBe("none");
+      expect(seen.layers.length, `${name} has layers`).toBeGreaterThan(0);
+      for (const t of seen.layers) expect(t, `${name} layer`).toMatch(/^matrix3d\(/);
+    }
+  });
+
+  test("the screens turn to face the reader as their chapter scrolls in", async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name === "reduced-motion", "with motion off they stand still");
+    await page.goto("/");
+    test.skip(
+      !(await page.evaluate(() => CSS.supports("animation-timeline: view()"))),
+      "this browser has no scroll-driven animation: the screens keep their resting pose",
+    );
+    for (const name of ["fixmate", "rms", "buildora"]) {
+      await place(page, name, 0.97);
+      const entering = await facing(page, name);
+      await place(page, name, 0.2);
+      const arrived = await facing(page, name);
+      expect(arrived, `${name} faces the reader more once it has arrived`).toBeGreaterThan(
+        entering + 0.01,
+      );
+    }
+  });
+
+  test("with motion off, the screens keep one pose however far the page is scrolled", async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== "reduced-motion", "reduced motion only");
+    await page.goto("/");
+    for (const name of ["fixmate", "rms", "buildora"]) {
+      await place(page, name, 0.97);
+      const entering = await facing(page, name);
+      await place(page, name, 0.2);
+      expect(await facing(page, name), name).toBe(entering);
+    }
+  });
+
+  test("on a computer, a scene leans toward the pointer and settles when it leaves", async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== "desktop", "a fine pointer with motion on");
+    await page.goto("/");
+    await place(page, "rms", 0.2);
+    const scene = page.locator('.scene[data-scene="rms"]');
+    const lean = () =>
+      scene.locator(".scene__tilt").evaluate((el) => getComputedStyle(el).transform);
+    const box = (await scene.boundingBox())!;
+    const settled = await lean();
+    await page.mouse.move(box.x + box.width * 0.1, box.y + box.height * 0.5);
+    await page.waitForTimeout(700);
+    const left = await lean();
+    await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.5);
+    await page.waitForTimeout(700);
+    const right = await lean();
+    expect(left).not.toBe(settled);
+    expect(right).not.toBe(left);
+    // Off the scene, onto the chapter's text beside it.
+    await page.mouse.move(box.x + box.width + 120, box.y + box.height * 0.5);
+    await page.waitForTimeout(900);
+    expect(await lean()).toBe(settled);
+  });
+});
+
 test.describe("tools", () => {
   test("every tool tag carries its icon, and the icon file holds each one", async ({
     page,

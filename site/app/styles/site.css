@@ -1992,6 +1992,231 @@ main {
   width: 23%;
 }
 
+/* =============================================================================================
+   Scenes (home, Selected work)
+   Each chapter's picture is a small stage. Its layers (.scene__layer) stand at their own depth and
+   turn to face the reader as the chapter scrolls in. The turning is a scroll-driven CSS animation,
+   so it does not wait for script; a browser without it, and a visitor with motion off, gets the
+   resting pose, standing still. A mouse over a scene leans it a little (SelectedWork.tsx).
+
+   A layer's resting pose: --z forward, turned by --rx and --ry. Its entering pose: the --f* values.
+   --side is the edge nearer the reader (1 right, -1 left), where the layer shows its thickness.
+   ============================================================================================= */
+.work {
+  overflow-x: clip;
+}
+.scene {
+  --shade-far: rgba(0, 0, 0, 0.85);
+  --shade-near: rgba(0, 0, 0, 0.6);
+  perspective: 1500px;
+  view-timeline: --scene block;
+}
+/* On a light surface (the light theme, Buildora's paper) the same shadows would be soot. */
+html[data-theme="light"] .scene,
+.bd-card .scene {
+  --shade-far: rgba(20, 24, 32, 0.38);
+  --shade-near: rgba(20, 24, 32, 0.22);
+}
+.scene__tilt {
+  display: block;
+}
+.scene__tilt,
+.scene :is(.trio, .rms-duo, .bd-card__media, .zone-card, .zone-card__parts) {
+  transform-style: preserve-3d;
+}
+.scene .trio {
+  perspective: none;
+}
+.motion-ok .scene__tilt {
+  transform: rotateX(calc(var(--ty, 0) * -3deg)) rotateY(calc(var(--tx, 0) * 4deg));
+  transition: transform 700ms var(--ease-out);
+}
+.scene__layer {
+  /* A layer inside a layer (Zone's plates) starts from its own pose, not its parent's. */
+  --z: initial;
+  --rx: initial;
+  --ry: initial;
+  --fx: initial;
+  --fy: initial;
+  --fz: initial;
+  --frx: initial;
+  --fry: initial;
+  --side: 1;
+  transform: translate3d(0, 0, var(--z, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+@keyframes scene-arrive {
+  from {
+    transform: translate3d(var(--fx, 0px), var(--fy, 0px), var(--fz, var(--z, 0px)))
+      rotateX(var(--frx, var(--rx, 0deg))) rotateY(var(--fry, var(--ry, 0deg)));
+  }
+  to {
+    transform: translate3d(0, 0, var(--z, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+}
+@supports (animation-timeline: view()) {
+  .motion-ok .scene__layer {
+    animation: scene-arrive linear both;
+    animation-timeline: --scene;
+    animation-range: cover 0% cover 46%;
+  }
+}
+
+/* Thickness: a window is a thin slab, a phone a thicker one. The far shadow falls to the side the
+   layer is turned from. */
+.scene :is(.browser, .appwin).scene__layer {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    calc(var(--side) * 1px) 1px 0 #3a3f47,
+    calc(var(--side) * 2px) 2px 0 #2a2e35,
+    calc(var(--side) * 3px) 3px 0 #1b1d22,
+    calc(var(--side) * -22px) 64px 90px -44px var(--shade-far),
+    calc(var(--side) * -10px) 26px 44px -26px var(--shade-near);
+}
+.scene .phone.scene__layer .phone__body {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    calc(var(--side) * 1px) 0 0 #4a505a,
+    calc(var(--side) * 2px) 1px 0 #3b4048,
+    calc(var(--side) * 3px) 1px 0 #2a2e35,
+    calc(var(--side) * 4px) 2px 0 #1b1d22,
+    calc(var(--side) * 5px) 2px 0 #121418,
+    calc(var(--side) * -26px) 46px 70px -30px var(--shade-far),
+    calc(var(--side) * -10px) 20px 36px -20px var(--shade-near);
+}
+
+/* Zone: the console stands at an angle; its three parts are plates raised off it. */
+.scene .zone-card {
+  --rx: 3deg;
+  --ry: -7deg;
+  --z: -64px;
+  --fy: 28px;
+  --fz: -170px;
+  --frx: 13deg;
+  --fry: -17deg;
+  padding-bottom: 6px;
+  box-shadow:
+    1px 1px 0 #24262b,
+    2px 2px 0 #1b1d21,
+    3px 3px 0 #131417,
+    -24px 60px 90px -44px var(--shade-far);
+}
+.scene .zone-card__parts li {
+  --z: 26px;
+  --fz: 0px;
+  margin: 10px 12px;
+  border: 1px solid var(--color-hairline);
+  background: #131211;
+  box-shadow: -8px 18px 26px -16px var(--shade-far);
+}
+.scene .zone-card__parts li:nth-child(2) {
+  --z: 44px;
+}
+.scene .zone-card__parts li:nth-child(3) {
+  --z: 62px;
+}
+.scene .zone-card__link {
+  border-top: 0;
+}
+html[data-theme="light"] .scene .zone-card {
+  box-shadow:
+    1px 1px 0 #dcd9d3,
+    2px 2px 0 #cfccc5,
+    3px 3px 0 #c3c0b9,
+    -24px 60px 90px -44px var(--shade-far);
+}
+html[data-theme="light"] .scene .zone-card__parts li {
+  background: #fff;
+}
+
+/* FixMate: the dashboard behind; the two apps start tucked behind it and fan out in front. */
+.scene .trio__admin {
+  --rx: 5deg;
+  --ry: -9deg;
+  --z: -80px;
+  --fy: 36px;
+  --fz: -230px;
+  --frx: 18deg;
+}
+.scene .trio__customer {
+  --side: -1;
+  --ry: 16deg;
+  --z: 50px;
+  --fx: 42%;
+  --fy: 14%;
+  --fz: -60px;
+  --fry: -24deg;
+}
+.scene .trio__provider {
+  --ry: -14deg;
+  --z: 90px;
+  --fx: -42%;
+  --fy: 20%;
+  --fz: -60px;
+  --fry: 24deg;
+}
+
+/* RMS: the admin window leans back; the staff phone floats in front of its corner. */
+.scene .rms-duo__win {
+  --side: -1;
+  --rx: 4deg;
+  --ry: 9deg;
+  --z: -70px;
+  --fy: 30px;
+  --fz: -230px;
+  --frx: 16deg;
+  --fry: 20deg;
+}
+.scene .rms-duo__phone {
+  right: 8%;
+  --ry: -13deg;
+  --z: 90px;
+  --fx: -34%;
+  --fy: 12%;
+  --fz: -50px;
+  --fry: 20deg;
+}
+
+/* Buildora: the window stands back; the printed quotation lifts off it. */
+.scene .bd-card__win {
+  --rx: 4deg;
+  --ry: -8deg;
+  --z: -60px;
+  --fy: 24px;
+  --fz: -200px;
+  --frx: 15deg;
+}
+.scene .bd-card__sheet {
+  --rx: -3deg;
+  --ry: -12deg;
+  --z: 80px;
+  --fx: -20%;
+  --fy: -16%;
+  --fz: -50px;
+  --frx: 4deg;
+  --fry: -8deg;
+}
+.scene .bd-card__sheet .sheet__page {
+  box-shadow:
+    1px 1px 0 #d9d5cd,
+    -18px 40px 60px -30px rgba(30, 24, 14, 0.6),
+    -6px 14px 24px -12px rgba(30, 24, 14, 0.3);
+}
+
+/* The two client websites lean toward each other like an open book, and open flat as they
+   arrive. */
+.pair-card__media.scene .scene__layer {
+  --side: -1;
+  --ry: 7deg;
+  --z: -40px;
+  --fz: -190px;
+  --fry: 24deg;
+}
+.pair-card:nth-child(2) .pair-card__media.scene .scene__layer {
+  --side: 1;
+  --ry: -7deg;
+  --fry: -24deg;
+}
+
 /* Project preview: a real capture, the project's plates, or a synthetic signal figure. */
 .thumb {
   display: block;
